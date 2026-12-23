@@ -1,0 +1,746 @@
+[
+  {
+    "id": "saa-d4-001",
+    "question": "A company wants to reduce EC2 costs for workloads that can tolerate interruptions. Which purchasing option should they use?",
+    "options": {
+      "A": "On-Demand Instances",
+      "B": "Reserved Instances",
+      "C": "Spot Instances",
+      "D": "Dedicated Hosts"
+    },
+    "answer": "C",
+    "explanation": "Spot Instances offer up to 90% discount but can be interrupted. On-Demand has no discount. Reserved Instances require commitment. Dedicated Hosts provide physical server isolation.",
+    "isMultiAnswer": false
+  },
+  {
+    "id": "saa-d4-002",
+    "question": "Which AWS service helps identify underutilized resources and provides cost optimization recommendations?",
+    "options": {
+      "A": "AWS Budgets",
+      "B": "AWS Trusted Advisor",
+      "C": "AWS Cost Explorer",
+      "D": "AWS Pricing Calculator"
+    },
+    "answer": "B",
+    "explanation": "Trusted Advisor inspects your AWS environment and provides recommendations for cost optimization, security, performance, and fault tolerance. Cost Explorer visualizes costs. Budgets sets alerts. Pricing Calculator estimates costs.",
+    "isMultiAnswer": false
+  },
+  {
+    "id": "saa-d4-003",
+    "question": "A company runs a development environment that is only used during business hours. Which approach minimizes costs?",
+    "options": {
+      "A": "Use Reserved Instances",
+      "B": "Use On-Demand Instances and stop them after hours",
+      "C": "Use Spot Instances",
+      "D": "Use Dedicated Hosts"
+    },
+    "answer": "B",
+    "explanation": "Stopping On-Demand instances when not in use eliminates compute charges (only storage costs remain). Reserved Instances are for steady-state workloads. Spot Instances can be interrupted. Dedicated Hosts are expensive.",
+    "isMultiAnswer": false
+  },
+  {
+    "id": "saa-d4-004",
+    "question": "Which S3 feature can automatically move objects to cheaper storage classes based on access patterns?",
+    "options": {
+      "A": "S3 Versioning",
+      "B": "S3 Lifecycle policies",
+      "C": "S3 Replication",
+      "D": "S3 Object Lock"
+    },
+    "answer": "B",
+    "explanation": "S3 Lifecycle policies automatically transition objects between storage classes or expire them based on rules. Versioning preserves object versions. Replication copies objects across buckets. Object Lock prevents deletion.",
+    "isMultiAnswer": false
+  },
+  {
+    "id": "saa-d4-005",
+    "question": "A solutions architect needs to choose between Amazon RDS and Amazon DynamoDB. Which factor most favours DynamoDB?",
+    "options": {
+      "A": "Complex SQL queries with joins",
+      "B": "Consistent single-digit millisecond latency at any scale",
+      "C": "ACID transactions across multiple tables",
+      "D": "Schema enforcement and referential integrity"
+    },
+    "answer": "B",
+    "explanation": "DynamoDB provides consistent single-digit millisecond performance at any scale. RDS is better for complex SQL queries, multi-table ACID transactions, and schema enforcement.",
+    "isMultiAnswer": false
+  },
+  {
+    "id": "cvkd-01-7",
+    "question": "A company wants to estimate the cost of running their planned AWS infrastructure before deployment. Which AWS tool should they use?",
+    "options": {
+      "A": "AWS Cost Explorer",
+      "B": "AWS Budgets",
+      "C": "AWS Pricing Calculator",
+      "D": "AWS Cost and Usage Report"
+    },
+    "answer": "C",
+    "explanation": "• AWS Pricing Calculator estimates costs for planned architectures\n• Cost Explorer analyzes existing/historical costs\n• AWS Budgets sets budget alerts\n• Cost and Usage Report provides detailed billing data\n• For estimation BEFORE deployment, Pricing Calculator is correct",
+    "isMultiAnswer": false,
+    "sourceModule": "AWS Fundamentals",
+    "keepOrder": true
+  },
+  {
+    "id": "cvkd-01-15",
+    "question": "A company wants to receive alerts when their monthly AWS costs exceed a threshold. Which service should they use?",
+    "options": {
+      "A": "AWS Cost Explorer",
+      "B": "AWS Budgets",
+      "C": "AWS Pricing Calculator",
+      "D": "AWS Trusted Advisor"
+    },
+    "answer": "B",
+    "explanation": "• AWS Budgets allows setting custom cost/usage budgets with alerts\n• Can send notifications via SNS when thresholds are exceeded\n• Cost Explorer visualizes historical costs but doesn't send alerts\n• Pricing Calculator estimates future costs\n• Trusted Advisor provides best practice recommendations\n• For threshold alerts: AWS Budgets",
+    "isMultiAnswer": false,
+    "sourceModule": "AWS Fundamentals",
+    "keepOrder": true
+  },
+  {
+    "id": "cvkd-01-19",
+    "question": "A company has multiple development teams that need separate AWS accounts for isolation. They want consolidated billing. What should they implement?",
+    "options": {
+      "A": "AWS Control Tower",
+      "B": "AWS Organizations with consolidated billing",
+      "C": "Multiple IAM users in one account",
+      "D": "AWS Resource Groups"
+    },
+    "answer": "B",
+    "explanation": "• AWS Organizations provides consolidated billing across multiple accounts\n• Each team gets isolated account with separate resources\n• Single bill for entire organization\n• Control Tower helps set up Organizations but Organizations is the direct answer\n• IAM users don't provide account-level isolation\n• Resource Groups organize resources, not billing",
+    "isMultiAnswer": false,
+    "sourceModule": "AWS Fundamentals",
+    "keepOrder": true
+  },
+  {
+    "id": "cvkd-01-26",
+    "question": "A company uses AWS Organizations with consolidated billing. They notice they're receiving volume discounts on S3 storage even though no single account uses enough storage to qualify. Why?",
+    "options": {
+      "A": "AWS provides automatic discounts for Organizations",
+      "B": "Consolidated billing combines usage across all accounts for volume pricing",
+      "C": "The management account gets all the discounts",
+      "D": "SCPs enable cost savings automatically"
+    },
+    "answer": "B",
+    "explanation": "• Consolidated billing combines usage across all accounts\n• AWS treats the entire organization as a single billing entity\n• Volume discounts apply to combined usage\n• Example: 3 accounts with 500GB each = 1500GB total → higher tier pricing\n• Not automatic discounts (A), just usage aggregation\n• All accounts benefit, not just management account (C)\n• SCPs are for permissions, not costs (D)\nConsolidated Billing Benefits:\n• ✅ Volume discounts across accounts\n• ✅ Single payment method\n• ✅ Easier cost tracking\n• ✅ Cost allocation tags across org\n• ✅ Reserved Instance sharing",
+    "isMultiAnswer": false,
+    "sourceModule": "AWS Fundamentals",
+    "keepOrder": true
+  },
+  {
+    "id": "cvkd-03-1",
+    "question": "A company needs to run a batch processing job that can tolerate interruptions and must minimize costs. Which EC2 pricing model should be used?",
+    "options": {
+      "A": "On-Demand Instances",
+      "B": "Reserved Instances",
+      "C": "Spot Instances",
+      "D": "Dedicated Hosts"
+    },
+    "answer": "C",
+    "explanation": "• Spot Instances offer up to 90% discount compared to On-Demand\n• Can be interrupted with 2-minute warning when AWS needs capacity\n• Perfect for fault-tolerant, flexible workloads\n• Ideal Use Cases: Batch jobs, data analysis, image processing, CI/CD\n• Option A: On-Demand is most expensive\n• Option B: Reserved requires 1-3 year commitment\n• Option D: Dedicated Hosts are most expensive, for compliance",
+    "isMultiAnswer": false,
+    "sourceModule": "Compute",
+    "keepOrder": true
+  },
+  {
+    "id": "cvkd-03-10",
+    "question": "An application requires guaranteed capacity reservation for EC2 instances in a specific Availability Zone without long-term commitment. Which option should be used?",
+    "options": {
+      "A": "Reserved Instances",
+      "B": "Savings Plans",
+      "C": "On-Demand Capacity Reservations",
+      "D": "Spot Instances"
+    },
+    "answer": "C",
+    "explanation": "• On-Demand Capacity Reservations reserve capacity in specific AZ\n• No long-term commitment (can cancel anytime)\n• Charged at On-Demand rates whether used or not\n• Ensures capacity availability when needed\nCapacity Options Comparison:\n| Option | Commitment | Discount | Capacity Guarantee |\n|--------|------------|----------|-------------------|\n| On-Demand | None | None | No guarantee |\n| Reserved | 1-3 years | Up to 72% | Yes (regional or zonal) |\n| Savings Plans | 1-3 years | Up to 66% | No |\n| Capacity Reservations | None | None | Yes (zonal) |\n| Spot | None | Up to 90% | No (can be interrupted) |\nUse Case:\n• Disaster recovery (reserve capacity but don't always run)\n• Business-critical events (Black Friday)\n• Regulatory/compliance requirements\nCost Optimization: Combine Capacity Reservation with Savings Plan",
+    "isMultiAnswer": false,
+    "sourceModule": "Compute",
+    "keepOrder": true
+  },
+  {
+    "id": "cvkd-03-15",
+    "question": "An application needs consistent performance with baseline CPU and ability to burst above baseline when needed. Which EC2 instance type should be used?",
+    "options": {
+      "A": "M5 (General Purpose)",
+      "B": "C5 (Compute Optimized)",
+      "C": "T3 (Burstable Performance)",
+      "D": "R5 (Memory Optimized)"
+    },
+    "answer": "C",
+    "explanation": "• T3/T4g instances are burstable performance instances\n• Baseline CPU performance with credit system\n• Accumulate CPU credits when below baseline\n• Burst above baseline using credits\n• Cost-effective for variable workloads\nT3 CPU Credits:\n• Baseline performance depends on instance size\n• Earn credits when CPU < baseline\n• Spend credits when CPU > baseline\n• Unlimited mode: Can burst beyond credits (additional charges)\nT3 Instance Types:\n• t3.nano: 5% baseline\n• t3.micro: 10% baseline\n• t3.small: 20% baseline\n• t3.medium: 20% baseline\n• t3.large: 30% baseline\nUse Cases:\n• Web servers, dev/test\n• Small databases\n• Code repositories\n• Microservices\nWhen NOT to use T3:\n• Sustained high CPU usage\n• Predictable high performance needs\n• Use C5/M5 for sustained performance",
+    "isMultiAnswer": false,
+    "sourceModule": "Compute",
+    "keepOrder": true
+  },
+  {
+    "id": "cvkd-04-3",
+    "question": "A company needs to store compliance data that must be retained for 7 years and accessed once or twice per year. Cost optimization is critical. Which storage solution is MOST cost-effective?",
+    "options": {
+      "A": "S3 Standard",
+      "B": "S3 Glacier Flexible Retrieval",
+      "C": "S3 Glacier Deep Archive",
+      "D": "S3 Intelligent-Tiering"
+    },
+    "answer": "C",
+    "explanation": "• S3 Glacier Deep Archive is cheapest S3 storage class\n• Designed for long-term retention (7-10+ years)\n• Retrieval time: 12-48 hours (acceptable for rare access)\n• Lowest cost per GB\n• Perfect for compliance, regulatory archives\nCost Comparison (approximate):\n• Deep Archive: $0.00099/GB/month (cheapest)\n• Glacier Flexible: $0.0036/GB/month\n• Standard-IA: $0.0125/GB/month\n• Standard: $0.023/GB/month\nWhen to Use:\n• Deep Archive: Rarely accessed, 7+ years retention\n• Glacier Flexible: Occasionally accessed archives\n• Standard-IA: Monthly access\n• Standard: Frequent access",
+    "isMultiAnswer": false,
+    "sourceModule": "Storage",
+    "keepOrder": true
+  },
+  {
+    "id": "cvkd-04-7",
+    "question": "A company wants to automatically move S3 objects to cheaper storage classes based on access patterns. They don't want to manage this manually. What should they use?",
+    "options": {
+      "A": "S3 Lifecycle Policies",
+      "B": "S3 Intelligent-Tiering",
+      "C": "Manual scripts",
+      "D": "AWS Lambda functions"
+    },
+    "answer": "B",
+    "explanation": "• S3 Intelligent-Tiering automatically moves objects between tiers\n• Monitors access patterns\n• No retrieval fees (unlike IA classes)\n• Small monthly monitoring fee per object\nIntelligent-Tiering Access Tiers:\n1. Frequent Access: Default, accessed frequently\n2. Infrequent Access: 30 days no access\n3. Archive Instant Access: 90 days no access\n4. Archive Access (optional): 90-270 days no access\n5. Deep Archive Access (optional): 180-730 days no access\nIntelligent-Tiering vs Lifecycle:\n• Intelligent-Tiering: Automatic based on access, no retrieval fees\n• Lifecycle: Rule-based transitions, set schedule\nWhen to Use:\n• Intelligent-Tiering: Unknown or changing access patterns\n• Lifecycle: Known patterns (e.g., move to Glacier after 90 days)",
+    "isMultiAnswer": false,
+    "sourceModule": "Storage",
+    "keepOrder": true
+  },
+  {
+    "id": "cvkd-04-14",
+    "question": "A company wants to move infrequently accessed EBS snapshots to cheaper storage automatically. What feature should be used?",
+    "options": {
+      "A": "S3 Lifecycle Policies",
+      "B": "EBS Snapshot Archive",
+      "C": "EBS Cold HDD volumes",
+      "D": "Amazon Glacier"
+    },
+    "answer": "B",
+    "explanation": "• EBS Snapshot Archive tier:\n• 75% cheaper than standard snapshots\n• For snapshots stored 90+ days\n• Restore time: 24-72 hours\n• Minimum 90-day storage\nEBS Snapshot Management:\n• Standard: Fast restore (minutes), higher cost\n• Archive: Cheaper, slower restore (24-72 hrs)\n• Automatic archival with lifecycle policies\nEBS Snapshot Features:\n• Incremental backups (only changed blocks)\n• Stored in S3 (managed by AWS)\n• Cross-region copy available\n• Fast Snapshot Restore (FSR) for instant recovery\nUse Cases:\n• Standard: Frequent restores, DR\n• Archive: Compliance, long-term retention",
+    "isMultiAnswer": false,
+    "sourceModule": "Storage",
+    "keepOrder": true
+  },
+  {
+    "id": "cvkd-04-20",
+    "question": "A company has data in S3 Standard storage. Objects accessed within 30 days should remain in Standard, but older objects should move to S3 Glacier. How can this be automated?",
+    "options": {
+      "A": "S3 Intelligent-Tiering",
+      "B": "S3 Lifecycle Policies",
+      "C": "AWS Lambda function",
+      "D": "Manual migration"
+    },
+    "answer": "B",
+    "explanation": "• S3 Lifecycle Policies automate transitions and expiration\n• Rule-based transitions between storage classes\n• Can filter by prefix or tags\n• No code required\nLifecycle Policy Example:\nLifecycle Actions:\n• Transition: Move to different storage class\n• Expiration: Delete objects\n• NoncurrentVersionTransition: Transition previous versions\n• NoncurrentVersionExpiration: Delete previous versions\n• AbortIncompleteMultipartUpload: Clean up incomplete uploads\nTransition Rules:\n• Standard → Standard-IA (30 days min)\n• Standard → Glacier (0 days min)\n• Can't transition backwards (Glacier → Standard)",
+    "isMultiAnswer": false,
+    "sourceModule": "Storage",
+    "keepOrder": true
+  },
+  {
+    "id": "cvkd-05-10",
+    "question": "An RDS database needs to handle increased read traffic. Write traffic is low. What is the MOST cost-effective solution?",
+    "options": {
+      "A": "Upgrade to larger instance",
+      "B": "Enable RDS Multi-AZ",
+      "C": "Create RDS Read Replicas",
+      "D": "Use ElastiCache"
+    },
+    "answer": "C",
+    "explanation": "• RDS Read Replicas:\n• Asynchronous replication\n• Offload read traffic from primary\n• Up to 15 replicas (Aurora)\n• Same region or cross-region\n• Can be promoted to standalone\nRead Replica Use Cases:\n• Read-heavy workloads\n• Reporting/analytics (separate from production)\n• Cross-region disaster recovery (promotion)\n• Read scaling\nBenefits:\n• Cost-effective scaling for reads\n• No impact on primary instance\n• Can use different instance types\nReplication Lag: Monitor with CloudWatch metric",
+    "isMultiAnswer": false,
+    "sourceModule": "Database",
+    "keepOrder": true
+  },
+  {
+    "id": "cvkd-05-16",
+    "question": "A DynamoDB table experiences variable traffic patterns throughout the day. What capacity mode should be used to optimize costs?",
+    "options": {
+      "A": "Provisioned Capacity",
+      "B": "On-Demand Capacity",
+      "C": "Reserved Capacity",
+      "D": "Auto Scaling"
+    },
+    "answer": "B",
+    "explanation": "• On-Demand Capacity:\n• Pay per request\n• No capacity planning\n• Scales automatically\n• Ideal for unpredictable/variable workloads\nCapacity Modes Comparison:\n| Mode | Best For | Pricing | Scaling |\n|------|----------|---------|---------|\n| On-Demand | Variable traffic | Per request | Automatic |\n| Provisioned | Predictable traffic | Per hour (RCU/WCU) | Manual or Auto Scaling |\nWhen to Use:\n• On-Demand: New tables, unpredictable, spiky traffic\n• Provisioned: Predictable, steady traffic, cost optimization\nCost: On-Demand can be more expensive for consistent workloads\nCan switch between modes once per 24 hours",
+    "isMultiAnswer": false,
+    "sourceModule": "Database",
+    "keepOrder": true
+  },
+  {
+    "id": "cvkd-14-5",
+    "question": "What VPC feature provides private connectivity to S3 and DynamoDB without cost?",
+    "options": {
+      "A": "NAT Gateway",
+      "B": "VPC Peering",
+      "C": "Gateway Endpoints",
+      "D": "Interface Endpoints"
+    },
+    "answer": "C",
+    "explanation": "Gateway endpoints for S3/DynamoDB are free and route-table based.",
+    "isMultiAnswer": false,
+    "sourceModule": "Networking",
+    "keepOrder": true
+  },
+  {
+    "id": "cvkd-09-10",
+    "question": "A company needs to store CloudWatch Logs for 10 years to meet compliance requirements. What is the MOST cost-effective approach?",
+    "options": {
+      "A": "Keep logs in CloudWatch Logs with 10-year retention",
+      "B": "Export logs to S3, then transition to S3 Glacier Deep Archive",
+      "C": "Export logs to S3, then use S3 Intelligent-Tiering",
+      "D": "Stream logs to Kinesis Data Firehose and store in Redshift"
+    },
+    "answer": "B",
+    "explanation": "• CloudWatch Logs retention is expensive for long-term storage\n• Export to S3 for cost-effective long-term storage\n• S3 Glacier Deep Archive is cheapest for archival ($0.00099 per GB/month)\n• S3 Intelligent-Tiering is more expensive than Glacier Deep Archive\n• Redshift is for analytics, not cost-effective archival",
+    "isMultiAnswer": false,
+    "sourceModule": "Monitoring",
+    "keepOrder": true
+  },
+  {
+    "id": "cvkd-10-12",
+    "question": "A company has 500 TB of data to migrate from on-premises to AWS. The internet connection is 1 Gbps, but business requirements prohibit using the full bandwidth. Which solution is MOST cost-effective?",
+    "options": {
+      "A": "Use AWS DataSync with bandwidth throttling",
+      "B": "Order multiple AWS Snowball devices",
+      "C": "Upgrade internet connection to 10 Gbps",
+      "D": "Use AWS Direct Connect with 10 Gbps connection"
+    },
+    "answer": "B",
+    "explanation": "• 500 TB is very large, Snowball is designed for this\n• Even with 1 Gbps, transfer would take months\n• Can't use full bandwidth due to business requirements\n• Snowball is faster and more cost-effective for large migrations\n• DataSync with throttling would be too slow\n• Upgrading connection is expensive\n• Direct Connect requires time to provision",
+    "isMultiAnswer": false,
+    "sourceModule": "Migration",
+    "keepOrder": true
+  },
+  {
+    "id": "cvkd-10-16",
+    "question": "A company wants to retire legacy applications that are no longer used as part of their cloud migration. Which migration strategy does this represent?",
+    "options": {
+      "A": "Rehost",
+      "B": "Replatform",
+      "C": "Retire",
+      "D": "Retain"
+    },
+    "answer": "C",
+    "explanation": "• Retire strategy identifies and turns off unused applications\n• Reduces cost and complexity\n• Part of the 6 R's migration framework\n• Rehost moves applications to cloud\n• Replatform optimizes during migration\n• Retain keeps applications on-premises",
+    "isMultiAnswer": false,
+    "sourceModule": "Migration",
+    "keepOrder": true
+  },
+  {
+    "id": "cvkd-11-2",
+    "question": "A solutions architect wants to reduce the cost of Athena queries on a large dataset stored in S3. The data is currently in CSV format and queries scan the entire dataset. What should be done to optimize costs?",
+    "options": {
+      "A": "Increase the Athena query timeout",
+      "B": "Convert data to Parquet format and partition by commonly queried fields",
+      "C": "Move data to Amazon Redshift",
+      "D": "Enable S3 versioning"
+    },
+    "answer": "B",
+    "explanation": "• Athena charges per TB scanned ($5/TB)\n• Parquet is columnar format, reduces data scanned by 30-90%\n• Partitioning limits data scanned to relevant partitions\n• Both optimizations significantly reduce costs\n• Increasing timeout doesn't reduce scanned data\n• Redshift adds infrastructure costs\n• S3 versioning doesn't affect query performance",
+    "isMultiAnswer": false,
+    "sourceModule": "Analytics",
+    "keepOrder": true
+  },
+  {
+    "id": "cvkd-11-5",
+    "question": "An Athena query is scanning 10 TB of data but only needs records from the last month. The S3 bucket structure is organized by year, month, and day. How can query performance and cost be improved?",
+    "options": {
+      "A": "Use S3 Select to filter data",
+      "B": "Create a partitioned table in Athena and query specific partitions",
+      "C": "Enable S3 Intelligent-Tiering",
+      "D": "Use Athena workgroups"
+    },
+    "answer": "B",
+    "explanation": "• Partitioning allows queries to scan only relevant data\n• WHERE clause with partition keys limits scan to specific partitions\n• Dramatically reduces data scanned and costs\n• Example: WHERE year='2024' AND month='01'\n• S3 Select reduces transfer but doesn't work with Athena\n• Intelligent-Tiering is for storage costs\n• Workgroups organize queries but don't optimize scans",
+    "isMultiAnswer": false,
+    "sourceModule": "Analytics",
+    "keepOrder": true
+  },
+  {
+    "id": "cvkd-11-14",
+    "question": "A company collects application logs in CloudWatch Logs and wants to analyze them using SQL queries. What is the MOST cost-effective solution?",
+    "options": {
+      "A": "Keep logs in CloudWatch and use Logs Insights",
+      "B": "Export logs to S3 and query with Athena",
+      "C": "Stream logs to Kinesis and use Data Analytics",
+      "D": "Load logs into Redshift"
+    },
+    "answer": "B",
+    "explanation": "• CloudWatch Logs storage is expensive for long-term retention\n• Export to S3 significantly reduces storage costs\n• Athena queries S3 data with SQL ($5/TB scanned)\n• Most cost-effective for infrequent analysis\n• Logs Insights is good for recent logs\n• Kinesis adds streaming costs\n• Redshift requires cluster costs",
+    "isMultiAnswer": false,
+    "sourceModule": "Analytics",
+    "keepOrder": true
+  },
+  {
+    "id": "cvkd-11-20",
+    "question": "An Athena workgroup is configured with a data usage control of 1 TB per day. A user's query would scan 1.5 TB of data. What happens?",
+    "options": {
+      "A": "The query runs and scans 1.5 TB",
+      "B": "The query is rejected",
+      "C": "The query runs but only scans 1 TB",
+      "D": "The user receives a warning but query proceeds"
+    },
+    "answer": "B",
+    "explanation": "• Workgroup data usage controls enforce limits\n• Queries exceeding the limit are rejected\n• Prevents cost overruns\n• User must optimize query or request limit increase\n• Query doesn't partially execute\n• Hard enforcement, not just a warning",
+    "isMultiAnswer": false,
+    "sourceModule": "Analytics",
+    "keepOrder": true
+  },
+  {
+    "id": "cvkd-12-7",
+    "question": "A company wants to minimize costs for a batch processing workload that runs nightly and can tolerate interruptions. Which compute option should be used?",
+    "options": {
+      "A": "On-Demand EC2 instances",
+      "B": "Reserved Instances",
+      "C": "Spot Instances",
+      "D": "Dedicated Hosts"
+    },
+    "answer": "C",
+    "explanation": "• Spot Instances can save up to 90% compared to On-Demand\n• Batch processing is fault-tolerant (can handle interruptions)\n• Can checkpoint progress and resume\n• Most cost-effective for this use case\n• On-Demand is more expensive\n• Reserved requires 1-3 year commitment\n• Dedicated Hosts are most expensive",
+    "isMultiAnswer": false,
+    "sourceModule": "Architecture Patterns",
+    "keepOrder": true
+  },
+  {
+    "id": "cvkd-12-20",
+    "question": "A company wants to optimize costs for a development environment that runs Monday-Friday, 9 AM-6 PM. The environment uses EC2, RDS, and NAT Gateway. What should be done?",
+    "options": {
+      "A": "Use Reserved Instances",
+      "B": "Use Instance Scheduler to start/stop resources outside business hours",
+      "C": "Migrate to Serverless",
+      "D": "Use Spot Instances"
+    },
+    "answer": "B",
+    "explanation": "• Instance Scheduler automatically starts/stops resources on schedule\n• Saves costs during nights and weekends (65% of week)\n• Works with EC2 and RDS\n• Reserved Instances require 1-3 year commitment, doesn't stop resources\n• Serverless may not support all workloads\n• Spot Instances can be interrupted during work hours\n• Scheduled stop/start is most cost-effective for dev environments",
+    "isMultiAnswer": false,
+    "sourceModule": "Architecture Patterns",
+    "keepOrder": true
+  },
+  {
+    "id": "cvkd-13-1",
+    "question": "A company has a web application running on 20 EC2 instances that operate 24/7 with consistent usage. The instances have been running for 2 years and are expected to run for at least 2 more years. What is the MOST cost-effective pricing model?",
+    "options": {
+      "A": "On-Demand Instances",
+      "B": "1-year Reserved Instances with No Upfront payment",
+      "C": "3-year Reserved Instances with All Upfront payment",
+      "D": "Spot Instances"
+    },
+    "answer": "C",
+    "explanation": "• Steady-state workload running 24/7 is perfect for Reserved Instances\n• 3-year term provides highest discount (up to 72%)\n• All Upfront payment provides maximum savings\n• Expected to run 2+ years, so 3-year commitment is justified\n• On-Demand is most expensive\n• Spot Instances can be interrupted\n• 1-year RI provides lower discount than 3-year",
+    "isMultiAnswer": false,
+    "sourceModule": "Cost Optimization",
+    "keepOrder": true
+  },
+  {
+    "id": "cvkd-13-2",
+    "question": "A company runs batch processing jobs that can be interrupted and resumed without data loss. The jobs run for 4-6 hours daily. What is the MOST cost-effective compute option?",
+    "options": {
+      "A": "On-Demand Instances",
+      "B": "Reserved Instances",
+      "C": "Spot Instances",
+      "D": "Dedicated Hosts"
+    },
+    "answer": "C",
+    "explanation": "• Spot Instances provide up to 90% savings vs On-Demand\n• Batch processing is fault-tolerant (can handle interruptions)\n• Jobs can checkpoint and resume\n• Perfect use case for Spot\n• On-Demand is too expensive\n• Reserved requires commitment (not needed for 4-6 hours daily)\n• Dedicated Hosts are most expensive",
+    "isMultiAnswer": false,
+    "sourceModule": "Cost Optimization",
+    "keepOrder": true
+  },
+  {
+    "id": "cvkd-13-3",
+    "question": "A solutions architect needs to reduce S3 storage costs for 500 TB of log data. Logs older than 30 days are rarely accessed but must be retained for 7 years for compliance. What should be done?",
+    "options": {
+      "A": "Keep all data in S3 Standard",
+      "B": "Use S3 lifecycle policies to transition data to S3 Glacier Deep Archive after 30 days",
+      "C": "Delete logs after 30 days",
+      "D": "Use S3 Intelligent-Tiering for all data"
+    },
+    "answer": "B",
+    "explanation": "• S3 Glacier Deep Archive is cheapest storage class ($0.00099/GB/month)\n• Lifecycle policies automatically transition objects\n• Meets 7-year retention requirement\n• Transition after 30 days when access becomes rare\n• S3 Standard costs $0.023/GB/month (23x more expensive)\n• Deleting violates compliance\n• Intelligent-Tiering costs more than Glacier Deep Archive\nSavings: 500 TB × ($0.023 - $0.00099) × 12 months = ~$132,000/year",
+    "isMultiAnswer": false,
+    "sourceModule": "Cost Optimization",
+    "keepOrder": true
+  },
+  {
+    "id": "cvkd-13-4",
+    "question": "An application uses a mix of EC2 instances (different families and sizes) across multiple regions, along with Fargate and Lambda. The usage is steady and predictable. Which pricing model provides the MOST flexibility and savings?",
+    "options": {
+      "A": "EC2 Reserved Instances",
+      "B": "Compute Savings Plans",
+      "C": "EC2 Instance Savings Plans",
+      "D": "On-Demand Instances"
+    },
+    "answer": "B",
+    "explanation": "• Compute Savings Plans apply to EC2, Fargate, and Lambda\n• Most flexible (any instance family, region, size)\n• Up to 66% discount\n• Automatically applies to eligible usage\n• EC2 RIs only cover EC2, not Fargate/Lambda\n• EC2 Instance Savings Plans limited to specific instance family\n• On-Demand provides no discount",
+    "isMultiAnswer": false,
+    "sourceModule": "Cost Optimization",
+    "keepOrder": true
+  },
+  {
+    "id": "cvkd-13-5",
+    "question": "A company wants to identify which EC2 instances are underutilized and could be downsized to reduce costs. Which AWS tool provides this recommendation?",
+    "options": {
+      "A": "AWS Budgets",
+      "B": "AWS Cost Explorer with Right-Sizing Recommendations",
+      "C": "AWS Trusted Advisor",
+      "D": "Both B and C"
+    },
+    "answer": "D",
+    "explanation": "• Cost Explorer provides right-sizing recommendations\n• Trusted Advisor also provides underutilized instance recommendations\n• Both analyze CloudWatch metrics (CPU, memory, network)\n• Both suggest smaller instance types and estimate savings\n• Budgets sets spending limits but doesn't analyze utilization\n• Using both tools provides comprehensive insights",
+    "isMultiAnswer": false,
+    "sourceModule": "Cost Optimization",
+    "keepOrder": true
+  },
+  {
+    "id": "cvkd-13-6",
+    "question": "A development team runs EC2 instances Monday-Friday, 9 AM-6 PM. The instances sit idle outside business hours. What is the MOST cost-effective approach?",
+    "options": {
+      "A": "Use Reserved Instances",
+      "B": "Use Spot Instances",
+      "C": "Use Instance Scheduler to automatically stop instances outside business hours",
+      "D": "Manually stop instances daily"
+    },
+    "answer": "C",
+    "explanation": "• Instance Scheduler automates start/stop based on schedules\n• Running only 45 hours/week instead of 168 hours saves ~73%\n• No manual intervention required\n• Reserved Instances charge 24/7 whether running or not\n• Spot Instances could be interrupted during work hours\n• Manual stopping is error-prone and requires effort\nSavings: Running 45/168 hours = 73% time savings",
+    "isMultiAnswer": false,
+    "sourceModule": "Cost Optimization",
+    "keepOrder": true
+  },
+  {
+    "id": "cvkd-13-7",
+    "question": "A company has multiple AWS accounts and wants to get volume discounts and consolidated billing. What should they implement?",
+    "options": {
+      "A": "AWS Budgets",
+      "B": "AWS Cost Explorer",
+      "C": "AWS Organizations with consolidated billing",
+      "D": "AWS Marketplace"
+    },
+    "answer": "C",
+    "explanation": "• AWS Organizations enables consolidated billing\n• Combines usage across all accounts for volume discounts\n• Single bill for all accounts\n• Shared Reserved Instances and Savings Plans\n• Cost Explorer and Budgets are reporting tools\n• Marketplace is for purchasing software",
+    "isMultiAnswer": false,
+    "sourceModule": "Cost Optimization",
+    "keepOrder": true
+  },
+  {
+    "id": "cvkd-13-8",
+    "question": "An application stores 1 PB of data in S3 with unpredictable access patterns. Some objects are accessed frequently, others rarely. What is the MOST cost-effective storage solution?",
+    "options": {
+      "A": "S3 Standard for all objects",
+      "B": "S3 Intelligent-Tiering",
+      "C": "Manually move objects to different storage classes",
+      "D": "S3 Glacier for all objects"
+    },
+    "answer": "B",
+    "explanation": "• S3 Intelligent-Tiering automatically moves objects between access tiers\n• Optimizes costs without manual intervention\n• Monitoring fee: $0.0025/1000 objects\n• No retrieval fees for Frequent/Infrequent tiers\n• S3 Standard wastes money on infrequently accessed data\n• Manual management is operationally intensive\n• Glacier has retrieval delays for frequent access",
+    "isMultiAnswer": false,
+    "sourceModule": "Cost Optimization",
+    "keepOrder": true
+  },
+  {
+    "id": "cvkd-13-9",
+    "question": "A company wants to forecast their AWS costs for the next 6 months based on current usage trends. Which tool should they use?",
+    "options": {
+      "A": "AWS Budgets",
+      "B": "AWS Cost Explorer with forecasting",
+      "C": "AWS Trusted Advisor",
+      "D": "AWS Cost and Usage Report"
+    },
+    "answer": "B",
+    "explanation": "• Cost Explorer provides cost forecasting up to 12 months\n• Based on historical usage patterns\n• Interactive graphs showing predictions\n• 80% confidence interval\n• Budgets sets alerts but doesn't forecast\n• Trusted Advisor provides recommendations\n• Cost and Usage Report is for detailed analysis",
+    "isMultiAnswer": false,
+    "sourceModule": "Cost Optimization",
+    "keepOrder": true
+  },
+  {
+    "id": "cvkd-13-10",
+    "question": "A company has 50 m5.large instances running continuously in us-east-1 with consistent usage. They want to purchase Reserved Instances. What type provides the highest discount?",
+    "options": {
+      "A": "Standard RI, 1-year, No Upfront",
+      "B": "Standard RI, 3-year, All Upfront",
+      "C": "Convertible RI, 3-year, All Upfront",
+      "D": "Convertible RI, 1-year, Partial Upfront"
+    },
+    "answer": "B",
+    "explanation": "• Standard RIs provide higher discount than Convertible (up to 72%)\n• 3-year term provides higher discount than 1-year\n• All Upfront payment provides highest discount\n• Consistent usage makes 3-year commitment viable\n• Convertible RIs have lower discount (up to 54%)\n• Partial/No Upfront have lower discounts",
+    "isMultiAnswer": false,
+    "sourceModule": "Cost Optimization",
+    "keepOrder": true
+  },
+  {
+    "id": "cvkd-13-11",
+    "question": "An RDS database runs continuously but only needs Multi-AZ during business hours for high availability. How can costs be optimized?",
+    "options": {
+      "A": "This is not possible; Multi-AZ cannot be toggled",
+      "B": "Disable Multi-AZ outside business hours, re-enable during business hours",
+      "C": "Use Aurora Serverless",
+      "D": "Use read replicas instead of Multi-AZ"
+    },
+    "answer": "B",
+    "explanation": "• Multi-AZ can be enabled/disabled (causes brief downtime)\n• For non-production databases, can disable outside business hours\n• Reduces costs by ~50% when disabled\n• Can be scripted/automated with Lambda\n• Aurora Serverless has different use case\n• Read replicas don't provide automatic failover\nNote: This is only suitable for non-production workloads",
+    "isMultiAnswer": false,
+    "sourceModule": "Cost Optimization",
+    "keepOrder": true
+  },
+  {
+    "id": "cvkd-13-12",
+    "question": "A company wants to track costs by department (Engineering, Marketing, Finance). How should they implement this?",
+    "options": {
+      "A": "Create separate AWS accounts for each department",
+      "B": "Use Cost Allocation Tags and activate them in the Billing console",
+      "C": "Use different regions for each department",
+      "D": "Create separate VPCs for each department"
+    },
+    "answer": "B",
+    "explanation": "• Cost Allocation Tags enable tracking costs by custom dimensions\n• Tag resources with \"Department\" key and values\n• Activate tags in Billing console to appear in reports\n• View costs grouped by department in Cost Explorer\n• Separate accounts add management overhead\n• Regions don't affect cost tracking\n• VPCs don't enable cost tracking",
+    "isMultiAnswer": false,
+    "sourceModule": "Cost Optimization",
+    "keepOrder": true
+  },
+  {
+    "id": "cvkd-13-13",
+    "question": "A Lambda function is configured with 3008 MB memory but only uses 512 MB. The function runs 10 million times per month. What should be done to optimize costs?",
+    "options": {
+      "A": "Increase memory to 10 GB",
+      "B": "Reduce memory allocation to 512 MB",
+      "C": "Switch to EC2",
+      "D": "Keep current configuration"
+    },
+    "answer": "B",
+    "explanation": "• Lambda charges based on GB-seconds (memory × duration)\n• Allocating 3008 MB when only 512 MB is used wastes money\n• Reducing to 512 MB reduces costs ~6x\n• Right-sizing memory is critical for Lambda cost optimization\n• Increasing memory increases costs\n• EC2 adds operational overhead\n• Current configuration is wasteful\nCalculation: 3008 MB vs 512 MB = 5.86x cost reduction",
+    "isMultiAnswer": false,
+    "sourceModule": "Cost Optimization",
+    "keepOrder": true
+  },
+  {
+    "id": "cvkd-13-14",
+    "question": "A company has Reserved Instances that are expiring soon. They want to know if they should renew. Which Cost Explorer feature helps with this decision?",
+    "options": {
+      "A": "Cost forecasting",
+      "B": "Reserved Instance Utilization report",
+      "C": "Right-sizing recommendations",
+      "D": "Savings Plans recommendations"
+    },
+    "answer": "B",
+    "explanation": "• RI Utilization report shows how much Reserved capacity is used\n• High utilization (>80%) indicates RI should be renewed\n• Low utilization suggests downsizing or not renewing\n• Also shows RI Coverage (what % of usage is covered)\n• Cost forecasting predicts future costs\n• Right-sizing is for instance size optimization\n• Savings Plans recommendations compare to RIs",
+    "isMultiAnswer": false,
+    "sourceModule": "Cost Optimization",
+    "keepOrder": true
+  },
+  {
+    "id": "cvkd-13-15",
+    "question": "Data transfer costs are high for a web application serving static content globally. How can data transfer costs be reduced?",
+    "options": {
+      "A": "Use S3 Transfer Acceleration",
+      "B": "Use CloudFront as a CDN",
+      "C": "Move data to Glacier",
+      "D": "Use larger EC2 instances"
+    },
+    "answer": "B",
+    "explanation": "• CloudFront reduces data transfer from origin\n• Caches content at edge locations globally\n• Data transfer from CloudFront to users is cheaper than from EC2/S3\n• Free data transfer from S3/EC2 to CloudFront\n• S3 Transfer Acceleration accelerates uploads, doesn't reduce costs\n• Glacier is for archival, not active content\n• Instance size doesn't affect transfer costs",
+    "isMultiAnswer": false,
+    "sourceModule": "Cost Optimization",
+    "keepOrder": true
+  },
+  {
+    "id": "cvkd-13-16",
+    "question": "A company wants to set a budget of $10,000/month and receive alerts at 80% and 100% of budget. Which service should be used?",
+    "options": {
+      "A": "AWS Cost Explorer",
+      "B": "AWS Budgets",
+      "C": "CloudWatch Alarms",
+      "D": "AWS Trusted Advisor"
+    },
+    "answer": "B",
+    "explanation": "• AWS Budgets creates custom cost and usage budgets\n• Set thresholds (80%, 100%) for alerts\n• Sends SNS notifications when thresholds are exceeded\n• Can set monthly, quarterly, or annual budgets\n• Cost Explorer analyzes costs but doesn't alert\n• CloudWatch monitors resources, not costs\n• Trusted Advisor provides recommendations",
+    "isMultiAnswer": false,
+    "sourceModule": "Cost Optimization",
+    "keepOrder": true
+  },
+  {
+    "id": "cvkd-13-17",
+    "question": "A company has a mix of Convertible and Standard Reserved Instances. They want to change instance families due to application changes. Which RIs can be modified?",
+    "options": {
+      "A": "Only Standard RIs",
+      "B": "Only Convertible RIs",
+      "C": "Both can be modified",
+      "D": "Neither can be modified"
+    },
+    "answer": "B",
+    "explanation": "• Convertible RIs can change instance family, OS, and tenancy\n• Provides flexibility for changing requirements\n• Standard RIs cannot change instance family\n• Standard RIs can only change instance size within same family\n• Trade-off: Convertible RIs have lower discount (54% vs 72%)",
+    "isMultiAnswer": false,
+    "sourceModule": "Cost Optimization",
+    "keepOrder": true
+  },
+  {
+    "id": "cvkd-13-18",
+    "question": "A database requires 3000 IOPS consistently. Currently using GP3 with 16,000 IOPS provisioned. What should be done to optimize costs?",
+    "options": {
+      "A": "Switch to GP2",
+      "B": "Reduce provisioned IOPS to 3000 on GP3",
+      "C": "Switch to Magnetic storage",
+      "D": "Keep current configuration"
+    },
+    "answer": "B",
+    "explanation": "• GP3 allows independent provisioning of IOPS\n• Reduce from 16,000 to 3,000 IOPS to reduce costs\n• Still provides required performance\n• GP2 IOPS scale with volume size (less flexible)\n• Magnetic storage has unpredictable performance\n• Current configuration over-provisions by 5x",
+    "isMultiAnswer": false,
+    "sourceModule": "Cost Optimization",
+    "keepOrder": true
+  },
+  {
+    "id": "cvkd-13-19",
+    "question": "A company wants to identify unused EBS volumes and old snapshots to reduce costs. Which tools can help?",
+    "options": {
+      "A": "AWS Trusted Advisor only",
+      "B": "AWS Cost Explorer only",
+      "C": "Both Trusted Advisor and custom scripts/AWS Config",
+      "D": "AWS Budgets"
+    },
+    "answer": "C",
+    "explanation": "• Trusted Advisor identifies unattached EBS volumes\n• Custom scripts can identify old snapshots\n• AWS Config Rules can detect unattached volumes\n• Combine multiple approaches for comprehensive cleanup\n• Cost Explorer shows costs but doesn't identify unused resources\n• Budgets sets limits but doesn't identify waste",
+    "isMultiAnswer": false,
+    "sourceModule": "Cost Optimization",
+    "keepOrder": true
+  },
+  {
+    "id": "cvkd-13-20",
+    "question": "A company runs a web application with unpredictable traffic that can spike 10x instantly. They want to minimize costs while ensuring performance. What architecture should be used?",
+    "options": {
+      "A": "Fixed number of EC2 On-Demand instances",
+      "B": "EC2 Auto Scaling with target tracking + Spot Instances",
+      "C": "Large Reserved Instances",
+      "D": "Manual scaling with CloudWatch alarms"
+    },
+    "answer": "B",
+    "explanation": "• Auto Scaling automatically adjusts capacity based on demand\n• Target tracking scales based on metrics (CPU, requests, etc.)\n• Spot Instances reduce costs (up to 90%) for scale-out capacity\n• Can combine On-Demand (baseline) + Spot (spikes)\n• Fixed capacity wastes money during low traffic\n• Reserved Instances charge for capacity even if unused\n• Manual scaling is slow and error-prone",
+    "isMultiAnswer": false,
+    "sourceModule": "Cost Optimization",
+    "keepOrder": true
+  },
+  {
+    "id": "cvkd-14-13",
+    "question": "Which services identify underutilized EC2 instances? (Choose 2)",
+    "options": {
+      "A": "CloudWatch",
+      "B": "SNS",
+      "C": "Trusted Advisor",
+      "D": "CloudTrail",
+      "E": "Config"
+    },
+    "answer": [
+      "A",
+      "C"
+    ],
+    "explanation": "CloudWatch metrics and Trusted Advisor checks identify low-utilization instances.",
+    "isMultiAnswer": true,
+    "sourceModule": "Cost Optimization",
+    "keepOrder": true
+  },
+  {
+    "id": "cvkd-14-14",
+    "question": "Most cost-effective connectivity for small vendor team to VPC databases?",
+    "options": {
+      "A": "AWS Client VPN",
+      "B": "Direct Connect",
+      "C": "Site-to-Site VPN to VGW",
+      "D": "Site-to-Site VPN to Transit Gateway"
+    },
+    "answer": "A",
+    "explanation": "Client VPN provides user-level auth, pay-as-you-go pricing, minimal setup.",
+    "isMultiAnswer": false,
+    "sourceModule": "Cost Optimization",
+    "keepOrder": true
+  }
+]

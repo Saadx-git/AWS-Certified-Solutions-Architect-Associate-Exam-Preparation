@@ -1,0 +1,877 @@
+[
+  {
+    "id": "saa-d2-001",
+    "question": "A web application must remain available even if an entire Availability Zone fails. Which architecture pattern achieves this?",
+    "options": {
+      "A": "Deploy to a single AZ with Auto Scaling",
+      "B": "Deploy across multiple AZs with an Application Load Balancer",
+      "C": "Deploy to a single AZ with a larger instance type",
+      "D": "Deploy to a single Region with CloudFront"
+    },
+    "answer": "B",
+    "explanation": "Multi-AZ deployment with an ALB distributes traffic across AZs, providing resilience against a single AZ failure. A single AZ deployment, regardless of scaling or instance size, cannot survive an AZ outage.",
+    "isMultiAnswer": false
+  },
+  {
+    "id": "saa-d2-002",
+    "question": "Which Amazon RDS feature provides automatic failover to a standby replica in a different Availability Zone?",
+    "options": {
+      "A": "Read Replicas",
+      "B": "Multi-AZ deployment",
+      "C": "Aurora Serverless",
+      "D": "RDS Proxy"
+    },
+    "answer": "B",
+    "explanation": "Multi-AZ deployment maintains a synchronous standby replica in a different AZ with automatic failover. Read Replicas are for read scaling, not automatic failover. Aurora Serverless auto-scales capacity. RDS Proxy manages database connections.",
+    "isMultiAnswer": false
+  },
+  {
+    "id": "saa-d2-003",
+    "question": "A company needs to decouple their application components to handle variable processing loads. Which service should they use?",
+    "options": {
+      "A": "Amazon SQS",
+      "B": "Amazon RDS",
+      "C": "Amazon EC2",
+      "D": "Amazon S3"
+    },
+    "answer": "A",
+    "explanation": "Amazon SQS is a fully managed message queuing service that decouples application components. RDS is a database service. EC2 is a compute service. S3 is object storage.",
+    "isMultiAnswer": false
+  },
+  {
+    "id": "saa-d2-004",
+    "question": "Which S3 storage class should be used for data that is accessed less than once per quarter and can tolerate retrieval times of 12 hours?",
+    "options": {
+      "A": "S3 Standard",
+      "B": "S3 Glacier Instant Retrieval",
+      "C": "S3 Glacier Deep Archive",
+      "D": "S3 One Zone-IA"
+    },
+    "answer": "C",
+    "explanation": "Glacier Deep Archive is the lowest-cost storage class, suitable for data accessed rarely with retrieval times of 12-48 hours. Glacier Instant Retrieval provides millisecond access. One Zone-IA stores data in one AZ.",
+    "isMultiAnswer": false
+  },
+  {
+    "id": "saa-d2-005",
+    "question": "An application uses Amazon DynamoDB and must be able to recover from accidental table deletion. Which feature should be enabled?",
+    "options": {
+      "A": "DynamoDB Streams",
+      "B": "Point-in-time recovery (PITR)",
+      "C": "DynamoDB Accelerator (DAX)",
+      "D": "Global tables"
+    },
+    "answer": "B",
+    "explanation": "Point-in-time recovery allows continuous backups of DynamoDB tables and restoration to any point in the last 35 days. Streams captures table changes. DAX is an in-memory cache. Global tables provide multi-region replication.",
+    "isMultiAnswer": false
+  },
+  {
+    "id": "cvkd-01-1",
+    "question": "A company is deploying a new application on AWS and needs to ensure the highest level of availability and fault tolerance. The application must continue to operate even if an entire data center fails. Which AWS infrastructure component should be used?",
+    "options": {
+      "A": "Deploy across multiple Edge Locations",
+      "B": "Deploy across multiple Availability Zones within a single Region",
+      "C": "Deploy across multiple Regions",
+      "D": "Deploy using AWS Local Zones"
+    },
+    "answer": "B",
+    "explanation": "• Availability Zones (AZs) are separate data centers within a Region\n• Deploying across multiple AZs protects against data center failure\n• This is the standard approach for high availability within a Region\n• Option C (multiple Regions) is for disaster recovery, not just data center failure\n• Edge Locations are for content delivery, not application hosting\n• Local Zones are for ultra-low latency but don't provide the same fault tolerance",
+    "isMultiAnswer": false,
+    "sourceModule": "AWS Fundamentals",
+    "keepOrder": true
+  },
+  {
+    "id": "cvkd-01-6",
+    "question": "Which pillar of the AWS Well-Architected Framework focuses on the ability to recover from failures and dynamically acquire computing resources to meet demand?",
+    "options": {
+      "A": "Operational Excellence",
+      "B": "Security",
+      "C": "Reliability",
+      "D": "Performance Efficiency"
+    },
+    "answer": "C",
+    "explanation": "• Reliability pillar focuses on recovery from failures and maintaining workload functionality\n• Key aspects: fault tolerance, disaster recovery, self-healing\n• Operational Excellence focuses on operations and monitoring\n• Security focuses on protecting information and systems\n• Performance Efficiency focuses on using resources efficiently",
+    "isMultiAnswer": false,
+    "sourceModule": "AWS Fundamentals",
+    "keepOrder": true
+  },
+  {
+    "id": "cvkd-01-13",
+    "question": "A solutions architect needs to design a system that follows the \"Design for Failure\" principle of the Well-Architected Framework. Which approach should be taken?",
+    "options": {
+      "A": "Use only the largest EC2 instance types to prevent failures",
+      "B": "Design the application to handle component failures gracefully",
+      "C": "Deploy all resources in a single Availability Zone for simplicity",
+      "D": "Rely on AWS Support to handle all failures"
+    },
+    "answer": "B",
+    "explanation": "• \"Design for Failure\" means assuming components will fail and planning accordingly\n• Applications should handle failures gracefully with retry logic, health checks, etc.\n• Larger instances don't prevent failures\n• Single AZ deployment increases failure risk\n• You must design for failure, not rely solely on support\n• Proper approach: graceful degradation, automatic recovery",
+    "isMultiAnswer": false,
+    "sourceModule": "AWS Fundamentals",
+    "keepOrder": true
+  },
+  {
+    "id": "cvkd-01-20",
+    "question": "What is the primary purpose of Availability Zones within an AWS Region?",
+    "options": {
+      "A": "To provide different pricing tiers",
+      "B": "To enable fault tolerance and high availability",
+      "C": "To support different AWS services",
+      "D": "To reduce data transfer costs"
+    },
+    "answer": "B",
+    "explanation": "• Availability Zones are isolated locations within a Region\n• Primary purpose: fault tolerance and high availability\n• Each AZ has independent power, cooling, networking\n• Deploying across AZs protects against single point of failure\n• Not for pricing, service availability, or cost reduction\n• Core purpose: resilience and availability",
+    "isMultiAnswer": false,
+    "sourceModule": "AWS Fundamentals",
+    "keepOrder": true
+  },
+  {
+    "id": "cvkd-03-2",
+    "question": "An application experiences predictable traffic spikes every Monday at 9 AM. What is the MOST cost-effective Auto Scaling approach?",
+    "options": {
+      "A": "Target Tracking Scaling",
+      "B": "Simple Scaling",
+      "C": "Step Scaling",
+      "D": "Scheduled Scaling"
+    },
+    "answer": "D",
+    "explanation": "• Scheduled Scaling scales based on predefined schedule\n• Perfect for predictable traffic patterns\n• Scales before traffic spike occurs (proactive)\n• Most cost-effective for known patterns\nSchedule Example:\n• Option A: Target Tracking is reactive, scales after metric changes\n• Option B/C: Step/Simple scaling are reactive\n• Scheduled = Proactive, Target/Step/Simple = Reactive",
+    "isMultiAnswer": false,
+    "sourceModule": "Compute",
+    "keepOrder": true
+  },
+  {
+    "id": "cvkd-03-13",
+    "question": "An Auto Scaling group has 10 instances. An administrator manually terminates 3 instances. What happens next?",
+    "options": {
+      "A": "Auto Scaling terminates 3 more instances",
+      "B": "Auto Scaling launches 3 new instances",
+      "C": "Auto Scaling does nothing",
+      "D": "Auto Scaling sends an alert"
+    },
+    "answer": "B",
+    "explanation": "• Auto Scaling maintains desired capacity\n• If instances are terminated (manually or automatically), ASG replaces them\n• Ensures desired count is maintained\nAuto Scaling Group Configuration:\n• Minimum: Minimum number of instances\n• Desired: Target number of instances\n• Maximum: Maximum number of instances\nScaling Activities:\n• Scale out: Launch instances (desired < current)\n• Scale in: Terminate instances (desired > current)\n• Replace unhealthy: Terminate and replace\n• Rebalance across AZs\nInstance Protection:\n• Can enable scale-in protection on specific instances\n• Prevents Auto Scaling from terminating protected instances\n• Manual termination still works",
+    "isMultiAnswer": false,
+    "sourceModule": "Compute",
+    "keepOrder": true
+  },
+  {
+    "id": "cvkd-03-14",
+    "question": "A batch processing application uses Lambda functions but needs to coordinate multiple steps with error handling and retries. Which service should be used?",
+    "options": {
+      "A": "Amazon SQS",
+      "B": "Amazon SNS",
+      "C": "AWS Step Functions",
+      "D": "Amazon EventBridge"
+    },
+    "answer": "C",
+    "explanation": "• AWS Step Functions orchestrates serverless workflows\n• Coordinate multiple Lambda functions\n• Built-in error handling, retries, parallel execution\n• Visual workflow designer\nStep Functions Features:\n• State machine: Define workflow as states\n• Error handling: Catch errors, retry logic\n• Parallel execution: Run steps concurrently\n• Wait states: Delays between steps\n• Choice states: Conditional logic\n• Map states: Iterate over arrays\nWorkflow Types:\n• Standard: Long-running (up to 1 year), exactly-once execution\n• Express: Short-lived (5 min), at-least-once, high-rate\nUse Cases:\n• ETL pipelines\n• Order processing\n• Video processing\n• Machine learning workflows\nStep Functions vs Alternatives:\n• SQS: Message queue, no orchestration\n• SNS: Pub/sub messaging, no orchestration\n• EventBridge: Event routing, simpler workflows",
+    "isMultiAnswer": false,
+    "sourceModule": "Compute",
+    "keepOrder": true
+  },
+  {
+    "id": "cvkd-03-17",
+    "question": "An Auto Scaling group needs to ensure that newly launched instances are ready to serve traffic before receiving requests. What should be configured?",
+    "options": {
+      "A": "EC2 Status Checks",
+      "B": "ELB Health Checks",
+      "C": "Auto Scaling Health Check Grace Period",
+      "D": "CloudWatch Alarms"
+    },
+    "answer": "C",
+    "explanation": "• Health Check Grace Period gives instances time to boot and pass checks\n• Prevents premature termination during initialization\n• Default: 300 seconds (5 minutes)\n• Should be longer than application startup time\nAuto Scaling Health Checks:\n• EC2 health check: Instance running (default)\n• ELB health check: Instance passes load balancer health checks\n• Grace period applies to both types\nRecommended Configuration:\n1. Set grace period > application startup time\n2. Enable ELB health checks\n3. Configure ELB health check with appropriate interval/threshold",
+    "isMultiAnswer": false,
+    "sourceModule": "Compute",
+    "keepOrder": true
+  },
+  {
+    "id": "cvkd-03-19",
+    "question": "An application running on Lambda is invoked by S3 events. During peak times, thousands of files are uploaded simultaneously. How should Lambda handle this?",
+    "options": {
+      "A": "Increase Lambda memory",
+      "B": "Enable Lambda reserved concurrency",
+      "C": "Lambda automatically scales concurrently",
+      "D": "Use Step Functions"
+    },
+    "answer": "C",
+    "explanation": "• Lambda automatically scales to handle concurrent invocations\n• Each S3 event triggers separate Lambda invocation\n• Default account concurrency: 1000 (can request increase)\n• No configuration needed for basic scaling\nLambda Concurrency Types:\n• Account concurrency: Total concurrent executions across all functions (1000 default)\n• Reserved concurrency: Dedicated concurrency for specific function\n• Provisioned concurrency: Pre-initialized instances (reduce cold starts)\nWhen to use Reserved Concurrency:\n• Limit function concurrency (prevent overwhelming downstream)\n• Guarantee concurrency for critical functions\n• Prevent one function from consuming all account concurrency",
+    "isMultiAnswer": false,
+    "sourceModule": "Compute",
+    "keepOrder": true
+  },
+  {
+    "id": "cvkd-03-20",
+    "question": "A web application needs to maintain session state. The application runs on multiple EC2 instances behind an Application Load Balancer. How should session state be managed?",
+    "options": {
+      "A": "Store session data on EC2 instance local storage",
+      "B": "Enable sticky sessions on ALB",
+      "C": "Store session data in Amazon ElastiCache or DynamoDB",
+      "D": "Use NLB instead of ALB"
+    },
+    "answer": "C",
+    "explanation": "• External session storage (ElastiCache/DynamoDB) is best practice\n• Sessions accessible from any instance\n• Survives instance failures\n• True stateless architecture\nSession Management Options:\n| Option | Pros | Cons |\n|--------|------|------|\n| ElastiCache/DynamoDB | Stateless, scalable, resilient | Additional service |\n| Sticky Sessions | Simple | Uneven load, not resilient |\n| Local Storage | Fast | Lost on instance failure |\nWhy ElastiCache/DynamoDB is Better:\n• ✅ Any instance can serve any request\n• ✅ Auto Scaling works properly\n• ✅ Instance failure doesn't lose sessions\n• ✅ Better load distribution\nSticky Sessions Issues:\n• Uneven instance utilization\n• New instances get no traffic initially\n• Instance failure = lost sessions\n• Use only if refactoring is not possible",
+    "isMultiAnswer": false,
+    "sourceModule": "Compute",
+    "keepOrder": true
+  },
+  {
+    "id": "cvkd-14-1",
+    "question": "An Auto Scaling group isn't responding to CloudWatch alarms despite the alarm firing. What's the most likely cause?",
+    "options": {
+      "A": "Wrong CloudWatch metric configured",
+      "B": "The Auto Scaling group is in cooldown period",
+      "C": "Minimum size of ASG is 0",
+      "D": "Desired size of ASG is 0"
+    },
+    "answer": "B",
+    "explanation": "Cooldown periods suppress scaling actions to let metrics stabilize after a scaling event.",
+    "isMultiAnswer": false,
+    "sourceModule": "Compute",
+    "keepOrder": true
+  },
+  {
+    "id": "cvkd-14-2",
+    "question": "You need to upgrade one EC2 instance in an ASG without receiving traffic. What should you do?",
+    "options": {
+      "A": "Hibernate the instance",
+      "B": "Use cooldown timers",
+      "C": "Put instance in Standby, upgrade, return to InService",
+      "D": "Use lifecycle hooks"
+    },
+    "answer": "C",
+    "explanation": "Standby detaches from load balancing while retaining in ASG, preventing replacement.",
+    "isMultiAnswer": false,
+    "sourceModule": "Compute",
+    "keepOrder": true
+  },
+  {
+    "id": "cvkd-04-9",
+    "question": "A company needs to replicate S3 objects from us-east-1 to eu-west-1 for disaster recovery. What feature should be enabled?",
+    "options": {
+      "A": "S3 Versioning",
+      "B": "S3 Cross-Region Replication (CRR)",
+      "C": "S3 Same-Region Replication (SRR)",
+      "D": "S3 Transfer Acceleration"
+    },
+    "answer": "B",
+    "explanation": "• S3 Cross-Region Replication (CRR) replicates objects across regions\n• Automatic, asynchronous replication\n• Requires versioning enabled on both buckets\n• Use cases: Compliance, disaster recovery, latency reduction\nCRR Requirements:\n1. Versioning enabled on source and destination\n2. Appropriate IAM permissions\n3. Different AWS regions\nCRR vs SRR:\n• CRR: Different regions, disaster recovery, compliance\n• SRR: Same region, log aggregation, replication between accounts\nReplication Options:\n• Replication Time Control (RTC): 99.99% replicated within 15 minutes\n• Delete marker replication: Optional\n• Existing object replication: Manual batch operation",
+    "isMultiAnswer": false,
+    "sourceModule": "Storage",
+    "keepOrder": true
+  },
+  {
+    "id": "cvkd-04-11",
+    "question": "A company wants to ensure deleted S3 objects can be recovered for 30 days. What should be enabled?",
+    "options": {
+      "A": "S3 Lifecycle Policies",
+      "B": "S3 Versioning",
+      "C": "S3 Object Lock",
+      "D": "MFA Delete"
+    },
+    "answer": "B",
+    "explanation": "• S3 Versioning preserves all versions of objects\n• Deleted objects become delete markers (recoverable)\n• Previous versions retained\n• Protection against accidental deletion\nS3 Versioning Features:\n• Stores all versions (including deleted)\n• Recover from accidental deletes\n• Recover from application failures\n• Can suspend (not disable completely)\n• Each version counted for storage costs\nRelated Features:\n• MFA Delete: Requires MFA to delete versions or suspend versioning\n• Object Lock: WORM (Write Once Read Many), compliance\n• Lifecycle: Transition or delete versions after time period\nBest Practice: Enable versioning + lifecycle to delete old versions",
+    "isMultiAnswer": false,
+    "sourceModule": "Storage",
+    "keepOrder": true
+  },
+  {
+    "id": "cvkd-04-15",
+    "question": "An application writes data to S3 frequently. The company wants to be notified immediately when objects are created. What should be configured?",
+    "options": {
+      "A": "S3 Event Notifications",
+      "B": "CloudWatch Logs",
+      "C": "AWS Config",
+      "D": "CloudTrail"
+    },
+    "answer": "A",
+    "explanation": "• S3 Event Notifications trigger on bucket events\n• Near real-time notifications\n• Destinations: SNS, SQS, Lambda\nS3 Events:\n• Object created (PUT, POST, COPY, CompleteMultipartUpload)\n• Object deleted\n• Object restored from Glacier\n• Replication events\n• Lifecycle transitions\nEvent Notification Setup:\nCommon Patterns:\n• S3 → Lambda: Process uploaded files\n• S3 → SQS: Queue processing\n• S3 → SNS: Multi-subscriber notifications\nAlternative: EventBridge (more advanced filtering)",
+    "isMultiAnswer": false,
+    "sourceModule": "Storage",
+    "keepOrder": true
+  },
+  {
+    "id": "cvkd-04-19",
+    "question": "A database backup is stored in S3. The company wants to ensure the backup can be restored quickly if needed. What feature should be enabled?",
+    "options": {
+      "A": "S3 Transfer Acceleration",
+      "B": "S3 Versioning",
+      "C": "S3 Cross-Region Replication",
+      "D": "Enable S3 Retrieval directly"
+    },
+    "answer": "B",
+    "explanation": "• S3 Versioning for backup protection:\n• Immediate access to all versions\n• Protect against accidental deletion/overwrite\n• Quick recovery (millisecond retrieval)\n• Keep multiple backup versions\nBackup Best Practices:\n1. Enable versioning\n2. Use lifecycle policies to transition old versions\n3. Enable Cross-Region Replication for DR\n4. Tag backup objects\n5. Test restore procedures\nAdditional Protection:\n• CRR: Geographic redundancy\n• Object Lock: Immutable backups\n• MFA Delete: Prevent accidental deletion\nStorage Class: Use Standard or Standard-IA for quick restore",
+    "isMultiAnswer": false,
+    "sourceModule": "Storage",
+    "keepOrder": true
+  },
+  {
+    "id": "cvkd-05-7",
+    "question": "A company needs to run an RDS database with automatic failover to a standby instance in another AZ. What should be configured?",
+    "options": {
+      "A": "RDS Read Replicas",
+      "B": "RDS Multi-AZ Deployment",
+      "C": "RDS Snapshots",
+      "D": "RDS Cross-Region Replication"
+    },
+    "answer": "B",
+    "explanation": "• RDS Multi-AZ provides high availability\n• Synchronous replication to standby\n• Automatic failover (1-2 minutes)\n• Same region, different AZ\n• No manual intervention\nMulti-AZ vs Read Replicas:\n| Feature | Multi-AZ | Read Replicas |\n|---------|----------|---------------|\n| Purpose | High availability | Read scaling |\n| Replication | Synchronous | Asynchronous |\n| Failover | Automatic | Manual promotion |\n| Access | Standby not accessible | Can read from replicas |\n| Region | Same | Same or cross-region |\nMulti-AZ Failover Triggers:\n• AZ failure\n• Instance failure\n• Storage failure\n• Software patching (planned)",
+    "isMultiAnswer": false,
+    "sourceModule": "Database",
+    "keepOrder": true
+  },
+  {
+    "id": "cvkd-05-11",
+    "question": "A global application requires DynamoDB tables to be replicated across multiple AWS regions with low-latency local reads and writes. Which feature should be used?",
+    "options": {
+      "A": "DynamoDB Streams",
+      "B": "DynamoDB Global Tables",
+      "C": "DynamoDB Cross-Region Replication",
+      "D": "AWS Database Migration Service"
+    },
+    "answer": "B",
+    "explanation": "• DynamoDB Global Tables:\n• Multi-region, multi-active replication\n• Bi-directional replication\n• Local read/write in each region\n• Sub-second latency\n• Conflict resolution (last writer wins)\nGlobal Tables Requirements:\n• DynamoDB Streams enabled\n• Same table name across regions\n• Same primary key structure\nUse Cases:\n• Global applications\n• Disaster recovery\n• Multi-region high availability\n• Reduce latency for global users",
+    "isMultiAnswer": false,
+    "sourceModule": "Database",
+    "keepOrder": true
+  },
+  {
+    "id": "cvkd-05-12",
+    "question": "A company needs to ensure RDS database backups are retained for 90 days for compliance. What should be configured?",
+    "options": {
+      "A": "Automated Backups with 90-day retention",
+      "B": "Manual Snapshots",
+      "C": "Both automated backups (35 days) and manual snapshots",
+      "D": "RDS Cross-Region Replication"
+    },
+    "answer": "C",
+    "explanation": "• RDS Automated Backups: Max 35 days retention\n• Manual Snapshots: Retained until explicitly deleted\n• For > 35 days: Use manual snapshots\nRDS Backup Types:\n| Type | Retention | Deleted with DB | Use Case |\n|------|-----------|-----------------|----------|\n| Automated | 1-35 days | Yes | Point-in-time recovery |\n| Manual | Until deleted | No | Long-term retention |\nBest Practice for Long Retention:\n1. Enable automated backups (35 days)\n2. Create manual snapshots for long-term\n3. Use lifecycle policies to copy to S3/Glacier\nAutomated Backup Features:\n• Daily full snapshot\n• Transaction logs every 5 minutes\n• Point-in-time recovery within retention period",
+    "isMultiAnswer": false,
+    "sourceModule": "Database",
+    "keepOrder": true
+  },
+  {
+    "id": "cvkd-05-14",
+    "question": "A company wants to migrate an on-premises Oracle database to AWS with minimal downtime. Which service should be used?",
+    "options": {
+      "A": "AWS Database Migration Service (DMS)",
+      "B": "AWS DataSync",
+      "C": "AWS Snowball",
+      "D": "Manual export/import"
+    },
+    "answer": "A",
+    "explanation": "• AWS DMS (Database Migration Service):\n• Migrate databases with minimal downtime\n• Source database remains operational\n• Supports homogeneous and heterogeneous migrations\n• Continuous data replication\nDMS Migration Types:\n1. Homogeneous: Oracle → Oracle, MySQL → Aurora MySQL\n2. Heterogeneous: Oracle → Aurora PostgreSQL (use SCT)\nDMS Features:\n• Continuous replication\n• Multi-AZ for high availability\n• Automatic failover\n• Supports many database engines\nMigration Steps:\n1. Create replication instance\n2. Configure source and target endpoints\n3. Create migration task\n4. Full load + CDC (Change Data Capture)\n5. Cutover when ready",
+    "isMultiAnswer": false,
+    "sourceModule": "Database",
+    "keepOrder": true
+  },
+  {
+    "id": "cvkd-05-18",
+    "question": "A company wants to track changes to DynamoDB items in real-time to update materialized views and trigger workflows. Which feature should be used?",
+    "options": {
+      "A": "DynamoDB Auto Scaling",
+      "B": "DynamoDB Streams",
+      "C": "DynamoDB Backups",
+      "D": "CloudWatch Events"
+    },
+    "answer": "B",
+    "explanation": "• DynamoDB Streams:\n• Ordered record of item-level changes\n• Near real-time (typically < 1 second)\n• 24-hour retention\n• Exactly-once delivery\nStream View Types:\n• KEYS_ONLY: Only key attributes\n• NEW_IMAGE: Entire item after change\n• OLD_IMAGE: Entire item before change\n• NEW_AND_OLD_IMAGES: Both before and after\nUse Cases:\n• Update materialized views\n• Trigger Lambda functions\n• Cross-region replication (Global Tables)\n• Data pipelines\n• Analytics\nCommon Pattern: DynamoDB Streams → Lambda → Process changes",
+    "isMultiAnswer": false,
+    "sourceModule": "Database",
+    "keepOrder": true
+  },
+  {
+    "id": "cvkd-14-8",
+    "question": "Multi-AZ RDS deployment provides:",
+    "options": {
+      "A": "Read scaling",
+      "B": "Automatic failover for high availability",
+      "C": "Cross-region disaster recovery",
+      "D": "Cost optimization"
+    },
+    "answer": "B",
+    "explanation": "Multi-AZ maintains synchronous standby for automatic failover, not for reads.",
+    "isMultiAnswer": false,
+    "sourceModule": "Database",
+    "keepOrder": true
+  },
+  {
+    "id": "cvkd-06-9",
+    "question": "An application needs to distribute traffic across EC2 instances in multiple Availability Zones. The instances fail health checks intermittently. What should be configured?",
+    "options": {
+      "A": "Increase health check interval",
+      "B": "Configure unhealthy threshold",
+      "C": "Use health check grace period",
+      "D": "Disable health checks"
+    },
+    "answer": "B",
+    "explanation": "• Unhealthy threshold: Number of consecutive failed checks before marking unhealthy\n• Prevents temporary issues from removing instances\n• Balance between responsiveness and stability\nHealth Check Parameters:\n• HealthCheckIntervalSeconds: Time between checks (5-300s)\n• HealthyThresholdCount: Consecutive successes to mark healthy\n• UnhealthyThresholdCount: Consecutive failures to mark unhealthy\n• HealthCheckTimeoutSeconds: Time to wait for response\nBest Practices:\n• Set appropriate thresholds for application\n• Monitor health check metrics\n• Use ALB health checks for HTTP endpoints\n• Consider application startup time",
+    "isMultiAnswer": false,
+    "sourceModule": "Networking",
+    "keepOrder": true
+  },
+  {
+    "id": "cvkd-06-14",
+    "question": "An application running on EC2 instances needs to maintain client connections to the same instance for session persistence. Which load balancer feature should be enabled?",
+    "options": {
+      "A": "Cross-Zone Load Balancing",
+      "B": "Connection Draining",
+      "C": "Sticky Sessions",
+      "D": "Health Checks"
+    },
+    "answer": "C",
+    "explanation": "• Sticky Sessions (Session Affinity) routes requests from same client to same instance\n• Uses cookies to track sessions\n• Duration-based or application-based cookies\nALB Sticky Session Types:\n• Duration-based: LB-generated cookie (AWSALB)\n• Application-based: Application-generated cookie\nSticky Sessions Limitations:\n• Can cause uneven load distribution\n• Instance failure = lost sessions\nBetter Alternative: \n• Store sessions in ElastiCache or DynamoDB\n• True stateless architecture",
+    "isMultiAnswer": false,
+    "sourceModule": "Networking",
+    "keepOrder": true
+  },
+  {
+    "id": "cvkd-06-16",
+    "question": "A company needs a highly available solution for connecting on-premises data center to AWS. What should be implemented?",
+    "options": {
+      "A": "Single Direct Connect connection",
+      "B": "Redundant Direct Connect connections to different locations",
+      "C": "Site-to-Site VPN as backup to Direct Connect",
+      "D": "Both B and C (Maximum redundancy)"
+    },
+    "answer": "D",
+    "explanation": "Maximum High Availability:\n• Multiple Direct Connect connections in different locations\n• Site-to-Site VPN as backup\n• Redundant customer routers\n• Multiple VPN tunnels\nHA Architecture Layers:\n1. Redundant DX connections: Different locations\n2. Redundant customer routers: No single point failure\n3. VPN backup: Failover if DX fails\n4. Multiple VPN tunnels: AWS provides 2 tunnels per connection\nBenefits:\n• 99.99% availability possible\n• Automatic failover\n• Protection against location/connection failures",
+    "isMultiAnswer": false,
+    "sourceModule": "Networking",
+    "keepOrder": true
+  },
+  {
+    "id": "cvkd-08-1",
+    "question": "A microservices architecture needs asynchronous communication where multiple services must process the same message independently. Which AWS service is MOST appropriate?",
+    "options": {
+      "A": "Amazon SQS Standard Queue",
+      "B": "Amazon SNS",
+      "C": "Amazon Kinesis Data Streams",
+      "D": "AWS Step Functions"
+    },
+    "answer": "B",
+    "explanation": "• Amazon SNS (Simple Notification Service) provides pub/sub messaging pattern\n• One message published → Multiple subscribers receive copy\n• Push-based delivery (proactive)\n• Perfect for fan-out scenarios\nSNS Architecture:\nSNS Features:\n• Message Filtering: Subscribers receive only relevant messages\n• Multiple Protocols: SQS, Lambda, HTTP/HTTPS, Email, SMS, Mobile Push\n• Message Attributes: Metadata for filtering\n• Fan-out: 1-to-many delivery\n• FIFO Topics: Ordered, exactly-once delivery\nSNS vs SQS:\n| Feature | SNS | SQS |\n|---------|-----|-----|\n| Pattern | Pub/Sub (1-to-many) | Queue (1-to-1) |\n| Delivery | Push | Pull |\n| Subscribers | Multiple (fan-out) | Single consumer per message |\n| Retention | No retention | Up to 14 days |\n| Use Case | Notifications, fan-out | Decoupling, buffering |",
+    "isMultiAnswer": false,
+    "sourceModule": "Application Integration",
+    "keepOrder": true
+  },
+  {
+    "id": "cvkd-08-2",
+    "question": "An application needs to decouple components with message buffering. Messages must be processed exactly once in strict order. Which service should be used?",
+    "options": {
+      "A": "Amazon SQS Standard Queue",
+      "B": "Amazon SQS FIFO Queue",
+      "C": "Amazon SNS",
+      "D": "Amazon Kinesis Data Streams"
+    },
+    "answer": "B",
+    "explanation": "• Amazon SQS FIFO Queue provides exactly-once processing with strict ordering\n• Messages processed in the order received\n• Content-based deduplication prevents duplicates\n• Message groups enable parallel processing\nSQS Standard vs FIFO:\n| Feature | Standard | FIFO |\n|---------|----------|------|\n| Ordering | Best-effort | Guaranteed (FIFO) |\n| Delivery | At-least-once | Exactly-once |\n| Throughput | Unlimited | 300 msg/s (3000 batched) |\n| Deduplication | No | Yes (5 min window) |\n| Use Case | High throughput | Order critical |\nFIFO Queue Features:\n1. Message Ordering:\n2. Message Groups:\n• Multiple groups for parallel processing\n• Order maintained within each group\n• Different groups can process simultaneously\n3. Content-Based Deduplication:\n• SHA-256 hash of message body\n• Automatic duplicate detection (5 minutes)\n• Or use MessageDeduplicationId\n4. High Throughput Mode:\n• 3,000 messages per second with batching\n• 9,000 TPS per group (with batching)\nFIFO Queue Naming:\n• Must end with `.fifo` suffix\n• Example: `OrderQueue.fifo`\nUse Cases:\n• Financial transactions: No duplicate charges\n• Order processing: Correct sequence\n• Command execution: Sequential operations\n• Event sourcing: Order matters\nMessage Groups Example:\nBest Practices:\n1. Use message groups for parallelism\n2. Enable content-based deduplication\n3. Set appropriate visibility timeout\n4. Use batch operations (10 messages per batch)\n5. Monitor `ApproximateAgeOfOldestMessage`",
+    "isMultiAnswer": false,
+    "sourceModule": "Application Integration",
+    "keepOrder": true
+  },
+  {
+    "id": "cvkd-08-4",
+    "question": "A company wants to implement a fan-out pattern where an SNS message triggers multiple SQS queues for different services. What is this architecture called?",
+    "options": {
+      "A": "SQS Message Chaining",
+      "B": "SNS to SQS Fan-out",
+      "C": "Kinesis Fan-out",
+      "D": "EventBridge Routing"
+    },
+    "answer": "B",
+    "explanation": "• SNS to SQS Fan-out is common pattern for parallel, asynchronous processing\n• Single message to SNS triggers multiple SQS queues\n• Each service consumes from its own queue\n• Decoupled, resilient architecture\nSNS-SQS Fan-out Architecture:\nBenefits:\n1. Parallel Processing:\n• Services process independently\n• No blocking between services\n2. Reliability:\n• SQS provides message persistence\n• Retries on failure\n• Dead Letter Queue for failed messages\n3. Scalability:\n• Each service scales independently\n• Add new subscribers without changes\n4. Decoupling:\n• Services don't know about each other\n• Add/remove services easily\nConfiguration:\nStep 1: Create SNS Topic:\nStep 2: Create SQS Queues:\nStep 3: Subscribe Queues to Topic:\nStep 4: Update SQS Policy (allow SNS to send):\nReal-World Example - E-commerce Order:\nMessage Filtering (each service gets relevant messages only):\nError Handling - Dead Letter Queue:\nBest Practices:\n1. Use message filtering to reduce unnecessary processing\n2. Configure Dead Letter Queues for failed messages\n3. Set appropriate visibility timeout\n4. Use batching for cost optimization\n5. Monitor queue depth (CloudWatch)\n6. Implement idempotency in consumers\nSNS-SQS vs Kinesis:\n• SNS-SQS: Different processing per service\n• Kinesis: Same data, different consumers",
+    "isMultiAnswer": false,
+    "sourceModule": "Application Integration",
+    "keepOrder": true
+  },
+  {
+    "id": "cvkd-08-5",
+    "question": "A serverless workflow needs to coordinate multiple Lambda functions with conditional logic, parallel execution, and error handling. Which service should be used?",
+    "options": {
+      "A": "Amazon SQS with multiple queues",
+      "B": "Amazon SNS with message filtering",
+      "C": "AWS Step Functions",
+      "D": "Amazon EventBridge"
+    },
+    "answer": "C",
+    "explanation": "• AWS Step Functions orchestrates serverless workflows\n• Visual workflow designer\n• Built-in error handling and retries\n• Parallel execution, conditional logic, wait states\n• Integration with 200+ AWS services\nStep Functions State Machine Example:\nStep Functions State Types:\n| State Type | Purpose | Example |\n|------------|---------|---------|\n| Task | Execute work (Lambda, ECS, SNS, etc.) | Call API, process data |\n| Choice | Conditional logic (if/else) | Check inventory status |\n| Parallel | Execute branches simultaneously | Payment + Inventory + Email |\n| Wait | Delay (seconds, timestamp) | Wait for approval |\n| Pass | Pass input to output, transform | Data transformation |\n| Map | Iterate over array | Process batch items |\n| Succeed | Successful termination | Order complete |\n| Fail | Failed termination | Validation failed |\nError Handling:\n1. Retry:\n2. Catch:\nStep Functions Workflow Types:\n| Type | Duration | Execution Rate | Use Case |\n|------|----------|----------------|----------|\n| Standard | Up to 1 year | 2,000/s | Long-running, exactly-once |\n| Express | Up to 5 min | 100,000/s | High-volume, at-least-once |\nIntegration with AWS Services:\n• Lambda: Execute functions\n• ECS/Fargate: Run containers\n• DynamoDB: Read/write data\n• SNS/SQS: Send messages\n• Glue: Run ETL jobs\n• SageMaker: ML training/inference\n• Batch: Run batch jobs\nStep Functions vs Alternatives:\n| Tool | Best For |\n|------|----------|\n| Step Functions | Complex workflows, orchestration |\n| Lambda | Single tasks |\n| SQS | Queue-based processing |\n| EventBridge | Event routing |\nReal-World Use Cases:\n1. ETL Pipelines: Extract → Transform → Load\n2. Order Processing: Validate → Payment → Fulfillment\n3. Video Processing: Upload → Transcode → Thumbnail → Delivery\n4. Machine Learning: Data prep → Training → Deploy → Monitor\n5. Approval Workflows: Submit → Review → Approve/Reject → Execute\nVisual Workflow Benefits:\n• Easy to understand complex logic\n• Debug with execution history\n• See exactly where failures occur\n• Modify without code changes (drag-and-drop)\nBest Practices:\n1. Use Express Workflows for high-volume, short-duration\n2. Implement error handling at each step\n3. Use Parallel states for independent tasks\n4. Monitor with CloudWatch metrics\n5. Use input/output filtering to manage data size\n6. Implement idempotency in Lambda functions",
+    "isMultiAnswer": false,
+    "sourceModule": "Application Integration",
+    "keepOrder": true
+  },
+  {
+    "id": "cvkd-08-7",
+    "question": "A company wants to route events from multiple AWS services to different targets based on event content. Which service provides centralized event routing?",
+    "options": {
+      "A": "Amazon SNS",
+      "B": "Amazon SQS",
+      "C": "Amazon EventBridge",
+      "D": "AWS Step Functions"
+    },
+    "answer": "C",
+    "explanation": "• Amazon EventBridge is serverless event bus for application and AWS service events\n• Content-based routing using event patterns\n• 100+ AWS service integrations as event sources\n• 20+ AWS services as targets\nEventBridge Architecture:\nEventBridge Components:\n1. Events:\n2. Event Rules (pattern matching):\n3. Event Buses:\n• Default: AWS service events\n• Custom: Application events\n• Partner: SaaS provider events\n4. Targets:\n• Multiple targets per rule (up to 5)\n• Input transformation\n• Retry policies\nReal-World Examples:",
+    "isMultiAnswer": false,
+    "sourceModule": "Application Integration",
+    "keepOrder": true
+  },
+  {
+    "id": "cvkd-08-8",
+    "question": "A legacy application uses Java Message Service (JMS) API. What is the BEST AWS migration path with minimal code changes?",
+    "options": {
+      "A": "Migrate to Amazon SQS",
+      "B": "Migrate to Amazon SNS",
+      "C": "Migrate to Amazon MQ",
+      "D": "Rewrite using Kinesis"
+    },
+    "answer": "C",
+    "explanation": "• Amazon MQ is managed message broker for Apache ActiveMQ and RabbitMQ\n• JMS, AMQP, MQTT, OpenWire, STOMP protocols\n• Minimal code changes for lift-and-shift\n• Compatible with existing messaging APIs\nAmazon MQ vs SQS/SNS:\n| Feature | Amazon MQ | SQS/SNS |\n|---------|-----------|---------|\n| Protocols | JMS, AMQP, MQTT, STOMP | AWS API only |\n| Migration | Minimal code changes | Requires code changes |\n| Use Case | Legacy app migration | Cloud-native apps |\n| Scaling | Limited | Highly scalable |\n| Management | Managed broker | Fully serverless |\n| Cost | Instance-based | Pay per use |\nAmazon MQ Deployment:\nAmazon MQ Features:\n1. Broker Engines:\n• ActiveMQ: JMS, OpenWire, STOMP, MQTT, WSS\n• RabbitMQ: AMQP 0-9-1, MQTT, STOMP\n2. High Availability:\n• Active/Standby deployment (Multi-AZ)\n• Automatic failover\n• Durable message storage\n3. Network Connectivity:\n• VPC deployment\n• Private connectivity\n• Security groups\n4. Authentication:\n• Simple authentication\n• LDAP integration\nMigration Strategy:\nBefore (On-Premises):\nAfter (Amazon MQ) - Minimal changes:\nWhen to Use Amazon MQ:\n• Migrating from on-premises message brokers\n• Existing applications using JMS, AMQP\n• Need protocol compatibility\n• Complex message routing\n• Message selectors and filters\nWhen to Use SQS/SNS:\n• Cloud-native applications\n• Need massive scale\n• Serverless architecture\n• Cost optimization\n• Can rewrite code\nAmazon MQ Configuration:\nCost Comparison:\nAmazon MQ:\n• Instance costs (hourly)\n• Storage costs (EBS/EFS)\n• Data transfer\nSQS/SNS:\n• Per request\n• No instance costs\n• Generally cheaper at scale\nBest Practices:\n1. Use Multi-AZ for production\n2. Configure automatic minor version upgrades\n3. Enable CloudWatch logging\n4. Use VPC endpoints for secure access\n5. Implement message selectors for filtering\n6. Monitor broker metrics",
+    "isMultiAnswer": false,
+    "sourceModule": "Application Integration",
+    "keepOrder": true
+  },
+  {
+    "id": "cvkd-08-9",
+    "question": "An application publishes custom metrics to CloudWatch. These metrics should trigger automated responses. What is the BEST approach?",
+    "options": {
+      "A": "Poll CloudWatch API periodically",
+      "B": "Use CloudWatch Alarms with SNS",
+      "C": "Use EventBridge rule for CloudWatch events",
+      "D": "Use Lambda to check metrics"
+    },
+    "answer": "B",
+    "explanation": "• CloudWatch Alarms monitor metrics and trigger actions automatically\n• SNS integration for notifications and automated responses\n• Can trigger Auto Scaling, EC2 actions, SNS, Systems Manager\nCloudWatch Alarms Architecture:\nCloudWatch Alarm States:\n• OK: Metric within threshold\n• ALARM: Metric breached threshold\n• INSUFFICIENT_DATA: Not enough data\nAlarm Configuration:\nCustom Metrics Example:\nAlarm Actions:\n1. SNS Notifications:\n2. Auto Scaling:\n3. EC2 Actions:\n4. Systems Manager Actions:\nAutomated Response Example (Lambda):\nComposite Alarms (multiple conditions):\nAlarm Statistics:\n• Average: Mean value\n• Sum: Total\n• Minimum: Lowest value\n• Maximum: Highest value\n• SampleCount: Number of data points\n• p99: 99th percentile\nBest Practices:\n1. Use meaningful alarm names\n2. Set appropriate evaluation periods (avoid flapping)\n3. Use composite alarms for complex conditions\n4. Test alarms with CloudWatch Alarm Testing\n5. Document alarm thresholds\n6. Review and adjust thresholds regularly\nCloudWatch Alarms vs EventBridge:\n• Alarms: Metric-based thresholds\n• EventBridge: Event-driven (state changes, API calls)",
+    "isMultiAnswer": false,
+    "sourceModule": "Application Integration",
+    "keepOrder": true
+  },
+  {
+    "id": "cvkd-09-6",
+    "question": "An application writes log data to CloudWatch Logs. The operations team needs to be alerted when the word \"ERROR\" appears more than 10 times in 5 minutes. How should this be configured?",
+    "options": {
+      "A": "Use CloudWatch Logs Insights to query for errors and manually check",
+      "B": "Create a metric filter to count \"ERROR\" occurrences, then create an alarm on that metric",
+      "C": "Export logs to S3 and use Athena to query for errors",
+      "D": "Use CloudTrail to track error events and create SNS notifications"
+    },
+    "answer": "B",
+    "explanation": "• Metric filters extract metrics from log data\n• Filter pattern can count occurrences of \"ERROR\"\n• CloudWatch alarm can trigger on the custom metric\n• This provides automated, real-time alerting\n• Option A requires manual intervention\n• Option C adds unnecessary complexity and isn't real-time\n• CloudTrail is for API calls, not application logs",
+    "isMultiAnswer": false,
+    "sourceModule": "Monitoring",
+    "keepOrder": true
+  },
+  {
+    "id": "cvkd-09-8",
+    "question": "A solutions architect needs to run a script on all EC2 instances fleet-wide without SSH access. The script should install security updates. Which service provides this capability?",
+    "options": {
+      "A": "AWS Systems Manager Run Command",
+      "B": "AWS Lambda with EC2 API",
+      "C": "Amazon CloudWatch Events",
+      "D": "AWS Config Remediation"
+    },
+    "answer": "A",
+    "explanation": "• Run Command executes commands on managed instances remotely\n• No SSH required, uses IAM permissions\n• Provides rate control and error handling\n• Command history recorded in CloudTrail\n• Lambda could invoke Run Command but isn't the direct solution\n• CloudWatch Events can trigger Run Command but isn't the execution service\n• Config Remediation uses SSM Automation Documents",
+    "isMultiAnswer": false,
+    "sourceModule": "Monitoring",
+    "keepOrder": true
+  },
+  {
+    "id": "cvkd-10-1",
+    "question": "A company wants to migrate a large on-premises application to AWS quickly with minimal changes. The application runs on virtual machines and must be operational within 2 weeks. Which migration strategy should be used?",
+    "options": {
+      "A": "Refactor the application to use Lambda and DynamoDB",
+      "B": "Rehost (Lift and Shift) using AWS Application Migration Service",
+      "C": "Repurchase by moving to a SaaS solution",
+      "D": "Replatform by migrating to containers on ECS"
+    },
+    "answer": "B",
+    "explanation": "• Rehost (Lift and Shift) is the fastest migration strategy\n• AWS Application Migration Service (MGN) automates server migration\n• Moves VMs to EC2 with minimal changes\n• Meets the 2-week deadline requirement\n• Option A (Refactor) takes months of development\n• Option C (Repurchase) requires finding and adopting new software\n• Option D (Replatform) requires containerization effort",
+    "isMultiAnswer": false,
+    "sourceModule": "Migration",
+    "keepOrder": true
+  },
+  {
+    "id": "cvkd-10-4",
+    "question": "A company needs to continuously replicate data from an on-premises MySQL database to Amazon RDS for MySQL for analytics purposes. The source database must remain operational. Which AWS service should be used?",
+    "options": {
+      "A": "AWS DataSync",
+      "B": "AWS Database Migration Service (DMS) with CDC",
+      "C": "AWS Snowball Edge",
+      "D": "Amazon S3 Transfer Acceleration"
+    },
+    "answer": "B",
+    "explanation": "• DMS supports continuous data replication using Change Data Capture (CDC)\n• Source database remains operational during migration\n• Homogeneous migration (MySQL to MySQL)\n• Keeps source and target in sync\n• DataSync is for file systems, not databases\n• Snowball is for one-time transfers\n• S3 Transfer Acceleration is for S3 uploads",
+    "isMultiAnswer": false,
+    "sourceModule": "Migration",
+    "keepOrder": true
+  },
+  {
+    "id": "cvkd-10-6",
+    "question": "A company is migrating a legacy application to AWS but wants to minimize changes. The application uses a specific OS version and custom drivers that aren't compatible with cloud-native services. Which migration strategy is MOST appropriate?",
+    "options": {
+      "A": "Refactor to serverless architecture",
+      "B": "Replatform to managed services",
+      "C": "Rehost (Lift and Shift) to EC2",
+      "D": "Repurchase a SaaS solution"
+    },
+    "answer": "C",
+    "explanation": "• Rehost (Lift and Shift) moves application as-is\n• EC2 supports custom OS and drivers\n• Minimal changes required\n• Fast migration path\n• Refactor requires re-architecting\n• Replatform may not support custom requirements\n• Repurchase requires finding compatible SaaS",
+    "isMultiAnswer": false,
+    "sourceModule": "Migration",
+    "keepOrder": true
+  },
+  {
+    "id": "cvkd-10-7",
+    "question": "An organization wants to track the progress of migrating 200 applications across multiple AWS accounts and regions. Which service provides centralized visibility?",
+    "options": {
+      "A": "AWS CloudWatch",
+      "B": "AWS Migration Hub",
+      "C": "AWS Systems Manager",
+      "D": "AWS Config"
+    },
+    "answer": "B",
+    "explanation": "• Migration Hub provides centralized tracking of migrations\n• Aggregates progress from multiple migration tools\n• Supports multi-account and multi-region tracking\n• Integrates with DMS, Application Migration Service, etc.\n• CloudWatch monitors resources, not migrations\n• Systems Manager manages infrastructure\n• Config tracks configuration compliance",
+    "isMultiAnswer": false,
+    "sourceModule": "Migration",
+    "keepOrder": true
+  },
+  {
+    "id": "cvkd-10-11",
+    "question": "During a database migration with AWS DMS, which task type should be used to perform an initial data load followed by ongoing replication?",
+    "options": {
+      "A": "Full Load only",
+      "B": "CDC (Change Data Capture) only",
+      "C": "Full Load + CDC",
+      "D": "Multiple Full Load tasks"
+    },
+    "answer": "C",
+    "explanation": "• Full Load + CDC is the most common migration pattern\n• Full Load transfers existing data\n• CDC replicates ongoing changes\n• Minimizes downtime\n• Full Load only doesn't capture changes after initial load\n• CDC only doesn't transfer existing data\n• Multiple Full Loads don't capture changes",
+    "isMultiAnswer": false,
+    "sourceModule": "Migration",
+    "keepOrder": true
+  },
+  {
+    "id": "cvkd-10-15",
+    "question": "A solutions architect needs to schedule a DataSync task to run every day at 2 AM UTC. How can this be configured?",
+    "options": {
+      "A": "DataSync doesn't support scheduling",
+      "B": "Use the built-in task scheduling in DataSync",
+      "C": "Use EventBridge to trigger DataSync tasks",
+      "D": "Use Lambda with cron expressions"
+    },
+    "answer": "B",
+    "explanation": "• DataSync has built-in task scheduling\n• Can schedule hourly, daily, weekly, or custom intervals\n• No additional services required\n• EventBridge could also trigger tasks but isn't necessary\n• Lambda is unnecessary complexity\n• Scheduling is a native DataSync feature",
+    "isMultiAnswer": false,
+    "sourceModule": "Migration",
+    "keepOrder": true
+  },
+  {
+    "id": "cvkd-10-20",
+    "question": "An organization is migrating applications to AWS and wants to refactor a monolithic application into microservices. Which migration strategy is being used?",
+    "options": {
+      "A": "Rehost",
+      "B": "Replatform",
+      "C": "Refactor/Re-architect",
+      "D": "Repurchase"
+    },
+    "answer": "C",
+    "explanation": "• Refactor/Re-architect reimagines application architecture\n• Breaking monolith into microservices is classic refactoring\n• Uses cloud-native features (ECS, Lambda, etc.)\n• Most complex but provides maximum cloud benefits\n• Rehost moves as-is\n• Replatform makes minimal optimizations\n• Repurchase moves to SaaS",
+    "isMultiAnswer": false,
+    "sourceModule": "Migration",
+    "keepOrder": true
+  },
+  {
+    "id": "cvkd-11-9",
+    "question": "An organization uses AWS Glue Crawlers to discover schemas for data in S3. The crawler should run automatically whenever new data arrives. How can this be configured?",
+    "options": {
+      "A": "Manually run the crawler daily",
+      "B": "Use EventBridge to trigger the crawler on S3 PutObject events",
+      "C": "Use AWS Config to detect changes",
+      "D": "Crawlers cannot be triggered automatically"
+    },
+    "answer": "B",
+    "explanation": "• EventBridge (formerly CloudWatch Events) can trigger on S3 events\n• S3 PutObject events can invoke Glue Crawler\n• Automated schema discovery when new data arrives\n• Manual running isn't automatic\n• Config tracks configuration, doesn't trigger workflows\n• Glue supports multiple trigger types",
+    "isMultiAnswer": false,
+    "sourceModule": "Analytics",
+    "keepOrder": true
+  },
+  {
+    "id": "cvkd-11-12",
+    "question": "A solutions architect needs to ensure data in Kinesis Data Streams is retained for 7 days for reprocessing. What should be configured?",
+    "options": {
+      "A": "Set retention period to 168 hours (7 days)",
+      "B": "Use Kinesis Data Firehose with 7-day buffer",
+      "C": "Enable extended data retention in S3",
+      "D": "Kinesis cannot retain data beyond 24 hours"
+    },
+    "answer": "A",
+    "explanation": "• Kinesis Data Streams supports retention from 24 hours to 365 days\n• Default is 24 hours\n• Extended retention has additional cost\n• 7 days = 168 hours\n• Firehose doesn't have 7-day buffer option\n• S3 is separate storage, not Kinesis retention\n• Extended retention is a supported feature",
+    "isMultiAnswer": false,
+    "sourceModule": "Analytics",
+    "keepOrder": true
+  },
+  {
+    "id": "cvkd-11-18",
+    "question": "A real-time application needs guaranteed ordering of events for each user. Events should be processed in the order they arrive per user. Which Kinesis feature ensures this?",
+    "options": {
+      "A": "Use the same shard for all records",
+      "B": "Use the user ID as the partition key",
+      "C": "Enable Kinesis enhanced fan-out",
+      "D": "Use multiple shards with round-robin distribution"
+    },
+    "answer": "B",
+    "explanation": "• Partition key determines which shard receives the record\n• Same partition key always goes to the same shard\n• Records in a shard are ordered by sequence number\n• Using user ID ensures all user events go to same shard (ordered)\n• One shard doesn't scale\n• Enhanced fan-out is for parallel consumers\n• Round-robin breaks ordering",
+    "isMultiAnswer": false,
+    "sourceModule": "Analytics",
+    "keepOrder": true
+  },
+  {
+    "id": "cvkd-12-2",
+    "question": "A solutions architect is designing a highly available application that must survive the failure of an entire Availability Zone. The RTO requirement is less than 5 minutes. Which pattern should be implemented?",
+    "options": {
+      "A": "Single AZ deployment with automated backups",
+      "B": "Multi-AZ deployment with Auto Scaling and Application Load Balancer",
+      "C": "Cross-region replication with manual failover",
+      "D": "Single region with daily snapshots"
+    },
+    "answer": "B",
+    "explanation": "• Multi-AZ deployment provides automatic failover\n• ALB distributes traffic across AZs and health checks instances\n• Auto Scaling replaces failed instances automatically\n• Meets < 5 minute RTO requirement\n• Option A doesn't protect against AZ failure\n• Option C has longer RTO (manual failover)\n• Option D doesn't provide HA",
+    "isMultiAnswer": false,
+    "sourceModule": "Architecture Patterns",
+    "keepOrder": true
+  },
+  {
+    "id": "cvkd-12-3",
+    "question": "A company wants to implement a disaster recovery solution for their production database. They can tolerate a 1-hour data loss (RPO) and 4-hour recovery time (RTO). Which DR strategy is MOST cost-effective?",
+    "options": {
+      "A": "Multi-site active-active",
+      "B": "Warm standby",
+      "C": "Pilot light",
+      "D": "Backup and restore"
+    },
+    "answer": "C",
+    "explanation": "• Pilot light maintains core services (like database replication)\n• RPO: Minutes (database replication lag)\n• RTO: Hours (time to scale up remaining services)\n• More cost-effective than warm standby\n• Meets the 1-hour RPO and 4-hour RTO requirements\n• Multi-site is expensive and over-engineered\n• Warm standby costs more than necessary\n• Backup and restore may not meet RPO/RTO",
+    "isMultiAnswer": false,
+    "sourceModule": "Architecture Patterns",
+    "keepOrder": true
+  },
+  {
+    "id": "cvkd-12-5",
+    "question": "A company is building a microservices architecture and needs to decouple services to handle traffic spikes without losing messages. Which AWS service pattern should be used?",
+    "options": {
+      "A": "Direct API calls between services",
+      "B": "SQS queues between services",
+      "C": "Shared database between services",
+      "D": "File-based communication via S3"
+    },
+    "answer": "B",
+    "explanation": "• SQS provides loose coupling and buffering between services\n• Messages are persisted, not lost during traffic spikes\n• Services process at their own pace\n• Standard microservices pattern\n• Direct API calls create tight coupling\n• Shared database violates microservices principles\n• S3 file-based communication is inefficient for real-time",
+    "isMultiAnswer": false,
+    "sourceModule": "Architecture Patterns",
+    "keepOrder": true
+  },
+  {
+    "id": "cvkd-12-6",
+    "question": "A solutions architect needs to design a system that processes events from multiple sources (S3, DynamoDB, custom applications) and routes them to different targets based on event content. Which service is MOST appropriate?",
+    "options": {
+      "A": "Amazon SQS",
+      "B": "Amazon SNS",
+      "C": "Amazon EventBridge",
+      "D": "AWS Step Functions"
+    },
+    "answer": "C",
+    "explanation": "• EventBridge is an event bus for routing events\n• Supports multiple sources including AWS services and custom apps\n• Content-based filtering and routing\n• Built-in integration with 90+ AWS services\n• SQS is for point-to-point messaging\n• SNS is for pub/sub but limited filtering\n• Step Functions is for workflow orchestration",
+    "isMultiAnswer": false,
+    "sourceModule": "Architecture Patterns",
+    "keepOrder": true
+  },
+  {
+    "id": "cvkd-12-11",
+    "question": "A company needs to orchestrate a complex workflow with multiple Lambda functions, error handling, and retry logic. Which service should be used?",
+    "options": {
+      "A": "EventBridge",
+      "B": "SNS with Lambda subscriptions",
+      "C": "AWS Step Functions",
+      "D": "SQS with Lambda triggers"
+    },
+    "answer": "C",
+    "explanation": "• Step Functions orchestrates workflows with state machines\n• Built-in error handling and retry logic\n• Visual workflow designer\n• Integrates with Lambda and other AWS services\n• Best for complex, multi-step workflows\n• EventBridge routes events but doesn't orchestrate\n• SNS/SQS don't provide workflow orchestration",
+    "isMultiAnswer": false,
+    "sourceModule": "Architecture Patterns",
+    "keepOrder": true
+  },
+  {
+    "id": "cvkd-12-12",
+    "question": "An application deployed across multiple regions needs a database that supports multi-region writes with automatic conflict resolution. Which database should be used?",
+    "options": {
+      "A": "RDS with cross-region read replicas",
+      "B": "Aurora Global Database",
+      "C": "DynamoDB Global Tables",
+      "D": "Redshift with cross-region snapshots"
+    },
+    "answer": "C",
+    "explanation": "• DynamoDB Global Tables support multi-region active-active writes\n• Automatic conflict resolution (last-writer-wins)\n• Multi-master replication\n• RDS replicas are read-only\n• Aurora Global Database has one primary region for writes\n• Redshift is for analytics, not multi-region writes",
+    "isMultiAnswer": false,
+    "sourceModule": "Architecture Patterns",
+    "keepOrder": true
+  },
+  {
+    "id": "cvkd-12-13",
+    "question": "A company wants to implement a pub/sub messaging pattern where multiple consumers receive the same message. Which service should be used?",
+    "options": {
+      "A": "Amazon SQS Standard Queue",
+      "B": "Amazon SQS FIFO Queue",
+      "C": "Amazon SNS",
+      "D": "Amazon Kinesis Data Streams"
+    },
+    "answer": "C",
+    "explanation": "• SNS is publish-subscribe messaging service\n• One message published to topic, multiple subscribers receive it\n• Fan-out pattern\n• Classic pub/sub use case\n• SQS is point-to-point (one consumer per message)\n• Kinesis allows multiple consumers but is for streaming data",
+    "isMultiAnswer": false,
+    "sourceModule": "Architecture Patterns",
+    "keepOrder": true
+  },
+  {
+    "id": "cvkd-12-14",
+    "question": "An application needs to process uploaded images: resize, apply filters, and update database. The processing can take several minutes. Which architecture ensures reliable processing?",
+    "options": {
+      "A": "API Gateway → Lambda (process synchronously)",
+      "B": "API Gateway → Lambda → S3 → Lambda (triggered by S3) → DynamoDB",
+      "C": "EC2 instances polling S3",
+      "D": "Upload directly to EC2 for processing"
+    },
+    "answer": "B",
+    "explanation": "• Upload triggers first Lambda to save to S3\n• S3 event triggers second Lambda for processing (asynchronous)\n• Decoupled, reliable processing\n• Lambda can run up to 15 minutes\n• Option A: API Gateway has 29-second timeout\n• Option C: Inefficient polling\n• Option D: No auto-scaling, not serverless",
+    "isMultiAnswer": false,
+    "sourceModule": "Architecture Patterns",
+    "keepOrder": true
+  },
+  {
+    "id": "cvkd-12-19",
+    "question": "A batch processing application needs to read messages from a queue, process them, and only delete messages after successful processing. Which service and pattern should be used?",
+    "options": {
+      "A": "SNS with immediate deletion",
+      "B": "SQS with visibility timeout and explicit deletion",
+      "C": "Kinesis with checkpointing",
+      "D": "EventBridge with Lambda"
+    },
+    "answer": "B",
+    "explanation": "• SQS supports visibility timeout (hides message during processing)\n• Message only deleted after explicit DeleteMessage call\n• Ensures message not lost if processing fails\n• If processing fails, message becomes visible again\n• SNS doesn't persist messages\n• Kinesis is for streaming, not queue pattern\n• EventBridge doesn't provide message persistence",
+    "isMultiAnswer": false,
+    "sourceModule": "Architecture Patterns",
+    "keepOrder": true
+  },
+  {
+    "id": "cvkd-14-15",
+    "question": "Serverless media processing pipeline with visual workflow and priority queues?",
+    "options": {
+      "A": "S3 → Lambda → SQS → DynamoDB",
+      "B": "S3 → Lambda → SWF → DynamoDB",
+      "C": "S3 → Lambda → process → DynamoDB",
+      "D": "S3 → Lambda → Step Functions → DynamoDB"
+    },
+    "answer": "D",
+    "explanation": "Step Functions orchestrates with visual console, priority via separate entry points.",
+    "isMultiAnswer": false,
+    "sourceModule": "Architecture Patterns",
+    "keepOrder": true
+  }
+]
