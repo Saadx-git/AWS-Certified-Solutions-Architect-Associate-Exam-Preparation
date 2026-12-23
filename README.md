@@ -4,14 +4,14 @@
 
 Practice with **942 AWS Solutions Architect Associate questions** across all four exam domains. Get immediate feedback during a study session or take a **65-question, 130-minute mock exam** and review your answers at the end.
 
-**[Download the offline practice app](https://github.com/Saadx-git/AWS-Certified-Solutions-Architect-Associate-Exam-Preparation/raw/refs/heads/main/AWS-Practice.html)** · [Download the full question bank and app](https://github.com/Saadx-git/AWS-Certified-Solutions-Architect-Associate-Exam-Preparation/archive/refs/heads/main.zip) · [Official AWS exam guide](https://docs.aws.amazon.com/aws-certification/latest/solutions-architect-associate-03/solutions-architect-associate-03.html)
+[Download the full question bank and app](https://github.com/Saadx-git/AWS-Certified-Solutions-Architect-Associate-Exam-Preparation/archive/refs/heads/main.zip) · [Official AWS exam guide](https://docs.aws.amazon.com/aws-certification/latest/solutions-architect-associate-03/solutions-architect-associate-03.html)
 
 ## Start practicing
 
 [Start practicing in your browser](https://saadx-git.github.io/AWS-Certified-Solutions-Architect-Associate-Exam-Preparation/) or follow these steps to study offline.
 
-1. Save `AWS-Practice.html` to your computer. If you downloaded the ZIP, extract it first.
-2. Open the HTML file in your browser. All 942 questions are built in, so you can practice offline without an account, server, or installation.
+1. Download and extract the full ZIP. Keep the HTML and four domain JSON files together.
+2. Open `AWS-Practice.html` and drop all four JSON files onto the page together. Browsers restrict direct access to neighboring files. When served over HTTP, including GitHub Pages and localhost, the app reads the files automatically.
 3. In **Domain practice**, choose your difficulty, domain, and question count. For a timed test, select **Full mock exam**.
 
 ![SAA-C03 practice app showing the four AWS exam domains and three difficulty levels](practice.png)
@@ -65,9 +65,9 @@ The score is the percentage correct out of 50. AWS uses scaled scoring, so this 
 
 Edit `domain1.json` through `domain4.json` as needed and push the changed files to `main`. Once Pages deploys, the site checks the four files on page load, when the tab regains focus, and before starting a session. No HTML edit is needed. Active exams keep their original questions.
 
-The app applies an update only when all four files load and validate. If a file is unavailable or invalid, a message appears and the app keeps the last loaded bank or uses its built-in snapshot.
+The app applies an update only when all four files load and validate. If a file is unavailable or invalid, a message appears and the app keeps the last valid bank in this tab. On first load, you can retry.
 
-The standalone HTML download and the counts in this README reflect a snapshot. Use the online version for the latest published questions. No folder access or manual import is needed.
+The four JSON files are the only source of questions. The counts in this README reflect a snapshot.
 
 ## Add your own practice questions
 
