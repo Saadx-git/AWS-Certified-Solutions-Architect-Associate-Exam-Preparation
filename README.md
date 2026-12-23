@@ -25,6 +25,8 @@ Practice with **942 AWS Solutions Architect Associate questions** across all fou
 | Feedback | Correct answers turn green and incorrect selections turn red | Answers stay hidden until submission |
 | Review | Read any available explanation after answering | Flag questions, revisit answers, and review your results |
 
+**Pause** hides the questions and freezes the timer until you select **Resume**. **Back** asks before discarding your session. Use **Prev** to revisit the previous question.
+
 The app draws unseen questions first, then brings back the ones you saw longest ago. It tracks each practice level and mock exams separately in your browser. Clearing browser storage resets that history.
 
 ## Difficulty levels
