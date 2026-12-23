@@ -8,36 +8,58 @@ Practice with **942 AWS Solutions Architect Associate questions** across all fou
 
 1. Save `AWS-Practice.html` to your computer. If you downloaded the ZIP, extract it first.
 2. Open the HTML file in your browser. All 942 questions are built in, so you can practice offline without an account, server, or installation.
-3. Choose **Domain practice** for a focused session or **Full mock exam** for a timed test.
+3. In **Domain practice**, choose your difficulty, domain, and question count. For a timed test, select **Full mock exam**.
 
-![SAA-C03 practice app showing the four AWS exam domains and a question count selector](practice.png)
+![SAA-C03 practice app showing the four AWS exam domains and three difficulty levels](practice.png)
 
 ## Choose a study mode
 
 | Feature | Domain practice | Full mock exam |
 | --- | --- | --- |
-| Questions | Choose a domain and session length | 65 questions across all four domains |
+| Questions | Choose a level, domain and session length | 65 Exam realistic questions across all four domains |
 | Timer | Tracks elapsed time | Counts down from 130 minutes and submits automatically |
 | Feedback | Correct answers turn green and incorrect selections turn red | Answers stay hidden until submission |
 | Review | Read any available explanation after answering | Flag questions, revisit answers, and review your results |
 
-The app draws unseen questions first, then brings back the ones you saw longest ago. It tracks practice and mock sessions separately in your browser. Clearing browser storage resets that history.
+The app draws unseen questions first, then brings back the ones you saw longest ago. It tracks each practice level and mock exams separately in your browser. Clearing browser storage resets that history.
+
+## Difficulty levels
+
+- **Fundamentals** covers service recognition, core features and short questions.
+- **Intermediate** asks you to apply AWS concepts to a workload or configuration.
+- **Exam realistic** is the default. Compare longer solutions that combine AWS services and make trade-offs under specific constraints.
+
+The labels are automatic estimates. For Exam realistic, the app looks for a prompt of at least 50 words, at least three options of 12 or more words, and at least two options that each mention two or more distinct AWS service terms. This rule can miss difficult short questions or include easier long ones. AWS has not rated these questions.
 
 ## SAA-C03 question bank by domain
 
-| Exam domain | Practice questions | Scored exam weight | Questions per mock |
-| --- | ---: | ---: | ---: |
-| [Design Secure Architectures](domain1.json) | 293 | 30% | 20 |
-| [Design Resilient Architectures](domain2.json) | 179 | 26% | 17 |
-| [Design High-Performing Architectures](domain3.json) | 286 | 24% | 15 |
-| [Design Cost-Optimized Architectures](domain4.json) | 184 | 20% | 13 |
-| **Total** | **942** | **100%** | **65** |
+| Domain | Fundamentals | Intermediate | Exam realistic | Total |
+| --- | ---: | ---: | ---: | ---: |
+| [Secure Architectures](domain1.json) | 82 | 140 | 71 | 293 |
+| [Resilient Architectures](domain2.json) | 45 | 66 | 68 | 179 |
+| [High-Performing Architectures](domain3.json) | 85 | 132 | 69 | 286 |
+| [Cost-Optimized Architectures](domain4.json) | 39 | 103 | 42 | 184 |
+| **Total** | **251** | **441** | **250** | **942** |
 
-Each mock mixes 50 scored questions with 15 unscored questions. The scored questions follow the domain weights above. The app reports a raw percentage. AWS uses scaled scoring, so a practice percentage cannot predict your official score.
+## Full mock exam
+
+All 65 questions come from the **250 Exam realistic questions**, including the 15 unscored items. The app mixes them together and reveals feedback only after submission or when the 130-minute timer expires.
+
+| Domain | Scored weight | Scored | Unscored | Total |
+| --- | ---: | ---: | ---: | ---: |
+| Secure | 30% | 15 | 5 | 20 |
+| Resilient | 26% | 13 | 4 | 17 |
+| High-Performing | 24% | 12 | 3 | 15 |
+| Cost-Optimized | 20% | 10 | 3 | 13 |
+| **Total** | **100%** | **50** | **15** | **65** |
+
+The score is the percentage correct out of 50. AWS uses scaled scoring, so this percentage cannot predict an official score. If a custom bank lacks enough Exam realistic questions in any domain, the app shows the shortfall and disables the mock until the bank meets the counts above.
 
 ## Add your own practice questions
 
 Download the ZIP and edit the relevant `domain1.json` through `domain4.json` file. Follow the existing format, give each question a unique ID, and use a single letter for one correct answer or an array of letters for multiple correct answers.
+
+To override automatic classification, add a `difficulty` field with the value `"fundamentals"`, `"intermediate"`, or `"exam-realistic"`. Leave the field out for automatic classification.
 
 In Chrome, select **Connect folder** and choose the extracted folder. The app checks for updates when you reopen it, return to the tab, or start a session. Changes apply to future sessions. If your browser does not support folder access, use **Load JSON** to select the updated files.
 
