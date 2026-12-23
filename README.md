@@ -59,13 +59,19 @@ All 65 questions come from the **250 Exam realistic questions**, including the 1
 
 The score is the percentage correct out of 50. AWS uses scaled scoring, so this percentage cannot predict an official score. If a custom bank lacks enough Exam realistic questions in any domain, the app shows the shortfall and disables the mock until the bank meets the counts above.
 
+## Update the GitHub Pages question bank
+
+Edit `domain1.json` through `domain4.json` as needed and push the changed files to `main`. Once Pages deploys, the site checks the four files on page load, when the tab regains focus, and before starting a session. No HTML edit is needed. Active exams keep their original questions.
+
+The app applies an update only when all four files load and validate. If a file is unavailable or invalid, a message appears and the app keeps the last loaded bank or uses its built-in snapshot.
+
+The standalone HTML download and the counts in this README reflect a snapshot. Use the online version for the latest published questions. No folder access or manual import is needed.
+
 ## Add your own practice questions
 
 Download the ZIP and edit the relevant `domain1.json` through `domain4.json` file. Follow the existing format, give each question a unique ID, and use a single letter for one correct answer or an array of letters for multiple correct answers.
 
 To override automatic classification, add a `difficulty` field with the value `"fundamentals"`, `"intermediate"`, or `"exam-realistic"`. Leave the field out for automatic classification.
-
-In Chrome, select **Connect folder** and choose the extracted folder. The app checks for updates when you reopen it, return to the tab, or start a session. Changes apply to future sessions. If your browser does not support folder access, use **Load JSON** to select the updated files.
 
 ## Support the project
 
