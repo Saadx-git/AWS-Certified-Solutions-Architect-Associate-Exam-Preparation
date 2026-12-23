@@ -873,5 +873,1861 @@
     "isMultiAnswer": false,
     "sourceModule": "Architecture Patterns",
     "keepOrder": true
+  },
+  {
+    "id": "rush-007",
+    "question": "A company has an application that ingests incoming messages. Dozens of other applications and microservices then quickly consume these messages. The number of messages varies drastically and sometimes increases suddenly to 100,000 each second. The company wants to decouple the solution and increase scalability. Which solution meets these requirements?",
+    "options": {
+      "A": "Persist the messages to Amazon Kinesis Data Analytics. Configure the consumer applications to read and process the messages.",
+      "B": "Deploy the ingestion application on Amazon EC2 instances in an Auto Scaling group to scale the number of EC2 instances based on CPU metrics.",
+      "C": "Write the messages to Amazon Kinesis Data Streams with a single shard. Use an AWS Lambda function to preprocess messages and store them in Amazon DynamoDB. Configure the consumer applications to read from DynamoDB to process the messages.",
+      "D": "Publish the messages to an Amazon Simple Notification Service (Amazon SNS) topic with multiple Amazon Simple Queue Service (Amazon SOS) subscriptions. Configure the consumer applications to process the messages from the queues."
+    },
+    "answer": "D",
+    "isMultiAnswer": false,
+    "keepOrder": true,
+    "explanation": "A good practice is to also add message attributes when publishing to SNS. Each SQS subscription can have a filter policy that matches only the messages it cares about, so that only relevant messages are delivered to each SQS queue, and consumers only see/process what they need.\n\nan SQS queue can handle a maximum of 3,000 messages per second. However, you can request higher throughput by contacting AWS Support. AWS can increase the message throughput for your queue beyond the default limits in increments of 300 messages per second, up to a maximum of 10,000 messages per second.\n\nIt's important to note that the maximum number of messages per second that a queue can handle is not the same as the maximum number of requests per second that the SQS API can handle. The SQS API is designed to handle a high volume of requests per second, so it can be used to send messages to your queue at a rate that exceeds the maximum message throughput of the queue.",
+    "source": "Iamrushabhshahh/aws-saa-c03-practice-questions"
+  },
+  {
+    "id": "rush-008",
+    "question": "A company is migrating a distributed application to AWS. The application serves variable workloads. The legacy platform consists of a primary server that coordinates jobs across multiple compute nodes. The company wants to modernize the application with a solution that maximizes resiliency and scalability. How should a solutions architect design the architecture to meet these requirements?",
+    "options": {
+      "A": "Configure an Amazon Simple Queue Service (Amazon SQS) queue as a destination for the jobs. Implement the compute nodes with Amazon EC2 instances that are managed in an Auto Scaling group. Configure EC2 Auto Scaling to use scheduled scaling.",
+      "B": "Configure an Amazon Simple Queue Service (Amazon SQS) queue as a destination for the jobs. Implement the compute nodes with Amazon EC2 instances that are managed in an Auto Scaling group. Configure EC2 Auto Scaling based on the size of the queue.",
+      "C": "Implement the primary server and the compute nodes with Amazon EC2 instances that are managed in an Auto Scaling group. Configure AWS CloudTrail as a destination for the jobs. Configure EC2 Auto Scaling based on the load on the primary server.",
+      "D": "Implement the primary server and the compute nodes with Amazon EC2 instances that are managed in an Auto Scaling group. Configure Amazon EventBridge (Amazon CloudWatch Events) as a destination for the jobs. Configure EC2 Auto Scaling based on the load on the compute nodes."
+    },
+    "answer": "B",
+    "isMultiAnswer": false,
+    "keepOrder": true,
+    "explanation": "Option B: This option provides a decoupled architecture where the jobs are sent to an SQS queue. The compute nodes (EC2 instances in an Auto Scaling group) can then process these jobs. Scaling based on the size of the SQS queue (the number of messages) allows the architecture to adapt to variable workloads, scaling out when the queue depth increases and scaling in when the depth decreases.",
+    "source": "Iamrushabhshahh/aws-saa-c03-practice-questions"
+  },
+  {
+    "id": "rush-010",
+    "question": "A company is building an ecommerce web application on AWS. The application sends information about new orders to an Amazon API Gateway REST API to process. The company wants to ensure that orders are processed in the order that they are received. Which solution will meet these requirements?",
+    "options": {
+      "A": "Use an API Gateway integration to publish a message to an Amazon Simple Notification Service (Amazon SNS) topic when the application receives an order. Subscribe an AWS Lambda function to the topic to perform processing.",
+      "B": "Use an API Gateway integration to send a message to an Amazon Simple Queue Service (Amazon SQS) FIFO queue when the application receives an order. Configure the SQS FIFO queue to invoke an AWS Lambda function for processing.",
+      "C": "Use an API Gateway authorizer to block any requests while the application processes an order.",
+      "D": "Use an API Gateway integration to send a message to an Amazon Simple Queue Service (Amazon SQS) standard queue when the application receives an order. Configure the SQS standard queue to invoke an AWS Lambda function for processing."
+    },
+    "answer": "B",
+    "isMultiAnswer": false,
+    "keepOrder": true,
+    "explanation": "Use an API Gateway integration to send a message to an Amazon Simple Queue Service (Amazon SQS) FIFO queue when the application receives an order. Configure the SQS FIFO queue to invoke an AWS Lambda function for processing.",
+    "source": "Iamrushabhshahh/aws-saa-c03-practice-questions"
+  },
+  {
+    "id": "rush-018",
+    "question": "An application development team is designing a microservice that will convert large images to smaller, compressed images. When a user uploads an image through the web interface, the microservice should store the image in an Amazon S3 bucket, process and compress the image with an AWS Lambda function, and store the image in its compressed form in a different S3 bucket. A solutions architect needs to design a solution that uses durable, stateless components to process the images automatically. Which combination of actions will meet these requirements? (Choose two.)",
+    "options": {
+      "A": "Create an Amazon Simple Queue Service (Amazon SQS) queue. Configure the S3 bucket to send a notification to the SQS queue when an image is uploaded to the S3 bucket.",
+      "B": "Configure the Lambda function to use the Amazon Simple Queue Service (Amazon SQS) queue as the invocation source. When the SQS message is successfully processed, delete the message in the queue.",
+      "C": "Configure the Lambda function to monitor the S3 bucket for new uploads. When an uploaded image is detected, write the file name to a text file in memory and use the text file to keep track of the images that were processed.",
+      "D": "Launch an Amazon EC2 instance to monitor an Amazon Simple Queue Service (Amazon SQS) queue. When items are added to the queue, log the file name in a text file on the EC2 instance and invoke the Lambda function.",
+      "E": "Configure an Amazon EventBridge (Amazon CloudWatch Events) event to monitor the S3 bucket. When an image is uploaded, send an alert to an Amazon ample Notification Service (Amazon SNS) topic with the application owner's email address for further processing."
+    },
+    "answer": [
+      "A",
+      "B"
+    ],
+    "isMultiAnswer": true,
+    "keepOrder": true,
+    "explanation": "Option A: By creating an Amazon SQS queue and configuring the S3 bucket to send a notification to the SQS queue when an image is uploaded, the system establishes a durable and scalable way to handle incoming image processing tasks.\n\nOption B: Configuring the Lambda function to use the SQS queue as the invocation source allows it to retrieve messages from the queue and process them in a stateless manner. After successfully processing the image, the Lambda function can delete the message from the queue to avoid duplicate processing.",
+    "source": "Iamrushabhshahh/aws-saa-c03-practice-questions"
+  },
+  {
+    "id": "rush-025",
+    "question": "A company is designing an application. The application uses an AWS Lambda function to receive information through Amazon API Gateway and to store the information in an Amazon Aurora PostgreSQL database. During the proof-of-concept stage, the company has to increase the Lambda quotas significantly to handle the high volumes of data that the company needs to load into the database. A solutions architect must recommend a new design to improve scalability and minimize the configuration effort. Which solution will meet these requirements?",
+    "options": {
+      "A": "Refactor the Lambda function code to Apache Tomcat code that runs on Amazon EC2 instances. Connect the database by using native Java Database Connectivity (JDBC) drivers.",
+      "B": "Change the platform from Aurora to Amazon DynamoDProvision a DynamoDB Accelerator (DAX) cluster. Use the DAX client SDK to point the existing DynamoDB API calls at the DAX cluster.",
+      "C": "Set up two Lambda functions. Configure one function to receive the information. Configure the other function to load the information into the database. Integrate the Lambda functions by using Amazon Simple Notification Service (Amazon SNS).",
+      "D": "Set up two Lambda functions. Configure one function to receive the information. Configure the other function to load the information into the database. Integrate the Lambda functions by using an Amazon Simple Queue Service (Amazon SQS) queue."
+    },
+    "answer": "D",
+    "isMultiAnswer": false,
+    "keepOrder": true,
+    "explanation": "\"By dividing the functionality into two Lambda functions, one for receiving the information and the other for loading it into the database, you can independently scale and optimize each function based on their specific requirements. This approach allows for more efficient resource allocation and reduces the potential impact of high volumes of data on the overall system.",
+    "source": "Iamrushabhshahh/aws-saa-c03-practice-questions"
+  },
+  {
+    "id": "rush-044",
+    "question": "A company has an Amazon S3 bucket that contains critical data. The company must protect the data from accidental deletion. Which combination of steps should a solutions architect take to meet these requirements? (Choose two.)",
+    "options": {
+      "A": "Enable versioning on the S3 bucket.",
+      "B": "Enable MFA Delete on the S3 bucket.",
+      "C": "Create a bucket policy on the S3 bucket.",
+      "D": "Enable default encryption on the S3 bucket.",
+      "E": "Create a lifecycle policy for the objects in the S3 bucket."
+    },
+    "answer": [
+      "A",
+      "B"
+    ],
+    "isMultiAnswer": true,
+    "keepOrder": true,
+    "explanation": "Versioning keeps multiple versions of objects in the S3 bucket, even when they are overwritten or deleted. This allows you to recover objects that have been accidentally deleted.\n\nMFA Delete requires you to enter a one-time password from a multi-factor authentication (MFA) device before you can delete an object in the S3 bucket. This helps to prevent accidental deletions.",
+    "source": "Iamrushabhshahh/aws-saa-c03-practice-questions"
+  },
+  {
+    "id": "rush-045",
+    "question": "A company has a data ingestion workflow that consists of the following: • An Amazon Simple Notification Service (Amazon SNS) topic for notifications about new data deliveries • An AWS Lambda function to process the data and record metadata The company observes that the ingestion workflow fails occasionally because of network connectivity issues. When such a failure occurs, the Lambda function does not ingest the corresponding data unless the company manually reruns the job. Which combination of actions should a solutions architect take to ensure that the Lambda function ingests all data in the future? (Choose two.)",
+    "options": {
+      "A": "Deploy the Lambda function in multiple Availability Zones.",
+      "B": "Create an Amazon Simple Queue Service (Amazon SQS) queue, and subscribe it to the SNS topic.",
+      "C": "Increase the CPU and memory that are allocated to the Lambda function.",
+      "D": "Increase provisioned throughput for the Lambda function.",
+      "E": "Modify the Lambda function to read from an Amazon Simple Queue Service (Amazon SQS) queue."
+    },
+    "answer": [
+      "B",
+      "E"
+    ],
+    "isMultiAnswer": true,
+    "keepOrder": true,
+    "explanation": "",
+    "source": "Iamrushabhshahh/aws-saa-c03-practice-questions"
+  },
+  {
+    "id": "rush-048",
+    "question": "A company's website uses an Amazon EC2 instance store for its catalog of items. The company wants to make sure that the catalog is highly available and that the catalog is stored in a durable location. What should a solutions architect do to meet these requirements?",
+    "options": {
+      "A": "Move the catalog to Amazon ElastiCache for Redis.",
+      "B": "Deploy a larger EC2 instance with a larger instance store.",
+      "C": "Move the catalog from the instance store to Amazon S3 Glacier Deep Archive.",
+      "D": "Move the catalog to an Amazon Elastic File System (Amazon EFS) file system."
+    },
+    "answer": "D",
+    "isMultiAnswer": false,
+    "keepOrder": true,
+    "explanation": "EFS is fully managed, durable, highly available, and shared file system.",
+    "source": "Iamrushabhshahh/aws-saa-c03-practice-questions"
+  },
+  {
+    "id": "rush-051",
+    "question": "A company is developing an application that provides order shipping statistics for retrieval by a REST API. The company wants to extract the shipping statistics, organize the data into an easy-to-read HTML format, and send the report to several email addresses at the same time every morning. Which combination of steps should a solutions architect take to meet these requirements? (Choose two.)",
+    "options": {
+      "A": "Configure the application to send the data to Amazon Kinesis Data Firehose.",
+      "B": "Use Amazon Simple Email Service (Amazon SES) to format the data and to send the report by email.",
+      "C": "Create an Amazon EventBridge (Amazon CloudWatch Events) scheduled event that invokes an AWS Glue job to query the application's API for the data.",
+      "D": "Create an Amazon EventBridge (Amazon CloudWatch Events) scheduled event that invokes an AWS Lambda function to query the application's API for the data.",
+      "E": "Store the application data in Amazon S3. Create an Amazon Simple Notification Service (Amazon SNS) topic as an S3 event destination to send the report by email."
+    },
+    "answer": [
+      "B",
+      "D"
+    ],
+    "isMultiAnswer": true,
+    "keepOrder": true,
+    "explanation": "",
+    "source": "Iamrushabhshahh/aws-saa-c03-practice-questions"
+  },
+  {
+    "id": "rush-052",
+    "question": "A company wants to migrate its on-premises application to AWS. The application produces output files that vary in size from tens of gigabytes to hundreds of terabytes. The application data must be stored in a standard file system structure. The company wants a solution that scales automatically. is highly available, and requires minimum operational overhead. Which solution will meet these requirements?",
+    "options": {
+      "A": "Migrate the application to run as containers on Amazon Elastic Container Service (Amazon ECS). Use Amazon S3 for storage.",
+      "B": "Migrate the application to run as containers on Amazon Elastic Kubernetes Service (Amazon EKS). Use Amazon Elastic Block Store (Amazon EBS) for storage.",
+      "C": "Migrate the application to Amazon EC2 instances in a Multi-AZ Auto Scaling group. Use Amazon Elastic File System (Amazon EFS) for storage.",
+      "D": "Migrate the application to Amazon EC2 instances in a Multi-AZ Auto Scaling group. Use Amazon Elastic Block Store (Amazon EBS) for storage."
+    },
+    "answer": "C",
+    "isMultiAnswer": false,
+    "keepOrder": true,
+    "explanation": "",
+    "source": "Iamrushabhshahh/aws-saa-c03-practice-questions"
+  },
+  {
+    "id": "rush-054",
+    "question": "A company runs multiple Windows workloads on AWS. The company's employees use Windows file shares that are hosted on two Amazon EC2 instances. The file shares synchronize data between themselves and maintain duplicate copies. The company wants a highly available and durable storage solution that preserves how users currently access the files. What should a solutions architect do to meet these requirements?",
+    "options": {
+      "A": "Migrate all the data to Amazon S3. Set up IAM authentication for users to access files.",
+      "B": "Set up an Amazon S3 File Gateway. Mount the S3 File Gateway on the existing EC2 instances.",
+      "C": "Extend the file share environment to Amazon FSx for Windows File Server with a Multi-AZ configuration. Migrate all the data to FSx for Windows File Server.",
+      "D": "Extend the file share environment to Amazon Elastic File System (Amazon EFS) with a Multi-AZ configuration. Migrate all the data to Amazon EFS."
+    },
+    "answer": "C",
+    "isMultiAnswer": false,
+    "keepOrder": true,
+    "explanation": "",
+    "source": "Iamrushabhshahh/aws-saa-c03-practice-questions"
+  },
+  {
+    "id": "rush-069",
+    "question": "A company is running a business-critical web application on Amazon EC2 instances behind an Application Load Balancer. The EC2 instances are in an Auto Scaling group. The application uses an Amazon Aurora PostgreSQL database that is deployed in a single Availability Zone. The company wants the application to be highly available with minimum downtime and minimum loss of data. Which solution will meet these requirements with the LEAST operational effort?",
+    "options": {
+      "A": "Place the EC2 instances in different AWS Regions. Use Amazon Route 53 health checks to redirect traffic. Use Aurora PostgreSQL Cross- Region Replication.",
+      "B": "Configure the Auto Scaling group to use multiple Availability Zones. Configure the database as Multi-AZ. Configure an Amazon RDS Proxy instance for the database.",
+      "C": "Configure the Auto Scaling group to use one Availability Zone. Generate hourly snapshots of the database. Recover the database from the snapshots in the event of a failure.",
+      "D": "Configure the Auto Scaling group to use multiple AWS Regions. Write the data from the application to Amazon S3. Use S3 Event Notifications to launch an AWS Lambda function to write the data to the database."
+    },
+    "answer": "B",
+    "isMultiAnswer": false,
+    "keepOrder": true,
+    "explanation": "",
+    "source": "Iamrushabhshahh/aws-saa-c03-practice-questions"
+  },
+  {
+    "id": "rush-070",
+    "question": "A company's HTTP application is behind a Network Load Balancer (NLB). The NLB's target group is configured to use an Amazon EC2 Auto Scaling group with multiple EC2 instances that run the web service. The company notices that the NLB is not detecting HTTP errors for the application. These errors require a manual restart of the EC2 instances that run the web service. The company needs to improve the application's availability without writing custom scripts or code. What should a solutions architect do to meet these requirements?",
+    "options": {
+      "A": "Enable HTTP health checks on the NLB, supplying the URL of the company's application.",
+      "B": "Add a cron job to the EC2 instances to check the local application's logs once each minute. If HTTP errors are detected. the application will restart.",
+      "C": "Replace the NLB with an Application Load Balancer. Enable HTTP health checks by supplying the URL of the company's application. Configure an Auto Scaling action to replace unhealthy instances.",
+      "D": "Create an Amazon Cloud Watch alarm that monitors the UnhealthyHostCount metric for the NLB. Configure an Auto Scaling action to replace unhealthy instances when the alarm is in the ALARM state."
+    },
+    "answer": "C",
+    "isMultiAnswer": false,
+    "keepOrder": true,
+    "explanation": "",
+    "source": "Iamrushabhshahh/aws-saa-c03-practice-questions"
+  },
+  {
+    "id": "rush-071",
+    "question": "A company runs a shopping application that uses Amazon DynamoDB to store customer information. In case of data corruption, a solutions architect needs to design a solution that meets a recovery point objective (RPO) of 15 minutes and a recovery time objective (RTO) of 1 hour. What should the solutions architect recommend to meet these requirements?",
+    "options": {
+      "A": "Configure DynamoDB global tables. For RPO recovery, point the application to a different AWS Region.",
+      "B": "Configure DynamoDB point-in-time recovery. For RPO recovery, restore to the desired point in time.",
+      "C": "Export the DynamoDB data to Amazon S3 Glacier on a daily basis. For RPO recovery, import the data from S3 Glacier to DynamoDB.",
+      "D": "Schedule Amazon Elastic Block Store (Amazon EBS) snapshots for the DynamoDB table every 15 minutes. For RPO recovery, restore the DynamoDB table by using the EBS snapshot."
+    },
+    "answer": "B",
+    "isMultiAnswer": false,
+    "keepOrder": true,
+    "explanation": "",
+    "source": "Iamrushabhshahh/aws-saa-c03-practice-questions"
+  },
+  {
+    "id": "rush-076",
+    "question": "A company receives 10 TB of instrumentation data each day from several machines located at a single factory. The data consists of JSON files stored on a storage area network (SAN) in an on-premises data center located within the factory. The company wants to send this data to Amazon S3 where it can be accessed by several additional systems that provide critical near-real-time analytics. A secure transfer is important because the data is considered sensitive. Which solution offers the MOST reliable data transfer?",
+    "options": {
+      "A": "AWS DataSync over public internet",
+      "B": "AWS DataSync over AWS Direct Connect",
+      "C": "AWS Database Migration Service (AWS DMS) over public internet",
+      "D": "AWS Database Migration Service (AWS DMS) over AWS Direct Connect"
+    },
+    "answer": "B",
+    "isMultiAnswer": false,
+    "keepOrder": true,
+    "explanation": "",
+    "source": "Iamrushabhshahh/aws-saa-c03-practice-questions"
+  },
+  {
+    "id": "rush-078",
+    "question": "A company needs to keep user transaction data in an Amazon DynamoDB table. The company must retain the data for 7 years. What is the MOST operationally efficient solution that meets these requirements?",
+    "options": {
+      "A": "Use DynamoDB point-in-time recovery to back up the table continuously.",
+      "B": "Use AWS Backup to create backup schedules and retention policies for the table.",
+      "C": "Create an on-demand backup of the table by using the DynamoDB console. Store the backup in an Amazon S3 bucket. Set an S3 Lifecycle configuration for the S3 bucket.",
+      "D": "Create an Amazon EventBridge (Amazon CloudWatch Events) rule to invoke an AWS Lambda function. Configure the Lambda function to back up the table and to store the backup in an Amazon S3 bucket. Set an S3 Lifecycle configuration for the S3 bucket."
+    },
+    "answer": "B",
+    "isMultiAnswer": false,
+    "keepOrder": true,
+    "explanation": "",
+    "source": "Iamrushabhshahh/aws-saa-c03-practice-questions"
+  },
+  {
+    "id": "rush-081",
+    "question": "A solutions architect is designing the cloud architecture for a new application being deployed on AWS. The process should run in parallel while adding and removing application nodes as needed based on the number of jobs to be processed. The processor application is stateless. The solutions architect must ensure that the application is loosely coupled and the job items are durably stored. Which design should the solutions architect use?",
+    "options": {
+      "A": "Create an Amazon SNS topic to send the jobs that need to be processed. Create an Amazon Machine Image (AMI) that consists of the processor application. Create a launch configuration that uses the AMI. Create an Auto Scaling group using the launch configuration. Set the scaling policy for the Auto Scaling group to add and remove nodes based on CPU usage.",
+      "B": "Create an Amazon SQS queue to hold the jobs that need to be processed. Create an Amazon Machine Image (AMI) that consists of the processor application. Create a launch configuration that uses the AMI. Create an Auto Scaling group using the launch configuration. Set the scaling policy for the Auto Scaling group to add and remove nodes based on network usage.",
+      "C": "Create an Amazon SQS queue to hold the jobs that need to be processed. Create an Amazon Machine Image (AMI) that consists of the processor application. Create a launch template that uses the AMI. Create an Auto Scaling group using the launch template. Set the scaling policy for the Auto Scaling group to add and remove nodes based on the number of items in the SQS queue.",
+      "D": "Create an Amazon SNS topic to send the jobs that need to be processed. Create an Amazon Machine Image (AMI) that consists of the processor application. Create a launch template that uses the AMI. Create an Auto Scaling group using the launch template. Set the scaling policy for the Auto Scaling group to add and remove nodes based on the number of messages published to the SNS topic."
+    },
+    "answer": "C",
+    "isMultiAnswer": false,
+    "keepOrder": true,
+    "explanation": "",
+    "source": "Iamrushabhshahh/aws-saa-c03-practice-questions"
+  },
+  {
+    "id": "rush-087",
+    "question": "A company hosts an application on AWS Lambda functions that are invoked by an Amazon API Gateway API. The Lambda functions save customer data to an Amazon Aurora MySQL database. Whenever the company upgrades the database, the Lambda functions fail to establish database connections until the upgrade is complete. The result is that customer data is not recorded for some of the event. A solutions architect needs to design a solution that stores customer data that is created during database upgrades. Which solution will meet these requirements?",
+    "options": {
+      "A": "Provision an Amazon RDS proxy to sit between the Lambda functions and the database. Configure the Lambda functions to connect to the RDS proxy.",
+      "B": "Increase the run time of the Lambda functions to the maximum. Create a retry mechanism in the code that stores the customer data in the database.",
+      "C": "Persist the customer data to Lambda local storage. Configure new Lambda functions to scan the local storage to save the customer data to the database.",
+      "D": "Store the customer data in an Amazon Simple Queue Service (Amazon SQS) FIFO queue. Create a new Lambda function that polls the queue and stores the customer data in the database."
+    },
+    "answer": "D",
+    "isMultiAnswer": false,
+    "keepOrder": true,
+    "explanation": "",
+    "source": "Iamrushabhshahh/aws-saa-c03-practice-questions"
+  },
+  {
+    "id": "rush-101",
+    "question": "A solutions architect is designing a VPC with public and private subnets. The VPC and subnets use IPv4 CIDR blocks. There is one public subnet and one private subnet in each of three Availability Zones (AZs) for high availability. An internet gateway is used to provide internet access for the public subnets. The private subnets require access to the internet to allow Amazon EC2 instances to download software updates. What should the solutions architect do to enable Internet access for the private subnets?",
+    "options": {
+      "A": "Create three NAT gateways, one for each public subnet in each AZ. Create a private route table for each AZ that forwards non-VPC traffic to the NAT gateway in its AZ.",
+      "B": "Create three NAT instances, one for each private subnet in each AZ. Create a private route table for each AZ that forwards non-VPC traffic to the NAT instance in its AZ.",
+      "C": "Create a second internet gateway on one of the private subnets. Update the route table for the private subnets that forward non-VPC traffic to the private internet gateway.",
+      "D": "Create an egress-only internet gateway on one of the public subnets. Update the route table for the private subnets that forward non-VPC traffic to the egress-only Internet gateway."
+    },
+    "answer": "A",
+    "isMultiAnswer": false,
+    "keepOrder": true,
+    "explanation": "",
+    "source": "Iamrushabhshahh/aws-saa-c03-practice-questions"
+  },
+  {
+    "id": "rush-108",
+    "question": "A company has an automobile sales website that stores its listings in a database on Amazon RDS. When an automobile is sold, the listing needs to be removed from the website and the data must be sent to multiple target systems. Which design should a solutions architect recommend?",
+    "options": {
+      "A": "Create an AWS Lambda function triggered when the database on Amazon RDS is updated to send the information to an Amazon Simple Queue Service (Amazon SQS) queue for the targets to consume.",
+      "B": "Create an AWS Lambda function triggered when the database on Amazon RDS is updated to send the information to an Amazon Simple Queue Service (Amazon SQS) FIFO queue for the targets to consume.",
+      "C": "Subscribe to an RDS event notification and send an Amazon Simple Queue Service (Amazon SQS) queue fanned out to multiple Amazon Simple Notification Service (Amazon SNS) topics. Use AWS Lambda functions to update the targets.",
+      "D": "Subscribe to an RDS event notification and send an Amazon Simple Notification Service (Amazon SNS) topic fanned out to multiple Amazon Simple Queue Service (Amazon SQS) queues. Use AWS Lambda functions to update the targets."
+    },
+    "answer": "D",
+    "isMultiAnswer": false,
+    "keepOrder": true,
+    "explanation": "Simple Queue Service (Amazon SQS) queues. Use AWS Lambda functions to update the targets.",
+    "source": "Iamrushabhshahh/aws-saa-c03-practice-questions"
+  },
+  {
+    "id": "rush-111",
+    "question": "A company recently migrated a message processing system to AWS. The system receives messages into an ActiveMQ queue running on an Amazon EC2 instance. Messages are processed by a consumer application running on Amazon EC2. The consumer application processes the messages and writes results to a MySQL database running on Amazon EC2. The company wants this application to be highly available with low operational complexity. Which architecture offers the HIGHEST availability?",
+    "options": {
+      "A": "Add a second ActiveMQ server to another Availability Zone. Add an additional consumer EC2 instance in another Availability Zone. Replicate the MySQL database to another Availability Zone.",
+      "B": "Use Amazon MQ with active/standby brokers configured across two Availability Zones. Add an additional consumer EC2 instance in another Availability Zone. Replicate the MySQL database to another Availability Zone.",
+      "C": "Use Amazon MQ with active/standby brokers configured across two Availability Zones. Add an additional consumer EC2 instance in another Availability Zone. Use Amazon RDS for MySQL with Multi-AZ enabled.",
+      "D": "Use Amazon MQ with active/standby brokers configured across two Availability Zones. Add an Auto Scaling group for the consumer EC2 instances across two Availability Zones. Use Amazon RDS for MySQL with Multi-AZ enabled."
+    },
+    "answer": "D",
+    "isMultiAnswer": false,
+    "keepOrder": true,
+    "explanation": "",
+    "source": "Iamrushabhshahh/aws-saa-c03-practice-questions"
+  },
+  {
+    "id": "rush-112",
+    "question": "A company hosts a containerized web application on a fleet of on-premises servers that process incoming requests. The number of requests is growing quickly. The on-premises servers cannot handle the increased number of requests. The company wants to move the application to AWS with minimum code changes and minimum development effort. Which solution will meet these requirements with the LEAST operational overhead?",
+    "options": {
+      "A": "Use AWS Fargate on Amazon Elastic Container Service (Amazon ECS) to run the containerized web application with Service Auto Scaling. Use an Application Load Balancer to distribute the incoming requests.",
+      "B": "Use two Amazon EC2 instances to host the containerized web application. Use an Application Load Balancer to distribute the incoming requests.",
+      "C": "Use AWS Lambda with a new code that uses one of the supported languages. Create multiple Lambda functions to support the load. Use Amazon API Gateway as an entry point to the Lambda functions.",
+      "D": "Use a high performance computing (HPC) solution such as AWS ParallelCluster to establish an HPC cluster that can process the incoming requests at the appropriate scale."
+    },
+    "answer": "A",
+    "isMultiAnswer": false,
+    "keepOrder": true,
+    "explanation": "",
+    "source": "Iamrushabhshahh/aws-saa-c03-practice-questions"
+  },
+  {
+    "id": "rush-133",
+    "question": "A company runs an Oracle database on premises. As part of the company’s migration to AWS, the company wants to upgrade the database to the most recent available version. The company also wants to set up disaster recovery (DR) for the database. The company needs to minimize the operational overhead for normal operations and DR setup. The company also needs to maintain access to the database's underlying operating system. Which solution will meet these requirements?",
+    "options": {
+      "A": "Migrate the Oracle database to an Amazon EC2 instance. Set up database replication to a different AWS Region.",
+      "B": "Migrate the Oracle database to Amazon RDS for Oracle. Activate Cross-Region automated backups to replicate the snapshots to another AWS Region.",
+      "C": "Migrate the Oracle database to Amazon RDS Custom for Oracle. Create a read replica for the database in another AWS Region.",
+      "D": "Migrate the Oracle database to Amazon RDS for Oracle. Create a standby database in another Availability Zone."
+    },
+    "answer": "C",
+    "isMultiAnswer": false,
+    "keepOrder": true,
+    "explanation": "",
+    "source": "Iamrushabhshahh/aws-saa-c03-practice-questions"
+  },
+  {
+    "id": "rush-138",
+    "question": "A company runs its ecommerce application on AWS. Every new order is published as a massage in a RabbitMQ queue that runs on an Amazon EC2 instance in a single Availability Zone. These messages are processed by a different application that runs on a separate EC2 instance. This application stores the details in a PostgreSQL database on another EC2 instance. All the EC2 instances are in the same Availability Zone. The company needs to redesign its architecture to provide the highest availability with the least operational overhead. What should a solutions architect do to meet these requirements?",
+    "options": {
+      "A": "Migrate the queue to a redundant pair (active/standby) of RabbitMQ instances on Amazon MQ. Create a Multi-AZ Auto Scaling group for EC2 instances that host the application. Create another Multi-AZ Auto Scaling group for EC2 instances that host the PostgreSQL database.",
+      "B": "Migrate the queue to a redundant pair (active/standby) of RabbitMQ instances on Amazon MQ. Create a Multi-AZ Auto Scaling group for EC2 instances that host the application. Migrate the database to run on a Multi-AZ deployment of Amazon RDS for PostgreSQL.",
+      "C": "Create a Multi-AZ Auto Scaling group for EC2 instances that host the RabbitMQ queue. Create another Multi-AZ Auto Scaling group for EC2 instances that host the application. Migrate the database to run on a Multi-AZ deployment of Amazon RDS for PostgreSQL.",
+      "D": "Create a Multi-AZ Auto Scaling group for EC2 instances that host the RabbitMQ queue. Create another Multi-AZ Auto Scaling group for EC2 instances that host the application. Create a third Multi-AZ Auto Scaling group for EC2 instances that host the PostgreSQL database"
+    },
+    "answer": "B",
+    "isMultiAnswer": false,
+    "keepOrder": true,
+    "explanation": "",
+    "source": "Iamrushabhshahh/aws-saa-c03-practice-questions"
+  },
+  {
+    "id": "rush-139",
+    "question": "A reporting team receives files each day in an Amazon S3 bucket. The reporting team manually reviews and copies the files from this initial S3 bucket to an analysis S3 bucket each day at the same time to use with Amazon QuickSight. Additional teams are starting to send more files in larger sizes to the initial S3 bucket. The reporting team wants to move the files automatically analysis S3 bucket as the files enter the initial S3 bucket. The reporting team also wants to use AWS Lambda functions to run pattern-matching code on the copied data. In addition, the reporting team wants to send the data files to a pipeline in Amazon SageMaker Pipelines. What should a solutions architect do to meet these requirements with the LEAST operational overhead?",
+    "options": {
+      "A": "Create a Lambda function to copy the files to the analysis S3 bucket. Create an S3 event notification for the analysis S3 bucket. Configure Lambda and SageMaker Pipelines as destinations of the event notification. Configure s3:ObjectCreated:Put as the event type.",
+      "B": "Create a Lambda function to copy the files to the analysis S3 bucket. Configure the analysis S3 bucket to send event notifications to Amazon EventBridge (Amazon CloudWatch Events). Configure an ObjectCreated rule in EventBridge (CloudWatch Events). Configure Lambda and SageMaker Pipelines as targets for the rule.",
+      "C": "Configure S3 replication between the S3 buckets. Create an S3 event notification for the analysis S3 bucket. Configure Lambda and SageMaker Pipelines as destinations of the event notification. Configure s3:ObjectCreated:Put as the event type.",
+      "D": "Configure S3 replication between the S3 buckets. Configure the analysis S3 bucket to send event notifications to Amazon EventBridge (Amazon CloudWatch Events). Configure an ObjectCreated rule in EventBridge (CloudWatch Events). Configure Lambda and SageMaker Pipelines as targets for the rule."
+    },
+    "answer": "D",
+    "isMultiAnswer": false,
+    "keepOrder": true,
+    "explanation": "Configure an EventBridge rule for the s3:ObjectCreated:Put event to invoke an AWS Lambda function for pattern-matching and to start the pipeline in Amazon SageMaker Pipelines.\n\nExplanation: S3 replication removes the need for a custom Lambda function to copy files (least operational overhead). A plain S3 event notification can only target SNS, SQS, Lambda, or EventBridge directly — it cannot target SageMaker Pipelines. Routing through EventBridge is what lets a single ObjectCreated event fan out to both the pattern-matching Lambda function and the SageMaker Pipelines pipeline.",
+    "source": "Iamrushabhshahh/aws-saa-c03-practice-questions"
+  },
+  {
+    "id": "rush-143",
+    "question": "A company wants to migrate its existing on-premises monolithic application to AWS. The company wants to keep as much of the front-end code and the backend code as possible. However, the company wants to break the application into smaller applications. A different team will manage each application. The company needs a highly scalable solution that minimizes operational overhead. Which solution will meet these requirements?",
+    "options": {
+      "A": "Host the application on AWS Lambda. Integrate the application with Amazon API Gateway.",
+      "B": "Host the application with AWS Amplify. Connect the application to an Amazon API Gateway API that is integrated with AWS Lambda.",
+      "C": "Host the application on Amazon EC2 instances. Set up an Application Load Balancer with EC2 instances in an Auto Scaling group as targets.",
+      "D": "Host the application on Amazon Elastic Container Service (Amazon ECS). Set up an Application Load Balancer with Amazon ECS as the target."
+    },
+    "answer": "D",
+    "isMultiAnswer": false,
+    "keepOrder": true,
+    "explanation": "",
+    "source": "Iamrushabhshahh/aws-saa-c03-practice-questions"
+  },
+  {
+    "id": "rush-148",
+    "question": "A company has a data ingestion workflow that includes the following components: An Amazon Simple Notification Service (Amazon SNS) topic that receives notifications about new data deliveries An AWS Lambda function that processes and stores the data The ingestion workflow occasionally fails because of network connectivity issues. When failure occurs, the corresponding data is not ingested unless the company manually reruns the job. What should a solutions architect do to ensure that all notifications are eventually processed?",
+    "options": {
+      "A": "Configure the Lambda function for deployment across multiple Availability Zones.",
+      "B": "Modify the Lambda function's configuration to increase the CPU and memory allocations for the function.",
+      "C": "Configure the SNS topic’s retry strategy to increase both the number of retries and the wait time between retries.",
+      "D": "Configure an Amazon Simple Queue Service (Amazon SQS) queue as the on-failure destination. Modify the Lambda function to process messages in the queue."
+    },
+    "answer": "D",
+    "isMultiAnswer": false,
+    "keepOrder": true,
+    "explanation": "",
+    "source": "Iamrushabhshahh/aws-saa-c03-practice-questions"
+  },
+  {
+    "id": "rush-149",
+    "question": "A company has a service that produces event data. The company wants to use AWS to process the event data as it is received. The data is written in a specific order that must be maintained throughout processing. The company wants to implement a solution that minimizes operational overhead. How should a solutions architect accomplish this?",
+    "options": {
+      "A": "Create an Amazon Simple Queue Service (Amazon SQS) FIFO queue to hold messages. Set up an AWS Lambda function to process messages from the queue.",
+      "B": "Create an Amazon Simple Notification Service (Amazon SNS) topic to deliver notifications containing payloads to process. Configure an AWS Lambda function as a subscriber.",
+      "C": "Create an Amazon Simple Queue Service (Amazon SQS) standard queue to hold messages. Set up an AWS Lambda function to process messages from the queue independently.",
+      "D": "Create an Amazon Simple Notification Service (Amazon SNS) topic to deliver notifications containing payloads to process. Configure an Amazon Simple Queue Service (Amazon SQS) queue as a subscriber."
+    },
+    "answer": "A",
+    "isMultiAnswer": false,
+    "keepOrder": true,
+    "explanation": "",
+    "source": "Iamrushabhshahh/aws-saa-c03-practice-questions"
+  },
+  {
+    "id": "rush-161",
+    "question": "A company has a small Python application that processes JSON documents and outputs the results to an on-premises SQL database. The application runs thousands of times each day. The company wants to move the application to the AWS Cloud. The company needs a highly available solution that maximizes scalability and minimizes operational overhead. Which solution will meet these requirements?",
+    "options": {
+      "A": "Place the JSON documents in an Amazon S3 bucket. Run the Python code on multiple Amazon EC2 instances to process the documents. Store the results in an Amazon Aurora DB cluster.",
+      "B": "Place the JSON documents in an Amazon S3 bucket. Create an AWS Lambda function that runs the Python code to process the documents as they arrive in the S3 bucket. Store the results in an Amazon Aurora DB cluster.",
+      "C": "Place the JSON documents in an Amazon Elastic Block Store (Amazon EBS) volume. Use the EBS Multi-Attach feature to attach the volume to multiple Amazon EC2 instances. Run the Python code on the EC2 instances to process the documents. Store the results on an Amazon RDS DB instance.",
+      "D": "Place the JSON documents in an Amazon Simple Queue Service (Amazon SQS) queue as messages. Deploy the Python code as a container on an Amazon Elastic Container Service (Amazon ECS) cluster that is configured with the Amazon EC2 launch type. Use the container to process the SQS messages. Store the results on an Amazon RDS DB instance."
+    },
+    "answer": "B",
+    "isMultiAnswer": false,
+    "keepOrder": true,
+    "explanation": "",
+    "source": "Iamrushabhshahh/aws-saa-c03-practice-questions"
+  },
+  {
+    "id": "rush-163",
+    "question": "A company is building a containerized application on premises and decides to move the application to AWS. The application will have thousands of users soon after it is deployed. The company is unsure how to manage the deployment of containers at scale. The company needs to deploy the containerized application in a highly available architecture that minimizes operational overhead. Which solution will meet these requirements?",
+    "options": {
+      "A": "Store container images in an Amazon Elastic Container Registry (Amazon ECR) repository. Use an Amazon Elastic Container Service (Amazon ECS) cluster with the AWS Fargate launch type to run the containers. Use target tracking to scale automatically based on demand.",
+      "B": "Store container images in an Amazon Elastic Container Registry (Amazon ECR) repository. Use an Amazon Elastic Container Service (Amazon ECS) cluster with the Amazon EC2 launch type to run the containers. Use target tracking to scale automatically based on demand.",
+      "C": "Store container images in a repository that runs on an Amazon EC2 instance. Run the containers on EC2 instances that are spread across multiple Availability Zones. Monitor the average CPU utilization in Amazon CloudWatch. Launch new EC2 instances as needed.",
+      "D": "Create an Amazon EC2 Amazon Machine Image (AMI) that contains the container image. Launch EC2 instances in an Auto Scaling group across multiple Availability Zones. Use an Amazon CloudWatch alarm to scale out EC2 instances when the average CPU utilization threshold is breached."
+    },
+    "answer": "A",
+    "isMultiAnswer": false,
+    "keepOrder": true,
+    "explanation": "",
+    "source": "Iamrushabhshahh/aws-saa-c03-practice-questions"
+  },
+  {
+    "id": "rush-164",
+    "question": "A company has two applications: a sender application that sends messages with payloads to be processed and a processing application intended to receive the messages with payloads. The company wants to implement an AWS service to handle messages between the two applications. The sender application can send about 1,000 messages each hour. The messages may take up to 2 days to be processed: If the messages fail to process, they must be retained so that they do not impact the processing of any remaining messages. Which solution meets these requirements and is the MOST operationally efficient?",
+    "options": {
+      "A": "Set up an Amazon EC2 instance running a Redis database. Configure both applications to use the instance. Store, process, and delete the messages, respectively.",
+      "B": "Use an Amazon Kinesis data stream to receive the messages from the sender application. Integrate the processing application with the Kinesis Client Library (KCL).",
+      "C": "Integrate the sender and processor applications with an Amazon Simple Queue Service (Amazon SQS) queue. Configure a dead-letter queue to collect the messages that failed to process.",
+      "D": "Subscribe the processing application to an Amazon Simple Notification Service (Amazon SNS) topic to receive notifications to process. Integrate the sender application to write to the SNS topic."
+    },
+    "answer": "C",
+    "isMultiAnswer": false,
+    "keepOrder": true,
+    "explanation": "",
+    "source": "Iamrushabhshahh/aws-saa-c03-practice-questions"
+  },
+  {
+    "id": "rush-174",
+    "question": "A company has a multi-tier application that runs six front-end web servers in an Amazon EC2 Auto Scaling group in a single Availability Zone behind an Application Load Balancer (ALB). A solutions architect needs to modify the infrastructure to be highly available without modifying the application. Which architecture should the solutions architect choose that provides high availability?",
+    "options": {
+      "A": "Create an Auto Scaling group that uses three instances across each of two Regions.",
+      "B": "Modify the Auto Scaling group to use three instances across each of two Availability Zones.",
+      "C": "Create an Auto Scaling template that can be used to quickly create more instances in another Region.",
+      "D": "Change the ALB in front of the Amazon EC2 instances in a round-robin configuration to balance traffic to the web tier."
+    },
+    "answer": "B",
+    "isMultiAnswer": false,
+    "keepOrder": true,
+    "explanation": "",
+    "source": "Iamrushabhshahh/aws-saa-c03-practice-questions"
+  },
+  {
+    "id": "rush-181",
+    "question": "A company has a legacy data processing application that runs on Amazon EC2 instances. Data is processed sequentially, but the order of results does not matter. The application uses a monolithic architecture. The only way that the company can scale the application to meet increased demand is to increase the size of the instances. The company’s developers have decided to rewrite the application to use a microservices architecture on Amazon Elastic Container Service (Amazon ECS). What should a solutions architect recommend for communication between the microservices?",
+    "options": {
+      "A": "Create an Amazon Simple Queue Service (Amazon SQS) queue. Add code to the data producers, and send data to the queue. Add code to the data consumers to process data from the queue.",
+      "B": "Create an Amazon Simple Notification Service (Amazon SNS) topic. Add code to the data producers, and publish notifications to the topic. Add code to the data consumers to subscribe to the topic.",
+      "C": "Create an AWS Lambda function to pass messages. Add code to the data producers to call the Lambda function with a data object. Add code to the data consumers to receive a data object that is passed from the Lambda function.",
+      "D": "Create an Amazon DynamoDB table. Enable DynamoDB Streams. Add code to the data producers to insert data into the table. Add code to the data consumers to use the DynamoDB Streams API to detect new table entries and retrieve the data."
+    },
+    "answer": "A",
+    "isMultiAnswer": false,
+    "keepOrder": true,
+    "explanation": "",
+    "source": "Iamrushabhshahh/aws-saa-c03-practice-questions"
+  },
+  {
+    "id": "rush-182",
+    "question": "A company wants to migrate its MySQL database from on premises to AWS. The company recently experienced a database outage that significantly impacted the business. To ensure this does not happen again, the company wants a reliable database solution on AWS that minimizes data loss and stores every transaction on at least two nodes. Which solution meets these requirements?",
+    "options": {
+      "A": "Create an Amazon RDS DB instance with synchronous replication to three nodes in three Availability Zones.",
+      "B": "Create an Amazon RDS MySQL DB instance with Multi-AZ functionality enabled to synchronously replicate the data.",
+      "C": "Create an Amazon RDS MySQL DB instance and then create a read replica in a separate AWS Region that synchronously replicates the data.",
+      "D": "Create an Amazon EC2 instance with a MySQL engine installed that triggers an AWS Lambda function to synchronously replicate the data to an Amazon RDS MySQL DB instance."
+    },
+    "answer": "B",
+    "isMultiAnswer": false,
+    "keepOrder": true,
+    "explanation": "",
+    "source": "Iamrushabhshahh/aws-saa-c03-practice-questions"
+  },
+  {
+    "id": "rush-187",
+    "question": "A company is developing an ecommerce application that will consist of a load-balanced front end, a container-based application, and a relational database. A solutions architect needs to create a highly available solution that operates with as little manual intervention as possible. Which solutions meet these requirements? (Choose two.)",
+    "options": {
+      "A": "Create an Amazon RDS DB instance in Multi-AZ mode.",
+      "B": "Create an Amazon RDS DB instance and one or more replicas in another Availability Zone.",
+      "C": "Create an Amazon EC2 instance-based Docker cluster to handle the dynamic application load.",
+      "D": "Create an Amazon Elastic Container Service (Amazon ECS) cluster with a Fargate launch type to handle the dynamic application load.",
+      "E": "Create an Amazon Elastic Container Service (Amazon ECS) cluster with an Amazon EC2 launch type to handle the dynamic application load."
+    },
+    "answer": [
+      "A",
+      "D"
+    ],
+    "isMultiAnswer": true,
+    "keepOrder": true,
+    "explanation": "",
+    "source": "Iamrushabhshahh/aws-saa-c03-practice-questions"
+  },
+  {
+    "id": "rush-188",
+    "question": "A company uses Amazon S3 as its data lake. The company has a new partner that must use SFTP to upload data files. A solutions architect needs to implement a highly available SFTP solution that minimizes operational overhead. Which solution will meet these requirements?",
+    "options": {
+      "A": "Use AWS Transfer Family to configure an SFTP-enabled server with a publicly accessible endpoint. Choose the S3 data lake as the destination.",
+      "B": "Use Amazon S3 File Gateway as an SFTP server. Expose the S3 File Gateway endpoint URL to the new partner. Share the S3 File Gateway endpoint with the new partner.",
+      "C": "Launch an Amazon EC2 instance in a private subnet in a VPInstruct the new partner to upload files to the EC2 instance by using a VPN. Run a cron job script, on the EC2 instance to upload files to the S3 data lake.",
+      "D": "Launch Amazon EC2 instances in a private subnet in a VPC. Place a Network Load Balancer (NLB) in front of the EC2 instances. Create an SFTP listener port for the NLB. Share the NLB hostname with the new partner. Run a cron job script on the EC2 instances to upload files to the S3 data lake."
+    },
+    "answer": "A",
+    "isMultiAnswer": false,
+    "keepOrder": true,
+    "explanation": "AWS Transfer Family is a fully managed service that allows you to set up a secure file transfer protocol (SFTP) server for transferring files into and out of Amazon S3. With AWS Transfer Family, you can avoid the operational overhead of managing traditional SFTP servers. This solution provides a highly available SFTP service with minimal effort, and the data can be directly transferred to the S3 data lake.",
+    "source": "Iamrushabhshahh/aws-saa-c03-practice-questions"
+  },
+  {
+    "id": "rush-190",
+    "question": "A company has a web application that is based on Java and PHP. The company plans to move the application from on premises to AWS. The company needs the ability to test new site features frequently. The company also needs a highly available and managed solution that requires minimum operational overhead. Which solution will meet these requirements?",
+    "options": {
+      "A": "Create an Amazon S3 bucket. Enable static web hosting on the S3 bucket. Upload the static content to the S3 bucket. Use AWS Lambda to process all dynamic content.",
+      "B": "Deploy the web application to an AWS Elastic Beanstalk environment. Use URL swapping to switch between multiple Elastic Beanstalk environments for feature testing.",
+      "C": "Deploy the web application to Amazon EC2 instances that are configured with Java and PHP. Use Auto Scaling groups and an Application Load Balancer to manage the website’s availability.",
+      "D": "Containerize the web application. Deploy the web application to Amazon EC2 instances. Use the AWS Load Balancer Controller to dynamically route traffic between containers that contain the new site features for testing."
+    },
+    "answer": "B",
+    "isMultiAnswer": false,
+    "keepOrder": true,
+    "explanation": "Elastic Beanstalk allows you to perform blue-green deployments, which involve creating a new environment (green) with the updated code, testing it, and then swapping the URLs to direct traffic to the new environment. This enables you to test new features without affecting the production environment.",
+    "source": "Iamrushabhshahh/aws-saa-c03-practice-questions"
+  },
+  {
+    "id": "rush-203",
+    "question": "The customers of a finance company request appointments with financial advisors by sending text messages. A web application that runs on Amazon EC2 instances accepts the appointment requests. The text messages are published to an Amazon Simple Queue Service (Amazon SQS) queue through the web application. Another application that runs on EC2 instances then sends meeting invitations and meeting confirmation email messages to the customers. After successful scheduling, this application stores the meeting information in an Amazon DynamoDB database. As the company expands, customers report that their meeting invitations are taking longer to arrive. What should a solutions architect recommend to resolve this issue?",
+    "options": {
+      "A": "Add a DynamoDB Accelerator (DAX) cluster in front of the DynamoDB database.",
+      "B": "Add an Amazon API Gateway API in front of the web application that accepts the appointment requests.",
+      "C": "Add an Amazon CloudFront distribution. Set the origin as the web application that accepts the appointment requests.",
+      "D": "Add an Auto Scaling group for the application that sends meeting invitations. Configure the Auto Scaling group to scale based on the depth of the SQS queue."
+    },
+    "answer": "D",
+    "isMultiAnswer": false,
+    "keepOrder": true,
+    "explanation": "To resolve the issue of longer delivery times for meeting invitations, the solutions architect can recommend adding an Auto Scaling group for the application that sends meeting invitations and configuring the Auto Scaling group to scale based on the depth of the SQS queue. This will allow the application to scale up as the number of appointment requests increases, improving the performance and delivery times of the meeting invitations.",
+    "source": "Iamrushabhshahh/aws-saa-c03-practice-questions"
+  },
+  {
+    "id": "rush-206",
+    "question": "A company wants to manage Amazon Machine Images (AMIs). The company currently copies AMIs to the same AWS Region where the AMIs were created. The company needs to design an application that captures AWS API calls and sends alerts whenever the Amazon EC2 CreateImage API operation is called within the company’s account. Which solution will meet these requirements with the LEAST operational overhead?",
+    "options": {
+      "A": "Create an AWS Lambda function to query AWS CloudTrail logs and to send an alert when a CreateImage API call is detected.",
+      "B": "Configure AWS CloudTrail with an Amazon Simple Notification Service (Amazon SNS) notification that occurs when updated logs are sent to Amazon S3. Use Amazon Athena to create a new table and to query on CreateImage when an API call is detected.",
+      "C": "Create an Amazon EventBridge (Amazon CloudWatch Events) rule for the CreateImage API call. Configure the target as an Amazon Simple Notification Service (Amazon SNS) topic to send an alert when a CreateImage API call is detected.",
+      "D": "Configure an Amazon Simple Queue Service (Amazon SQS) FIFO queue as a target for AWS CloudTrail logs. Create an AWS Lambda function to send an alert to an Amazon Simple Notification Service (Amazon SNS) topic when a CreateImage API call is detected."
+    },
+    "answer": "C",
+    "isMultiAnswer": false,
+    "keepOrder": true,
+    "explanation": "Amazon EventBridge (formerly CloudWatch Events) provides a simple and efficient way to respond to events in AWS services. By creating an EventBridge rule specifically for the CreateImage API call, you can easily configure an SNS topic as the target to send alerts when the event is detected.",
+    "source": "Iamrushabhshahh/aws-saa-c03-practice-questions"
+  },
+  {
+    "id": "rush-217",
+    "question": "A company runs a global web application on Amazon EC2 instances behind an Application Load Balancer. The application stores data in Amazon Aurora. The company needs to create a disaster recovery solution and can tolerate up to 30 minutes of downtime and potential data loss. The solution does not need to handle the load when the primary infrastructure is healthy. What should a solutions architect do to meet these requirements?",
+    "options": {
+      "A": "Deploy the application with the required infrastructure elements in place. Use Amazon Route 53 to configure active-passive failover. Create an Aurora Replica in a second AWS Region.",
+      "B": "Host a scaled-down deployment of the application in a second AWS Region. Use Amazon Route 53 to configure active-active failover. Create an Aurora Replica in the second Region.",
+      "C": "Replicate the primary infrastructure in a second AWS Region. Use Amazon Route 53 to configure active-active failover. Create an Aurora database that is restored from the latest snapshot.",
+      "D": "Back up data with AWS Backup. Use the backup to create the required infrastructure in a second AWS Region. Use Amazon Route 53 to configure active-passive failover. Create an Aurora second primary instance in the second Region."
+    },
+    "answer": "A",
+    "isMultiAnswer": false,
+    "keepOrder": true,
+    "explanation": "",
+    "source": "Iamrushabhshahh/aws-saa-c03-practice-questions"
+  },
+  {
+    "id": "rush-225",
+    "question": "A media company collects and analyzes user activity data on premises. The company wants to migrate this capability to AWS. The user activity data store will continue to grow and will be petabytes in size. The company needs to build a highly available data ingestion solution that facilitates on-demand analytics of existing data and new data with SQL. Which solution will meet these requirements with the LEAST operational overhead?",
+    "options": {
+      "A": "Send activity data to an Amazon Kinesis data stream. Configure the stream to deliver the data to an Amazon S3 bucket.",
+      "B": "Send activity data to an Amazon Kinesis Data Firehose delivery stream. Configure the stream to deliver the data to an Amazon Redshift cluster.",
+      "C": "Place activity data in an Amazon S3 bucket. Configure Amazon S3 to run an AWS Lambda function on the data as the data arrives in the S3 bucket.",
+      "D": "Create an ingestion service on Amazon EC2 instances that are spread across multiple Availability Zones. Configure the service to forward data to an Amazon RDS Multi-AZ database."
+    },
+    "answer": "B",
+    "isMultiAnswer": false,
+    "keepOrder": true,
+    "explanation": "Amazon Kinesis Data Firehose: It is a fully managed service that simplifies the delivery of streaming data to destinations such as Amazon S3, Amazon Redshift, or Amazon Elasticsearch Service. It handles the scaling, buffering, and delivery of data.\n\nAmazon Redshift: It is a fully managed, petabyte-scale data warehouse service. It is optimized for high-performance analysis using standard SQL queries.\n\nLeast Operational Overhead: Kinesis Data Firehose takes care of many operational aspects, including scaling and buffering, reducing the operational overhead on your part. Configuring it to deliver data to Amazon Redshift provides a streamlined and managed solution.",
+    "source": "Iamrushabhshahh/aws-saa-c03-practice-questions"
+  },
+  {
+    "id": "rush-228",
+    "question": "A company has an API that receives real-time data from a fleet of monitoring devices. The API stores this data in an Amazon RDS DB instance for later analysis. The amount of data that the monitoring devices send to the API fluctuates. During periods of heavy traffic, the API often returns timeout errors. After an inspection of the logs, the company determines that the database is not capable of processing the volume of write traffic that comes from the API. A solutions architect must minimize the number of connections to the database and must ensure that data is not lost during periods of heavy traffic. Which solution will meet these requirements?",
+    "options": {
+      "A": "Increase the size of the DB instance to an instance type that has more available memory.",
+      "B": "Modify the DB instance to be a Multi-AZ DB instance. Configure the application to write to all active RDS DB instances.",
+      "C": "Modify the API to write incoming data to an Amazon Simple Queue Service (Amazon SQS) queue. Use an AWS Lambda function that Amazon SQS invokes to write data from the queue to the database.",
+      "D": "Modify the API to write incoming data to an Amazon Simple Notification Service (Amazon SNS) topic. Use an AWS Lambda function that Amazon SNS invokes to write data from the topic to the database."
+    },
+    "answer": "C",
+    "isMultiAnswer": false,
+    "keepOrder": true,
+    "explanation": "Amazon SQS: SQS is a fully managed message queuing service that decouples the components of a cloud application. It acts as a buffer between the API and the database, allowing for better handling of varying write traffic.\n\nAWS Lambda: Using Lambda to process the data from the SQS queue helps in efficiently managing the connection to the database. Lambda functions can be scaled automatically based on the incoming workload.",
+    "source": "Iamrushabhshahh/aws-saa-c03-practice-questions"
+  },
+  {
+    "id": "rush-230",
+    "question": "A company is concerned that two NAT instances in use will no longer be able to support the traffic needed for the company’s application. A solutions architect wants to implement a solution that is highly available, fault tolerant, and automatically scalable. What should the solutions architect recommend?",
+    "options": {
+      "A": "Remove the two NAT instances and replace them with two NAT gateways in the same Availability Zone.",
+      "B": "Use Auto Scaling groups with Network Load Balancers for the NAT instances in different Availability Zones.",
+      "C": "Remove the two NAT instances and replace them with two NAT gateways in different Availability Zones.",
+      "D": "Replace the two NAT instances with Spot Instances in different Availability Zones and deploy a Network Load Balancer."
+    },
+    "answer": "C",
+    "isMultiAnswer": false,
+    "keepOrder": true,
+    "explanation": "NAT Gateway: NAT Gateways are managed, highly available, and scalable components provided by AWS. They are designed to handle the network address translation for instances in private subnets. By deploying NAT gateways in different Availability Zones, you ensure high availability.\n\nBenefits of NAT Gateway:\nManaged Service: NAT Gateway is a fully managed service, reducing operational overhead.\nHigh Availability: Deploying NAT gateways in different Availability Zones ensures fault tolerance and high availability.\nAutomatically Scalable: NAT Gateways automatically scale based on the traffic volume, eliminating the need for manual adjustments.",
+    "source": "Iamrushabhshahh/aws-saa-c03-practice-questions"
+  },
+  {
+    "id": "rush-236",
+    "question": "A company has a three-tier application for image sharing. The application uses an Amazon EC2 instance for the front-end layer, another EC2 instance for the application layer, and a third EC2 instance for a MySQL database. A solutions architect must design a scalable and highly available solution that requires the least amount of change to the application. Which solution meets these requirements?",
+    "options": {
+      "A": "Use Amazon S3 to host the front-end layer. Use AWS Lambda functions for the application layer. Move the database to an Amazon DynamoDB table. Use Amazon S3 to store and serve users’ images.",
+      "B": "Use load-balanced Multi-AZ AWS Elastic Beanstalk environments for the front-end layer and the application layer. Move the database to an Amazon RDS DB instance with multiple read replicas to serve users’ images.",
+      "C": "Use Amazon S3 to host the front-end layer. Use a fleet of EC2 instances in an Auto Scaling group for the application layer. Move the database to a memory optimized instance type to store and serve users’ images.",
+      "D": "Use load-balanced Multi-AZ AWS Elastic Beanstalk environments for the front-end layer and the application layer. Move the database to an Amazon RDS Multi-AZ DB instance. Use Amazon S3 to store and serve users’ images."
+    },
+    "answer": "D",
+    "isMultiAnswer": false,
+    "keepOrder": true,
+    "explanation": "AWS Elastic Beanstalk provides an easy way to deploy and manage applications. By using Multi-AZ environments, the front-end and application layers can automatically scale and provide high availability across multiple Availability Zones (AZs).\nAmazon RDS Multi-AZ DB Instance:\nMoving the database to an Amazon RDS Multi-AZ DB instance ensures high availability and automatic failover in the event of a failure in one Availability Zone.\nAmazon S3 for Storing and Serving Images:\nUsing Amazon S3 for storing and serving users' images is a scalable and cost-effective solution. S3 is designed for high durability and availability, making it suitable for serving static content like images.",
+    "source": "Iamrushabhshahh/aws-saa-c03-practice-questions"
+  },
+  {
+    "id": "rush-237",
+    "question": "An application running on an Amazon EC2 instance in VPC-A needs to access files in another EC2 instance in VPC-B. Both VPCs are in separate AWS accounts. The network administrator needs to design a solution to configure secure access to EC2 instance in VPC-B from VPC-A. The connectivity should not have a single point of failure or bandwidth concerns. Which solution will meet these requirements?",
+    "options": {
+      "A": "Set up a VPC peering connection between VPC-A and VPC-B.",
+      "B": "Set up VPC gateway endpoints for the EC2 instance running in VPC-B.",
+      "C": "Attach a virtual private gateway to VPC-B and set up routing from VPC-A.",
+      "D": "Create a private virtual interface (VIF) for the EC2 instance running in VPC-B and add appropriate routes from VPC-A."
+    },
+    "answer": "A",
+    "isMultiAnswer": false,
+    "keepOrder": true,
+    "explanation": "A VPC peering connection allows secure communication between instances in different VPCs using private IP addresses without the need for internet gateways, VPN connections, or NAT devices. By setting it up, the application running in VPC-A can directly access the EC2 in VPC-B without going through the public internet or any single point of failure.",
+    "source": "Iamrushabhshahh/aws-saa-c03-practice-questions"
+  },
+  {
+    "id": "rush-244",
+    "question": "A company is using a content management system that runs on a single Amazon EC2 instance. The EC2 instance contains both the web server and the database software. The company must make its website platform highly available and must enable the website to scale to meet user demand. What should a solutions architect recommend to meet these requirements?",
+    "options": {
+      "A": "Move the database to Amazon RDS, and enable automatic backups. Manually launch another EC2 instance in the same Availability Zone. Configure an Application Load Balancer in the Availability Zone, and set the two instances as targets.",
+      "B": "Migrate the database to an Amazon Aurora instance with a read replica in the same Availability Zone as the existing EC2 instance. Manually launch another EC2 instance in the same Availability Zone. Configure an Application Load Balancer, and set the two EC2 instances as targets.",
+      "C": "Move the database to Amazon Aurora with a read replica in another Availability Zone. Create an Amazon Machine Image (AMI) from the EC2 instance. Configure an Application Load Balancer in two Availability Zones. Attach an Auto Scaling group that uses the AMI across two Availability Zones.",
+      "D": "Move the database to a separate EC2 instance, and schedule backups to Amazon S3. Create an Amazon Machine Image (AMI) from the original EC2 instance. Configure an Application Load Balancer in two Availability Zones. Attach an Auto Scaling group that uses the AMI across two Availability Zones."
+    },
+    "answer": "C",
+    "isMultiAnswer": false,
+    "keepOrder": true,
+    "explanation": "This option provides both high availability and scalability. Using Amazon Aurora with a read replica in another Availability Zone ensures data redundancy and failover capabilities. Configuring an Application Load Balancer across two Availability Zones and using Auto Scaling allows for scalability.",
+    "source": "Iamrushabhshahh/aws-saa-c03-practice-questions"
+  },
+  {
+    "id": "rush-252",
+    "question": "A solutions architect needs to design a system to store client case files. The files are core company assets and are important. The number of files will grow over time. The files must be simultaneously accessible from multiple application servers that run on Amazon EC2 instances. The solution must have built-in redundancy. Which solution meets these requirements?",
+    "options": {
+      "A": "Amazon Elastic File System (Amazon EFS)",
+      "B": "Amazon Elastic Block Store (Amazon EBS)",
+      "C": "Amazon S3 Glacier Deep Archive",
+      "D": "AWS Backup"
+    },
+    "answer": "A",
+    "isMultiAnswer": false,
+    "keepOrder": true,
+    "explanation": "",
+    "source": "Iamrushabhshahh/aws-saa-c03-practice-questions"
+  },
+  {
+    "id": "rush-255",
+    "question": "A company has an ecommerce checkout workflow that writes an order to a database and calls a service to process the payment. Users are experiencing timeouts during the checkout process. When users resubmit the checkout form, multiple unique orders are created for the same desired transaction. How should a solutions architect refactor this workflow to prevent the creation of multiple orders?",
+    "options": {
+      "A": "Configure the web application to send an order message to Amazon Kinesis Data Firehose. Set the payment service to retrieve the message from Kinesis Data Firehose and process the order.",
+      "B": "Create a rule in AWS CloudTrail to invoke an AWS Lambda function based on the logged application path request. Use Lambda to query the database, call the payment service, and pass in the order information.",
+      "C": "Store the order in the database. Send a message that includes the order number to Amazon Simple Notification Service (Amazon SNS). Set the payment service to poll Amazon SNS, retrieve the message, and process the order.",
+      "D": "Store the order in the database. Send a message that includes the order number to an Amazon Simple Queue Service (Amazon SQS) FIFO queue. Set the payment service to retrieve the message and process the order. Delete the message from the queue."
+    },
+    "answer": "D",
+    "isMultiAnswer": false,
+    "keepOrder": true,
+    "explanation": "Storing the order in the database first ensures that the order information is saved, even if the payment processing is delayed or fails.\nSending a message to an SQS FIFO queue with the order number ensures that the processing is idempotent. If the same order number is sent multiple times, SQS guarantees that the messages are processed in order and only once.",
+    "source": "Iamrushabhshahh/aws-saa-c03-practice-questions"
+  },
+  {
+    "id": "rush-256",
+    "question": "A solutions architect is implementing a document review application using an Amazon S3 bucket for storage. The solution must prevent accidental deletion of the documents and ensure that all versions of the documents are available. Users must be able to download, modify, and upload documents. Which combination of actions should be taken to meet these requirements? (Choose two.)",
+    "options": {
+      "A": "Enable a read-only bucket ACL.",
+      "B": "Enable versioning on the bucket.",
+      "C": "Attach an IAM policy to the bucket.",
+      "D": "Enable MFA Delete on the bucket.",
+      "E": "Encrypt the bucket using AWS KMS."
+    },
+    "answer": [
+      "B",
+      "D"
+    ],
+    "isMultiAnswer": true,
+    "keepOrder": true,
+    "explanation": "B. allows multiple versions of objects in the S3 bucket to be stored. This ensures that all versions of the documents are available, even if they are accidentally overwritten or deleted.\n\nD. adds an extra layer of protection against accidental deletion of objects in the bucket. With MFA Delete enabled, a user would need to provide an additional authentication factor to successfully delete objects from the bucket. This helps prevent accidental or unauthorized deletions and provides an extra level of security for critical documents.",
+    "source": "Iamrushabhshahh/aws-saa-c03-practice-questions"
+  },
+  {
+    "id": "rush-259",
+    "question": "A company is implementing new data retention policies for all databases that run on Amazon RDS DB instances. The company must retain daily backups for a minimum period of 2 years. The backups must be consistent and restorable. Which solution should a solutions architect recommend to meet these requirements?",
+    "options": {
+      "A": "Create a backup vault in AWS Backup to retain RDS backups. Create a new backup plan with a daily schedule and an expiration period of 2 years after creation. Assign the RDS DB instances to the backup plan.",
+      "B": "Configure a backup window for the RDS DB instances for daily snapshots. Assign a snapshot retention policy of 2 years to each RDS DB instance. Use Amazon Data Lifecycle Manager (Amazon DLM) to schedule snapshot deletions.",
+      "C": "Configure database transaction logs to be automatically backed up to Amazon CloudWatch Logs with an expiration period of 2 years.",
+      "D": "Configure an AWS Database Migration Service (AWS DMS) replication task. Deploy a replication instance, and configure a change data capture (CDC) task to stream database changes to Amazon S3 as the target. Configure S3 Lifecycle policies to delete the snapshots after 2 years."
+    },
+    "answer": "A",
+    "isMultiAnswer": false,
+    "keepOrder": true,
+    "explanation": "",
+    "source": "Iamrushabhshahh/aws-saa-c03-practice-questions"
+  },
+  {
+    "id": "rush-264",
+    "question": "A company has a web application hosted over 10 Amazon EC2 instances with traffic directed by Amazon Route 53. The company occasionally experiences a timeout error when attempting to browse the application. The networking team finds that some DNS queries return IP addresses of unhealthy instances, resulting in the timeout error. What should a solutions architect implement to overcome these timeout errors?",
+    "options": {
+      "A": "Create a Route 53 simple routing policy record for each EC2 instance. Associate a health check with each record.",
+      "B": "Create a Route 53 failover routing policy record for each EC2 instance. Associate a health check with each record.",
+      "C": "Create an Amazon CloudFront distribution with EC2 instances as its origin. Associate a health check with the EC2 instances.",
+      "D": "Create an Application Load Balancer (ALB) with a health check in front of the EC2 instances. Route to the ALB from Route 53."
+    },
+    "answer": "D",
+    "isMultiAnswer": false,
+    "keepOrder": true,
+    "explanation": "By creating an ALB and configuring health checks, the architect ensures that only healthy instances receive traffic. The ALB periodically checks the health of the EC2 instances based on the configured health check settings.\n\nRouting traffic to the ALB from Route 53 ensures that DNS queries return the IP address of the ALB instead of individual instances. This allows the ALB to distribute traffic only to healthy instances, avoiding timeouts caused by unhealthy instances.",
+    "source": "Iamrushabhshahh/aws-saa-c03-practice-questions"
+  },
+  {
+    "id": "rush-265",
+    "question": "A solutions architect needs to design a highly available application consisting of web, application, and database tiers. HTTPS content delivery should be as close to the edge as possible, with the least delivery time. Which solution meets these requirements and is MOST secure?",
+    "options": {
+      "A": "Configure a public Application Load Balancer (ALB) with multiple redundant Amazon EC2 instances in public subnets. Configure Amazon CloudFront to deliver HTTPS content using the public ALB as the origin.",
+      "B": "Configure a public Application Load Balancer with multiple redundant Amazon EC2 instances in private subnets. Configure Amazon CloudFront to deliver HTTPS content using the EC2 instances as the origin.",
+      "C": "Configure a public Application Load Balancer (ALB) with multiple redundant Amazon EC2 instances in private subnets. Configure Amazon CloudFront to deliver HTTPS content using the public ALB as the origin.",
+      "D": "Configure a public Application Load Balancer with multiple redundant Amazon EC2 instances in public subnets. Configure Amazon CloudFront to deliver HTTPS content using the EC2 instances as the origin."
+    },
+    "answer": "C",
+    "isMultiAnswer": false,
+    "keepOrder": true,
+    "explanation": "Public ALB in Private Subnets:\n\nDeploy a public Application Load Balancer (ALB) in private subnets. This ensures that the ALB is not directly accessible from the internet, providing an additional layer of security.\n\nDeploy multiple redundant Amazon EC2 instances in private subnets behind the ALB. The instances host the application and database tiers.\n\nConfigure Amazon CloudFront to deliver HTTPS content using the public ALB as the origin. CloudFront provides content delivery close to the edge, reducing latency and improving the delivery time for end-users.",
+    "source": "Iamrushabhshahh/aws-saa-c03-practice-questions"
+  },
+  {
+    "id": "rush-274",
+    "question": "A company runs an application on Amazon EC2 instances. The company needs to implement a disaster recovery (DR) solution for the application. The DR solution needs to have a recovery time objective (RTO) of less than 4 hours. The DR solution also needs to use the fewest possible AWS resources during normal operations. Which solution will meet these requirements in the MOST operationally efficient way?",
+    "options": {
+      "A": "Create Amazon Machine Images (AMIs) to back up the EC2 instances. Copy the AMIs to a secondary AWS Region. Automate infrastructure deployment in the secondary Region by using AWS Lambda and custom scripts.",
+      "B": "Create Amazon Machine Images (AMIs) to back up the EC2 instances. Copy the AMIs to a secondary AWS Region. Automate infrastructure deployment in the secondary Region by using AWS CloudFormation.",
+      "C": "Launch EC2 instances in a secondary AWS Region. Keep the EC2 instances in the secondary Region active at all times.",
+      "D": "Launch EC2 instances in a secondary Availability Zone. Keep the EC2 instances in the secondary Availability Zone active at all times."
+    },
+    "answer": "B",
+    "isMultiAnswer": false,
+    "keepOrder": true,
+    "explanation": "By creating Amazon Machine Images (AMIs) to back up the EC2 instances and copying them to a secondary AWS Region, the company can ensure that they have a reliable backup in the event of a disaster. By using AWS CloudFormation to automate infrastructure deployment in the secondary Region, the company can minimize the amount of time and effort required to set up the DR solution.",
+    "source": "Iamrushabhshahh/aws-saa-c03-practice-questions"
+  },
+  {
+    "id": "rush-276",
+    "question": "A company has a multi-tier application deployed on several Amazon EC2 instances in an Auto Scaling group. An Amazon RDS for Oracle instance is the application’ s data layer that uses Oracle-specific PL/SQL functions. Traffic to the application has been steadily increasing. This is causing the EC2 instances to become overloaded and the RDS instance to run out of storage. The Auto Scaling group does not have any scaling metrics and defines the minimum healthy instance count only. The company predicts that traffic will continue to increase at a steady but unpredictable rate before leveling off. What should a solutions architect do to ensure the system can automatically scale for the increased traffic? (Choose two.)",
+    "options": {
+      "A": "Configure storage Auto Scaling on the RDS for Oracle instance.",
+      "B": "Migrate the database to Amazon Aurora to use Auto Scaling storage.",
+      "C": "Configure an alarm on the RDS for Oracle instance for low free storage space.",
+      "D": "Configure the Auto Scaling group to use the average CPU as the scaling metric.",
+      "E": "Configure the Auto Scaling group to use the average free memory as the scaling metric."
+    },
+    "answer": [
+      "A",
+      "D"
+    ],
+    "isMultiAnswer": true,
+    "keepOrder": true,
+    "explanation": "By using CPU utilization as a scaling metric, the Auto Scaling group can dynamically adjust the number of EC2 instances based on the application's demand. This helps in handling increased traffic and preventing overload on existing instances.",
+    "source": "Iamrushabhshahh/aws-saa-c03-practice-questions"
+  },
+  {
+    "id": "rush-287",
+    "question": "A company wants to migrate a Windows-based application from on premises to the AWS Cloud. The application has three tiers: an application tier, a business tier, and a database tier with Microsoft SQL Server. The company wants to use specific features of SQL Server such as native backups and Data Quality Services. The company also needs to share files for processing between the tiers. How should a solutions architect design the architecture to meet these requirements?",
+    "options": {
+      "A": "Host all three tiers on Amazon EC2 instances. Use Amazon FSx File Gateway for file sharing between the tiers.",
+      "B": "Host all three tiers on Amazon EC2 instances. Use Amazon FSx for Windows File Server for file sharing between the tiers.",
+      "C": "Host the application tier and the business tier on Amazon EC2 instances. Host the database tier on Amazon RDS. Use Amazon Elastic File System (Amazon EFS) for file sharing between the tiers.",
+      "D": "Host the application tier and the business tier on Amazon EC2 instances. Host the database tier on Amazon RDS. Use a Provisioned IOPS SSD (io2) Amazon Elastic Block Store (Amazon EBS) volume for file sharing between the tiers."
+    },
+    "answer": "B",
+    "isMultiAnswer": false,
+    "keepOrder": true,
+    "explanation": "hosting all three tiers on Amazon EC2 instances allows you to have flexibility and control over the entire application architecture. To address the file-sharing requirement between the tiers, you can use Amazon FSx for Windows File Server.\n\nAmazon FSx for Windows File Server is a fully managed Windows file system that is accessible from Windows-based instances over the Server Message Block (SMB) protocol. It supports the specific features of Windows File Server, including features like native backups and access to Windows-specific services.",
+    "source": "Iamrushabhshahh/aws-saa-c03-practice-questions"
+  },
+  {
+    "id": "rush-297",
+    "question": "A company deploys an application on five Amazon EC2 instances. An Application Load Balancer (ALB) distributes traffic to the instances by using a target group. The average CPU usage on each of the instances is below 10% most of the time, with occasional surges to 65%. A solutions architect needs to implement a solution to automate the scalability of the application. The solution must optimize the cost of the architecture and must ensure that the application has enough CPU resources when surges occur. Which solution will meet these requirements?",
+    "options": {
+      "A": "Create an Amazon CloudWatch alarm that enters the ALARM state when the CPUUtilization metric is less than 20%. Create an AWS Lambda function that the CloudWatch alarm invokes to terminate one of the EC2 instances in the ALB target group.",
+      "B": "Create an EC2 Auto Scaling group. Select the existing ALB as the load balancer and the existing target group as the target group. Set a target tracking scaling policy that is based on the ASGAverageCPUUtilization metric. Set the minimum instances to 2, the desired capacity to 3, the maximum instances to 6, and the target value to 50%. Add the EC2 instances to the Auto Scaling group.",
+      "C": "Create an EC2 Auto Scaling group. Select the existing ALB as the load balancer and the existing target group as the target group. Set the minimum instances to 2, the desired capacity to 3, and the maximum instances to 6. Add the EC2 instances to the Auto Scaling group.",
+      "D": "Create two Amazon CloudWatch alarms. Configure the first CloudWatch alarm to enter the ALARM state when the average CPUUtilization metric is below 20%. Configure the second CloudWatch alarm to enter the ALARM state when the average CPUUtilization matric is above 50%. Configure the alarms to publish to an Amazon Simple Notification Service (Amazon SNS) topic to send an email message. After receiving the message, log in to decrease or increase the number of EC2 instances that are running."
+    },
+    "answer": "B",
+    "isMultiAnswer": false,
+    "keepOrder": true,
+    "explanation": "Option B utilizes EC2 Auto Scaling, which automatically adjusts the number of EC2 instances in the Auto Scaling group based on the specified target tracking scaling policy.\nBy setting a target tracking scaling policy based on the ASGAverageCPUUtilization metric with a target value of 50%, the Auto Scaling group will dynamically adjust the number of instances to maintain an average CPU utilization close to the target value.\nThis solution provides scalability when needed, ensures that there are enough CPU resources during surges, and optimizes costs by automatically adjusting the capacity based on demand.",
+    "source": "Iamrushabhshahh/aws-saa-c03-practice-questions"
+  },
+  {
+    "id": "rush-304",
+    "question": "A company recently created a disaster recovery site in a different AWS Region. The company needs to transfer large amounts of data back and forth between NFS file systems in the two Regions on a periodic basis. Which solution will meet these requirements with the LEAST operational overhead?",
+    "options": {
+      "A": "Use AWS DataSync.",
+      "B": "Use AWS Snowball devices.",
+      "C": "Set up an SFTP server on Amazon EC2.",
+      "D": "Use AWS Database Migration Service (AWS DMS)."
+    },
+    "answer": "A",
+    "isMultiAnswer": false,
+    "keepOrder": true,
+    "explanation": "If we want to transfer large amount of data we can used AWS Datasync.",
+    "source": "Iamrushabhshahh/aws-saa-c03-practice-questions"
+  },
+  {
+    "id": "rush-312",
+    "question": "A company has an application that runs on several Amazon EC2 instances. Each EC2 instance has multiple Amazon Elastic Block Store (Amazon EBS) data volumes attached to it. The application’s EC2 instance configuration and data need to be backed up nightly. The application also needs to be recoverable in a different AWS Region. Which solution will meet these requirements in the MOST operationally efficient way?",
+    "options": {
+      "A": "Write an AWS Lambda function that schedules nightly snapshots of the application’s EBS volumes and copies the snapshots to a different Region.",
+      "B": "Create a backup plan by using AWS Backup to perform nightly backups. Copy the backups to another Region. Add the application’s EC2 instances as resources.",
+      "C": "Create a backup plan by using AWS Backup to perform nightly backups. Copy the backups to another Region. Add the application’s EBS volumes as resources.",
+      "D": "Write an AWS Lambda function that schedules nightly snapshots of the application's EBS volumes and copies the snapshots to a different Availability Zone."
+    },
+    "answer": "B",
+    "isMultiAnswer": false,
+    "keepOrder": true,
+    "explanation": "AWS Backup: AWS Backup is a fully managed backup service that centralizes and automates the backup of data across AWS services. It provides a simple and efficient way to back up your EC2 instances and their associated EBS volumes.\nBackup Plan: With AWS Backup, you can create backup plans to define when and how your backups are performed. Backup plans allow you to schedule nightly backups and define retention policies.\nExplanation: Adding only the EBS volumes as resources backs up the data but not the instance configuration, so recovery would mean manually rebuilding the EC2 instance and reattaching volumes. Adding the EC2 instances themselves as resources backs up the instance and its attached volumes together, in one operationally simpler recovery step.",
+    "source": "Iamrushabhshahh/aws-saa-c03-practice-questions"
+  },
+  {
+    "id": "rush-314",
+    "question": "A company has an on-premises MySQL database used by the global sales team with infrequent access patterns. The sales team requires the database to have minimal downtime. A database administrator wants to migrate this database to AWS without selecting a particular instance type in anticipation of more users in the future. Which service should a solutions architect recommend?",
+    "options": {
+      "A": "Amazon Aurora MySQL",
+      "B": "Amazon Aurora Serverless for MySQL",
+      "C": "Amazon Redshift Spectrum",
+      "D": "Amazon RDS for MySQL"
+    },
+    "answer": "B",
+    "isMultiAnswer": false,
+    "keepOrder": true,
+    "explanation": "Amazon Aurora Serverless: Aurora Serverless is a fully managed, on-demand, and auto-scaling relational database engine provided by AWS. It is suitable for infrequent access patterns and allows the database to automatically start up, shut down, and scale capacity based on actual usage.",
+    "source": "Iamrushabhshahh/aws-saa-c03-practice-questions"
+  },
+  {
+    "id": "rush-320",
+    "question": "A company is using a fleet of Amazon EC2 instances to ingest data from on-premises data sources. The data is in JSON format and ingestion rates can be as high as 1 MB/s. When an EC2 instance is rebooted, the data in-flight is lost. The company’s data science team wants to query ingested data in near-real time. Which solution provides near-real-time data querying that is scalable with minimal data loss?",
+    "options": {
+      "A": "Publish data to Amazon Kinesis Data Streams, Use Kinesis Data Analytics to query the data.",
+      "B": "Publish data to Amazon Kinesis Data Firehose with Amazon Redshift as the destination. Use Amazon Redshift to query the data.",
+      "C": "Store ingested data in an EC2 instance store. Publish data to Amazon Kinesis Data Firehose with Amazon S3 as the destination. Use Amazon Athena to query the data.",
+      "D": "Store ingested data in an Amazon Elastic Block Store (Amazon EBS) volume. Publish data to Amazon ElastiCache for Redis. Subscribe to the Redis channel to query the data."
+    },
+    "answer": "A",
+    "isMultiAnswer": false,
+    "keepOrder": true,
+    "explanation": "Amazon Kinesis Data Streams: It is a scalable and durable real-time data streaming service. It allows you to ingest, buffer, and process streaming data in real time. In this scenario, you can publish data to a Kinesis Data Stream from your EC2 instances.\n\nKinesis Data Analytics: It provides an SQL-like language for querying and analyzing data in real time. You can use Kinesis Data Analytics to process and analyze the ingested data directly within the Kinesis pipeline.",
+    "source": "Iamrushabhshahh/aws-saa-c03-practice-questions"
+  },
+  {
+    "id": "rush-328",
+    "question": "A company is hosting a three-tier ecommerce application in the AWS Cloud. The company hosts the website on Amazon S3 and integrates the website with an API that handles sales requests. The company hosts the API on three Amazon EC2 instances behind an Application Load Balancer (ALB). The API consists of static and dynamic front-end content along with backend workers that process sales requests asynchronously. The company is expecting a significant and sudden increase in the number of sales requests during events for the launch of new products. What should a solutions architect recommend to ensure that all the requests are processed successfully?",
+    "options": {
+      "A": "Add an Amazon CloudFront distribution for the dynamic content. Increase the number of EC2 instances to handle the increase in traffic.",
+      "B": "Add an Amazon CloudFront distribution for the static content. Place the EC2 instances in an Auto Scaling group to launch new instances based on network traffic.",
+      "C": "Add an Amazon CloudFront distribution for the dynamic content. Add an Amazon ElastiCache instance in front of the ALB to reduce traffic for the API to handle.",
+      "D": "Add an Amazon CloudFront distribution for the static content. Add an Amazon Simple Queue Service (Amazon SQS) queue to receive requests from the website for later processing by the EC2 instances."
+    },
+    "answer": "B",
+    "isMultiAnswer": false,
+    "keepOrder": true,
+    "explanation": "Amazon CloudFront for Static Content: By using CloudFront, you can distribute static content (like images, stylesheets) globally, reducing latency for end-users and offloading some of the traffic from your backend instances.\n\nAuto Scaling Group: An Auto Scaling group allows you to automatically adjust the number of EC2 instances to handle changes in demand. By placing the EC2 instances in an Auto Scaling group, you can dynamically scale the number of instances based on network traffic, ensuring that the application can handle increased load during events.",
+    "source": "Iamrushabhshahh/aws-saa-c03-practice-questions"
+  },
+  {
+    "id": "rush-333",
+    "question": "A company’s application runs on Amazon EC2 instances behind an Application Load Balancer (ALB). The instances run in an Amazon EC2 Auto Scaling group across multiple Availability Zones. On the first day of every month at midnight, the application becomes much slower when the month-end financial calculation batch runs. This causes the CPU utilization of the EC2 instances to immediately peak to 100%, which disrupts the application. What should a solutions architect recommend to ensure the application is able to handle the workload and avoid downtime?",
+    "options": {
+      "A": "Configure an Amazon CloudFront distribution in front of the ALB.",
+      "B": "Configure an EC2 Auto Scaling simple scaling policy based on CPU utilization.",
+      "C": "Configure an EC2 Auto Scaling scheduled scaling policy based on the monthly schedule.",
+      "D": "Configure Amazon ElastiCache to remove some of the workload from the EC2 instances."
+    },
+    "answer": "C",
+    "isMultiAnswer": false,
+    "keepOrder": true,
+    "explanation": "By configuring a scheduled scaling policy, the EC2 Auto Scaling group can proactively launch additional EC2 instances before the CPU utilization peaks to 100%. This will ensure that the application can handle the workload during the month-end financial calculation batch, and avoid any disruption or downtime.\n\nConfiguring a simple scaling policy based on CPU utilization or adding Amazon CloudFront distribution or Amazon ElastiCache will not directly address the issue of handling the monthly peak workload.",
+    "source": "Iamrushabhshahh/aws-saa-c03-practice-questions"
+  },
+  {
+    "id": "rush-337",
+    "question": "A company has deployed a web application on AWS. The company hosts the backend database on Amazon RDS for MySQL with a primary DB instance and five read replicas to support scaling needs. The read replicas must lag no more than 1 second behind the primary DB instance. The database routinely runs scheduled stored procedures. As traffic on the website increases, the replicas experience additional lag during periods of peak load. A solutions architect must reduce the replication lag as much as possible. The solutions architect must minimize changes to the application code and must minimize ongoing operational overhead. Which solution will meet these requirements?",
+    "options": {
+      "A": "Migrate the database to Amazon Aurora MySQL. Replace the read replicas with Aurora Replicas, and configure Aurora Auto Scaling. Replace the stored procedures with Aurora MySQL native functions.",
+      "B": "Deploy an Amazon ElastiCache for Redis cluster in front of the database. Modify the application to check the cache before the application queries the database. Replace the stored procedures with AWS Lambda functions.",
+      "C": "Migrate the database to a MySQL database that runs on Amazon EC2 instances. Choose large, compute optimized EC2 instances for all replica nodes. Maintain the stored procedures on the EC2 instances.",
+      "D": "Migrate the database to Amazon DynamoDB. Provision a large number of read capacity units (RCUs) to support the required throughput, and configure on-demand capacity scaling. Replace the stored procedures with DynamoDB streams."
+    },
+    "answer": "A",
+    "isMultiAnswer": false,
+    "keepOrder": true,
+    "explanation": "Amazon Aurora MySQL: Aurora Replicas in Amazon Aurora MySQL are designed to have minimal replication lag compared to traditional MySQL read replicas. Aurora is built for high performance and low replication lag, making it a suitable choice for reducing lag in read replicas.\n\nAurora Auto Scaling: Aurora Auto Scaling allows you to automatically adjust the number of Aurora Replicas based on actual application usage. This ensures that you have the right amount of read capacity during periods of peak load, minimizing replication lag.",
+    "source": "Iamrushabhshahh/aws-saa-c03-practice-questions"
+  },
+  {
+    "id": "rush-342",
+    "question": "A transaction processing company has weekly scripted batch jobs that run on Amazon EC2 instances. The EC2 instances are in an Auto Scaling group. The number of transactions can vary, but the baseline CPU utilization that is noted on each run is at least 60%. The company needs to provision the capacity 30 minutes before the jobs run. Currently, engineers complete this task by manually modifying the Auto Scaling group parameters. The company does not have the resources to analyze the required capacity trends for the Auto Scaling group counts. The company needs an automated way to modify the Auto Scaling group’s desired capacity. Which solution will meet these requirements with the LEAST operational overhead?",
+    "options": {
+      "A": "Create a dynamic scaling policy for the Auto Scaling group. Configure the policy to scale based on the CPU utilization metric. Set the target value for the metric to 60%.",
+      "B": "Create a scheduled scaling policy for the Auto Scaling group. Set the appropriate desired capacity, minimum capacity, and maximum capacity. Set the recurrence to weekly. Set the start time to 30 minutes before the batch jobs run.",
+      "C": "Create a predictive scaling policy for the Auto Scaling group. Configure the policy to scale based on forecast. Set the scaling metric to CPU utilization. Set the target value for the metric to 60%. In the policy, set the instances to pre-launch 30 minutes before the jobs run.",
+      "D": "Create an Amazon EventBridge event to invoke an AWS Lambda function when the CPU utilization metric value for the Auto Scaling group reaches 60%. Configure the Lambda function to increase the Auto Scaling group’s desired capacity and maximum capacity by 20%."
+    },
+    "answer": "C",
+    "isMultiAnswer": false,
+    "keepOrder": true,
+    "explanation": "In general, if you have regular patterns of traffic increases and applications that take a long time to initialize, you should consider using predictive scaling. Predictive scaling can help you scale faster by launching capacity in advance of forecasted load, compared to using only dynamic scaling, which is reactive in nature.",
+    "source": "Iamrushabhshahh/aws-saa-c03-practice-questions"
+  },
+  {
+    "id": "rush-343",
+    "question": "A solutions architect is designing a company’s disaster recovery (DR) architecture. The company has a MySQL database that runs on an Amazon EC2 instance in a private subnet with scheduled backup. The DR design needs to include multiple AWS Regions. Which solution will meet these requirements with the LEAST operational overhead?",
+    "options": {
+      "A": "Migrate the MySQL database to multiple EC2 instances. Configure a standby EC2 instance in the DR Region. Turn on replication.",
+      "B": "Migrate the MySQL database to Amazon RDS. Use a Multi-AZ deployment. Turn on read replication for the primary DB instance in the different Availability Zones.",
+      "C": "Migrate the MySQL database to an Amazon Aurora global database. Host the primary DB cluster in the primary Region. Host the secondary DB cluster in the DR Region.",
+      "D": "Store the scheduled backup of the MySQL database in an Amazon S3 bucket that is configured for S3 Cross-Region Replication (CRR). Use the data backup to restore the database in the DR Region."
+    },
+    "answer": "C",
+    "isMultiAnswer": false,
+    "keepOrder": true,
+    "explanation": "",
+    "source": "Iamrushabhshahh/aws-saa-c03-practice-questions"
+  },
+  {
+    "id": "rush-344",
+    "question": "A company has a Java application that uses Amazon Simple Queue Service (Amazon SQS) to parse messages. The application cannot parse messages that are larger than 256 KB in size. The company wants to implement a solution to give the application the ability to parse messages as large as 50 MB. Which solution will meet these requirements with the FEWEST changes to the code?",
+    "options": {
+      "A": "Use the Amazon SQS Extended Client Library for Java to host messages that are larger than 256 KB in Amazon S3.",
+      "B": "Use Amazon EventBridge to post large messages from the application instead of Amazon SQS.",
+      "C": "Change the limit in Amazon SQS to handle messages that are larger than 256 KB.",
+      "D": "Store messages that are larger than 256 KB in Amazon Elastic File System (Amazon EFS). Configure Amazon SQS to reference this location in the messages."
+    },
+    "answer": "A",
+    "isMultiAnswer": false,
+    "keepOrder": true,
+    "explanation": "Amazon SQS Extended Client Library for Java: This library is specifically designed to handle larger messages in Amazon SQS by transparently offloading them to Amazon S3. It allows you to send a reference to the S3 object in the SQS message while keeping the actual payload in S3.\n\nMinimal Code Changes: Using the Amazon SQS Extended Client Library for Java requires minimal changes to the existing code. Developers need to integrate the library, and the library itself handles the details of storing and retrieving large messages from Amazon S3.",
+    "source": "Iamrushabhshahh/aws-saa-c03-practice-questions"
+  },
+  {
+    "id": "rush-351",
+    "question": "A company is moving its data management application to AWS. The company wants to transition to an event-driven architecture. The architecture needs to be more distributed and to use serverless concepts while performing the different aspects of the workflow. The company also wants to minimize operational overhead. Which solution will meet these requirements?",
+    "options": {
+      "A": "Build out the workflow in AWS Glue. Use AWS Glue to invoke AWS Lambda functions to process the workflow steps.",
+      "B": "Build out the workflow in AWS Step Functions. Deploy the application on Amazon EC2 instances. Use Step Functions to invoke the workflow steps on the EC2 instances.",
+      "C": "Build out the workflow in Amazon EventBridge. Use EventBridge to invoke AWS Lambda functions on a schedule to process the workflow steps.",
+      "D": "Build out the workflow in AWS Step Functions. Use Step Functions to create a state machine. Use the state machine to invoke AWS Lambda functions to process the workflow steps."
+    },
+    "answer": "D",
+    "isMultiAnswer": false,
+    "keepOrder": true,
+    "explanation": "AWS Step Functions allows you to coordinate the components of distributed applications using visual workflows. It is a fully managed service, which means you don't need to worry about operational overhead.\n\nState machines in AWS Step Functions enable you to define the workflow of your application by specifying a series of steps. Each step can invoke an AWS Lambda function, among other things.\n\nAWS Lambda is a serverless compute service, and it automatically scales with the workload. This aligns with the goal of using serverless concepts and minimizing operational overhead.",
+    "source": "Iamrushabhshahh/aws-saa-c03-practice-questions"
+  },
+  {
+    "id": "rush-354",
+    "question": "A company hosts a serverless application on AWS. The application uses Amazon API Gateway, AWS Lambda, and an Amazon RDS for PostgreSQL database. The company notices an increase in application errors that result from database connection timeouts during times of peak traffic or unpredictable traffic. The company needs a solution that reduces the application failures with the least amount of change to the code. What should a solutions architect do to meet these requirements?",
+    "options": {
+      "A": "Reduce the Lambda concurrency rate.",
+      "B": "Enable RDS Proxy on the RDS DB instance.",
+      "C": "Resize the RDS DB instance class to accept more connections.",
+      "D": "Migrate the database to Amazon DynamoDB with on-demand scaling."
+    },
+    "answer": "B",
+    "isMultiAnswer": false,
+    "keepOrder": true,
+    "explanation": "RDS Proxy is a fully managed, highly available database proxy that can handle database connections for serverless and highly scalable applications. It helps manage database connections efficiently, reducing issues related to connection timeouts and errors.",
+    "source": "Iamrushabhshahh/aws-saa-c03-practice-questions"
+  },
+  {
+    "id": "rush-357",
+    "question": "A gaming company is moving its public scoreboard from a data center to the AWS Cloud. The company uses Amazon EC2 Windows Server instances behind an Application Load Balancer to host its dynamic application. The company needs a highly available storage solution for the application. The application consists of static files and dynamic server-side code. Which combination of steps should a solutions architect take to meet these requirements? (Choose two.)",
+    "options": {
+      "A": "Store the static files on Amazon S3. Use Amazon CloudFront to cache objects at the edge.",
+      "B": "Store the static files on Amazon S3. Use Amazon ElastiCache to cache objects at the edge.",
+      "C": "Store the server-side code on Amazon Elastic File System (Amazon EFS). Mount the EFS volume on each EC2 instance to share the files.",
+      "D": "Store the server-side code on Amazon FSx for Windows File Server. Mount the FSx for Windows File Server volume on each EC2 instance to share the files.",
+      "E": "Store the server-side code on a General Purpose SSD (gp2) Amazon Elastic Block Store (Amazon EBS) volume. Mount the EBS volume on each EC2 instance to share the files."
+    },
+    "answer": [
+      "A",
+      "D"
+    ],
+    "isMultiAnswer": true,
+    "keepOrder": true,
+    "explanation": "Amazon S3 is a highly scalable and durable object storage service, and it is well-suited for storing static files. Using CloudFront as a content delivery network (CDN) improves the delivery of static content by caching objects at edge locations, reducing latency for end users.\n\nAmazon FSx for Windows File Server provides a fully managed Windows file system that is accessible from Windows-based EC2 instances. This is suitable for storing dynamic server-side code that requires file sharing across multiple instances. It offers high availability and supports Windows-native features.",
+    "source": "Iamrushabhshahh/aws-saa-c03-practice-questions"
+  },
+  {
+    "id": "rush-362",
+    "question": "A company uses a payment processing system that requires messages for a particular payment ID to be received in the same order that they were sent. Otherwise, the payments might be processed incorrectly. Which actions should a solutions architect take to meet this requirement? (Choose two.)",
+    "options": {
+      "A": "Write the messages to an Amazon DynamoDB table with the payment ID as the partition key.",
+      "B": "Write the messages to an Amazon Kinesis data stream with the payment ID as the partition key.",
+      "C": "Write the messages to an Amazon ElastiCache for Memcached cluster with the payment ID as the key.",
+      "D": "Write the messages to an Amazon Simple Queue Service (Amazon SQS) queue. Set the message attribute to use the payment ID.",
+      "E": "Write the messages to an Amazon Simple Queue Service (Amazon SQS) FIFO queue. Set the message group to use the payment ID."
+    },
+    "answer": [
+      "B",
+      "E"
+    ],
+    "isMultiAnswer": true,
+    "keepOrder": true,
+    "explanation": "Amazon Kinesis data streams can be used with partition keys to ensure that messages with the same partition key are processed in order. In this case, using the payment ID as the partition key will help maintain the order of messages.\n\nSQS FIFO queues ensure that messages are processed in the order they are received. By using message groups and setting the payment ID as the message group, you can guarantee that messages for the same payment ID will be processed sequentially.",
+    "source": "Iamrushabhshahh/aws-saa-c03-practice-questions"
+  },
+  {
+    "id": "rush-365",
+    "question": "A company runs a web application that is backed by Amazon RDS. A new database administrator caused data loss by accidentally editing information in a database table. To help recover from this type of incident, the company wants the ability to restore the database to its state from 5 minutes before any change within the last 30 days. Which feature should the solutions architect include in the design to meet this requirement?",
+    "options": {
+      "A": "Read replicas",
+      "B": "Manual snapshots",
+      "C": "Automated backups",
+      "D": "Multi-AZ deployments"
+    },
+    "answer": "C",
+    "isMultiAnswer": false,
+    "keepOrder": true,
+    "explanation": "Amazon RDS (Relational Database Service) can automatically create backups of your database every day.\nThese backups are like snapshots of your entire database, capturing all the data.\nThey happen automatically, so you don't have to remember to do it.\nYou can decide how long you want to keep these backup snapshots. For example, you might choose to keep them for up to 35 days.\nThis is like saying, \"I want to keep the pictures of my database for the last 35 days.\"",
+    "source": "Iamrushabhshahh/aws-saa-c03-practice-questions"
+  },
+  {
+    "id": "rush-375",
+    "question": "An ecommerce company is building a distributed application that involves several serverless functions and AWS services to complete order- processing tasks. These tasks require manual approvals as part of the workflow. A solutions architect needs to design an architecture for the order-processing application. The solution must be able to combine multiple AWS Lambda functions into responsive serverless applications. The solution also must orchestrate data and services that run on Amazon EC2 instances, containers, or on-premises servers. Which solution will meet these requirements with the LEAST operational overhead?",
+    "options": {
+      "A": "Use AWS Step Functions to build the application.",
+      "B": "Integrate all the application components in an AWS Glue job.",
+      "C": "Use Amazon Simple Queue Service (Amazon SQS) to build the application.",
+      "D": "Use AWS Lambda functions and Amazon EventBridge events to build the application."
+    },
+    "answer": "A",
+    "isMultiAnswer": false,
+    "keepOrder": true,
+    "explanation": "Step Functions provide a way to coordinate and orchestrate multiple AWS services, including AWS Lambda functions, in a serverless workflow. They allow you to build applications by connecting various serverless functions and services without managing the underlying infrastructure.",
+    "source": "Iamrushabhshahh/aws-saa-c03-practice-questions"
+  },
+  {
+    "id": "rush-391",
+    "question": "A company needs a backup strategy for its three-tier stateless web application. The web application runs on Amazon EC2 instances in an Auto Scaling group with a dynamic scaling policy that is configured to respond to scaling events. The database tier runs on Amazon RDS for PostgreSQL. The web application does not require temporary local storage on the EC2 instances. The company’s recovery point objective (RPO) is 2 hours. The backup strategy must maximize scalability and optimize resource utilization for this environment. Which solution will meet these requirements?",
+    "options": {
+      "A": "Take snapshots of Amazon Elastic Block Store (Amazon EBS) volumes of the EC2 instances and database every 2 hours to meet the RPO.",
+      "B": "Configure a snapshot lifecycle policy to take Amazon Elastic Block Store (Amazon EBS) snapshots. Enable automated backups in Amazon RDS to meet the RPO.",
+      "C": "Retain the latest Amazon Machine Images (AMIs) of the web and application tiers. Enable automated backups in Amazon RDS and use point-in-time recovery to meet the RPO.",
+      "D": "Take snapshots of Amazon Elastic Block Store (Amazon EBS) volumes of the EC2 instances every 2 hours. Enable automated backups in Amazon RDS and use point-in-time recovery to meet the RPO."
+    },
+    "answer": "C",
+    "isMultiAnswer": false,
+    "keepOrder": true,
+    "explanation": "Snapshots of EBS volumes would be necessary if you want to back up the entire EC2 instance, including any applications and temporary data stored on the EBS volumes attached to the instances. When you take a snapshot of an EBS volume, it backs up the entire contents of that volume. This ensures that you can restore the entire EC2 instance to a specific point in time more quickly. However, if there is no temporary data stored on the EBS volumes, then snapshots of EBS volumes are not necessary.",
+    "source": "Iamrushabhshahh/aws-saa-c03-practice-questions"
+  },
+  {
+    "id": "rush-397",
+    "question": "An ecommerce company needs to run a scheduled daily job to aggregate and filter sales records for analytics. The company stores the sales records in an Amazon S3 bucket. Each object can be up to 10 GB in size. Based on the number of sales events, the job can take up to an hour to complete. The CPU and memory usage of the job are constant and are known in advance. A solutions architect needs to minimize the amount of operational effort that is needed for the job to run. Which solution meets these requirements?",
+    "options": {
+      "A": "Create an AWS Lambda function that has an Amazon EventBridge notification. Schedule the EventBridge event to run once a day.",
+      "B": "Create an AWS Lambda function. Create an Amazon API Gateway HTTP API, and integrate the API with the function. Create an Amazon EventBridge scheduled event that calls the API and invokes the function.",
+      "C": "Create an Amazon Elastic Container Service (Amazon ECS) cluster with an AWS Fargate launch type. Create an Amazon EventBridge scheduled event that launches an ECS task on the cluster to run the job.",
+      "D": "Create an Amazon Elastic Container Service (Amazon ECS) cluster with an Amazon EC2 launch type and an Auto Scaling group with at least one EC2 instance. Create an Amazon EventBridge scheduled event that launches an ECS task on the cluster to run the job."
+    },
+    "answer": "C",
+    "isMultiAnswer": false,
+    "keepOrder": true,
+    "explanation": "C. Amazon ECS with Fargate: Fargate allows you to run containers without managing the underlying infrastructure. You can schedule the ECS task with EventBridge, and since Fargate manages the resources, you don't need to worry about scaling or infrastructure maintenance. This is a good fit for long-running jobs.",
+    "source": "Iamrushabhshahh/aws-saa-c03-practice-questions"
+  },
+  {
+    "id": "rush-401",
+    "question": "A company wants to use the AWS Cloud to make an existing application highly available and resilient. The current version of the application resides in the company's data center. The application recently experienced data loss after a database server crashed because of an unexpected power outage. The company needs a solution that avoids any single points of failure. The solution must give the application the ability to scale to meet user demand. Which solution will meet these requirements?",
+    "options": {
+      "A": "Deploy the application servers by using Amazon EC2 instances in an Auto Scaling group across multiple Availability Zones. Use an Amazon RDS DB instance in a Multi-AZ configuration.",
+      "B": "Deploy the application servers by using Amazon EC2 instances in an Auto Scaling group in a single Availability Zone. Deploy the database on an EC2 instance. Enable EC2 Auto Recovery.",
+      "C": "Deploy the application servers by using Amazon EC2 instances in an Auto Scaling group across multiple Availability Zones. Use an Amazon RDS DB instance with a read replica in a single Availability Zone. Promote the read replica to replace the primary DB instance if the primary DB instance fails.",
+      "D": "Deploy the application servers by using Amazon EC2 instances in an Auto Scaling group across multiple Availability Zones. Deploy the primary and secondary database servers on EC2 instances across multiple Availability Zones. Use Amazon Elastic Block Store (Amazon EBS) Multi-Attach to create shared storage between the instances."
+    },
+    "answer": "A",
+    "isMultiAnswer": false,
+    "keepOrder": true,
+    "explanation": "Auto Scaling Across Multiple Availability Zones: Deploying application servers using EC2 instances in an Auto Scaling group across multiple Availability Zones (AZs) helps avoid a single point of failure. If one AZ experiences an issue, the application can continue to operate in another AZ.",
+    "source": "Iamrushabhshahh/aws-saa-c03-practice-questions"
+  },
+  {
+    "id": "rush-404",
+    "question": "A company has deployed a serverless application that invokes an AWS Lambda function when new documents are uploaded to an Amazon S3 bucket. The application uses the Lambda function to process the documents. After a recent marketing campaign, the company noticed that the application did not process many of the documents. What should a solutions architect do to improve the architecture of this application?",
+    "options": {
+      "A": "Set the Lambda function's runtime timeout value to 15 minutes.",
+      "B": "Configure an S3 bucket replication policy. Stage the documents in the S3 bucket for later processing.",
+      "C": "Deploy an additional Lambda function. Load balance the processing of the documents across the two Lambda functions.",
+      "D": "Create an Amazon Simple Queue Service (Amazon SQS) queue. Send the requests to the queue. Configure the queue as an event source for Lambda."
+    },
+    "answer": "D",
+    "isMultiAnswer": false,
+    "keepOrder": true,
+    "explanation": "Introducing Amazon SQS as a queue allows for better decoupling between the S3 events and the document processing. This ensures that the Lambda function is not overwhelmed with spikes in incoming events, leading to missed document processing.",
+    "source": "Iamrushabhshahh/aws-saa-c03-practice-questions"
+  },
+  {
+    "id": "rush-405",
+    "question": "A solutions architect is designing the architecture for a software demonstration environment. The environment will run on Amazon EC2 instances in an Auto Scaling group behind an Application Load Balancer (ALB). The system will experience significant increases in traffic during working hours but is not required to operate on weekends. Which combination of actions should the solutions architect take to ensure that the system can scale to meet demand? (Choose two.)",
+    "options": {
+      "A": "Use AWS Auto Scaling to adjust the ALB capacity based on request rate.",
+      "B": "Use AWS Auto Scaling to scale the capacity of the VPC internet gateway.",
+      "C": "Launch the EC2 instances in multiple AWS Regions to distribute the load across Regions.",
+      "D": "Use a target tracking scaling policy to scale the Auto Scaling group based on instance CPU utilization.",
+      "E": "Use scheduled scaling to change the Auto Scaling group minimum, maximum, and desired capacity to zero for weekends. Revert to the default values at the start of the week."
+    },
+    "answer": [
+      "D",
+      "E"
+    ],
+    "isMultiAnswer": true,
+    "keepOrder": true,
+    "explanation": "Explanation: An Application Load Balancer scales its own capacity automatically — you don't (and can't) attach an Auto Scaling policy to the ALB itself, so the old option A isn't a real configuration. The EC2 Auto Scaling group behind it is what needs a scaling policy (D), alongside scheduled scaling (E) to scale to zero on weekends.\n\nThis allows you to save costs and resources during weekends when the system is not required to operate. Scaling down the Auto Scaling group to zero instances during weekends and reverting to the default values at the start of the week ensures that you only incur costs when the system is actively in use.",
+    "source": "Iamrushabhshahh/aws-saa-c03-practice-questions"
+  },
+  {
+    "id": "rush-409",
+    "question": "A solutions architect must migrate a Windows Internet Information Services (IIS) web application to AWS. The application currently relies on a file share hosted in the user's on-premises network-attached storage (NAS). The solutions architect has proposed migrating the IIS web servers to Amazon EC2 instances in multiple Availability Zones that are connected to the storage solution, and configuring an Elastic Load Balancer attached to the instances. Which replacement to the on-premises file share is MOST resilient and durable?",
+    "options": {
+      "A": "Migrate the file share to Amazon RDS.",
+      "B": "Migrate the file share to AWS Storage Gateway.",
+      "C": "Migrate the file share to Amazon FSx for Windows File Server.",
+      "D": "Migrate the file share to Amazon Elastic File System (Amazon EFS)."
+    },
+    "answer": "C",
+    "isMultiAnswer": false,
+    "keepOrder": true,
+    "explanation": "Amazon FSx for Windows File Server: Amazon FSx is a fully managed file storage service that is compatible with Windows file systems. Amazon FSx for Windows File Server is specifically designed for Windows workloads, including IIS web applications. It provides a highly available and durable file system that can be accessed by multiple EC2 instances in different Availability Zones.",
+    "source": "Iamrushabhshahh/aws-saa-c03-practice-questions"
+  },
+  {
+    "id": "rush-420",
+    "question": "A company wants to use an Amazon RDS for PostgreSQL DB cluster to simplify time-consuming database administrative tasks for production database workloads. The company wants to ensure that its database is highly available and will provide automatic failover support in most scenarios in less than 40 seconds. The company wants to offload reads off of the primary instance and keep costs as low as possible. Which solution will meet these requirements?",
+    "options": {
+      "A": "Use an Amazon RDS Multi-AZ DB instance deployment. Create one read replica and point the read workload to the read replica.",
+      "B": "Use an Amazon RDS Multi-AZ DB duster deployment Create two read replicas and point the read workload to the read replicas.",
+      "C": "Use an Amazon RDS Multi-AZ DB instance deployment. Point the read workload to the secondary instances in the Multi-AZ pair.",
+      "D": "Use an Amazon RDS Multi-AZ DB cluster deployment Point the read workload to the reader endpoint."
+    },
+    "answer": "D",
+    "isMultiAnswer": false,
+    "keepOrder": true,
+    "explanation": "Amazon RDS Multi-AZ DB Cluster Deployment: This provides high availability by automatically replicating data to a standby instance in a different Availability Zone. In case of a failure, Amazon RDS automatically fails over to the standby instance.",
+    "source": "Iamrushabhshahh/aws-saa-c03-practice-questions"
+  },
+  {
+    "id": "rush-422",
+    "question": "A company is developing a new machine learning (ML) model solution on AWS. The models are developed as independent microservices that fetch approximately 1 GB of model data from Amazon S3 at startup and load the data into memory. Users access the models through an asynchronous API. Users can send a request or a batch of requests and specify where the results should be sent. The company provides models to hundreds of users. The usage patterns for the models are irregular. Some models could be unused for days or weeks. Other models could receive batches of thousands of requests at a time. Which design should a solutions architect recommend to meet these requirements?",
+    "options": {
+      "A": "Direct the requests from the API to a Network Load Balancer (NLB). Deploy the models as AWS Lambda functions that are invoked by the NLB.",
+      "B": "Direct the requests from the API to an Application Load Balancer (ALB). Deploy the models as Amazon Elastic Container Service (Amazon ECS) services that read from an Amazon Simple Queue Service (Amazon SQS) queue. Use AWS App Mesh to scale the instances of the ECS cluster based on the SQS queue size.",
+      "C": "Direct the requests from the API into an Amazon Simple Queue Service (Amazon SQS) queue. Deploy the models as AWS Lambda functions that are invoked by SQS events. Use AWS Auto Scaling to increase the number of vCPUs for the Lambda functions based on the SQS queue size.",
+      "D": "Direct the requests from the API into an Amazon Simple Queue Service (Amazon SQS) queue. Deploy the models as Amazon Elastic Container Service (Amazon ECS) services that read from the queue. Enable AWS Auto Scaling on Amazon ECS for both the cluster and copies of the service based on the queue size."
+    },
+    "answer": "D",
+    "isMultiAnswer": false,
+    "keepOrder": true,
+    "explanation": "Amazon ECS Services: Deploying the models as Amazon ECS services allows for flexibility in managing the containerized applications. ECS services can efficiently handle the startup process of fetching model data from Amazon S3 and loading it into memory.\n\nApplication Load Balancer (ALB): The ALB is used to direct requests from the API to the ECS services. ALB provides advanced routing capabilities and can handle the asynchronous API requirements.\n\nAWS App Mesh: AWS App Mesh can be used to scale the instances of the ECS cluster based on the SQS queue size. This allows for dynamic scaling based on demand, helping to efficiently use resources.",
+    "source": "Iamrushabhshahh/aws-saa-c03-practice-questions"
+  },
+  {
+    "id": "rush-427",
+    "question": "A solutions architect is implementing a complex Java application with a MySQL database. The Java application must be deployed on Apache Tomcat and must be highly available. What should the solutions architect do to meet these requirements?",
+    "options": {
+      "A": "Deploy the application in AWS Lambda. Configure an Amazon API Gateway API to connect with the Lambda functions.",
+      "B": "Deploy the application by using AWS Elastic Beanstalk. Configure a load-balanced environment and a rolling deployment policy.",
+      "C": "Migrate the database to Amazon ElastiCache. Configure the ElastiCache security group to allow access from the application.",
+      "D": "Launch an Amazon EC2 instance. Install a MySQL server on the EC2 instance. Configure the application on the server. Create an AMI. Use the AMI to create a launch template with an Auto Scaling group."
+    },
+    "answer": "B",
+    "isMultiAnswer": false,
+    "keepOrder": true,
+    "explanation": "AWS Elastic Beanstalk: It is a fully managed service that simplifies the deployment and operation of applications, including web applications running Apache Tomcat. Elastic Beanstalk handles the deployment details, capacity provisioning, load balancing, auto-scaling, and application health monitoring, making it easier to deploy and manage your applications.",
+    "source": "Iamrushabhshahh/aws-saa-c03-practice-questions"
+  },
+  {
+    "id": "rush-440",
+    "question": "A company used an Amazon RDS for MySQL DB instance during application testing. Before terminating the DB instance at the end of the test cycle, a solutions architect created two backups. The solutions architect created the first backup by using the mysqldump utility to create a database dump. The solutions architect created the second backup by enabling the final DB snapshot option on RDS termination. The company is now planning for a new test cycle and wants to create a new DB instance from the most recent backup. The company has chosen a MySQL-compatible edition ofAmazon Aurora to host the DB instance. Which solutions will create the new DB instance? (Choose two.)",
+    "options": {
+      "A": "Import the RDS snapshot directly into Aurora.",
+      "B": "Upload the RDS snapshot to Amazon S3. Then import the RDS snapshot into Aurora.",
+      "C": "Upload the database dump to Amazon S3. Then import the database dump into Aurora.",
+      "D": "Use AWS Database Migration Service (AWS DMS) to import the RDS snapshot into Aurora.",
+      "E": "Upload the database dump to Amazon S3. Then use AWS Database Migration Service (AWS DMS) to import the database dump into Aurora."
+    },
+    "answer": [
+      "A",
+      "C"
+    ],
+    "isMultiAnswer": true,
+    "keepOrder": true,
+    "explanation": "",
+    "source": "Iamrushabhshahh/aws-saa-c03-practice-questions"
+  },
+  {
+    "id": "rush-444",
+    "question": "A company has hired a solutions architect to design a reliable architecture for its application. The application consists of one Amazon RDS DB instance and two manually provisioned Amazon EC2 instances that run web servers. The EC2 instances are located in a single Availability Zone. An employee recently deleted the DB instance, and the application was unavailable for 24 hours as a result. The company is concerned with the overall reliability of its environment. What should the solutions architect do to maximize reliability of the application's infrastructure?",
+    "options": {
+      "A": "Delete one EC2 instance and enable termination protection on the other EC2 instance. Update the DB instance to be Multi-AZ, and enable deletion protection.",
+      "B": "Update the DB instance to be Multi-AZ, and enable deletion protection. Place the EC2 instances behind an Application Load Balancer, and run them in an EC2 Auto Scaling group across multiple Availability Zones.",
+      "C": "Create an additional DB instance along with an Amazon API Gateway and an AWS Lambda function. Configure the application to invoke the Lambda function through API Gateway. Have the Lambda function write the data to the two DB instances.",
+      "D": "Place the EC2 instances in an EC2 Auto Scaling group that has multiple subnets located in multiple Availability Zones. Use Spot Instances instead of On-Demand Instances. Set up Amazon CloudWatch alarms to monitor the health of the instances Update the DB instance to be Multi-AZ, and enable deletion protection."
+    },
+    "answer": "B",
+    "isMultiAnswer": false,
+    "keepOrder": true,
+    "explanation": "Multi-AZ RDS Instance: By updating the DB instance to be Multi-AZ, you ensure that there is a standby replica in a different Availability Zone, providing high availability and automatic failover in case of a failure in the primary zone.\n\nDeletion Protection: Enabling deletion protection for the DB instance helps prevent accidental deletion, reducing the risk of downtime caused by human error.",
+    "source": "Iamrushabhshahh/aws-saa-c03-practice-questions"
+  },
+  {
+    "id": "rush-447",
+    "question": "A company has a stateless web application that runs on AWS Lambda functions that are invoked by Amazon API Gateway. The company wants to deploy the application across multiple AWS Regions to provide Regional failover capabilities. What should a solutions architect do to route traffic to multiple Regions?",
+    "options": {
+      "A": "Create Amazon Route 53 health checks for each Region. Use an active-active failover configuration.",
+      "B": "Create an Amazon CloudFront distribution with an origin for each Region. Use CloudFront health checks to route traffic.",
+      "C": "Create a transit gateway. Attach the transit gateway to the API Gateway endpoint in each Region. Configure the transit gateway to route requests.",
+      "D": "Create an Application Load Balancer in the primary Region. Set the target group to point to the API Gateway endpoint hostnames in each Region."
+    },
+    "answer": "A",
+    "isMultiAnswer": false,
+    "keepOrder": true,
+    "explanation": "By creating Amazon Route 53 health checks for each Region and configuring an active-active failover configuration, Route 53 can monitor the health of the endpoints in each Region and route traffic to healthy endpoints. In the event of a failure in one Region, Route 53 automatically routes traffic to the healthy endpoints in other Regions.",
+    "source": "Iamrushabhshahh/aws-saa-c03-practice-questions"
+  },
+  {
+    "id": "rush-448",
+    "question": "A company has two VPCs named Management and Production. The Management VPC uses VPNs through a customer gateway to connect to a single device in the data center. The Production VPC uses a virtual private gateway with two attached AWS Direct Connect connections. The Management and Production VPCs both use a single VPC peering connection to allow communication between the applications. What should a solutions architect do to mitigate any single point of failure in this architecture?",
+    "options": {
+      "A": "Add a set of VPNs between the Management and Production VPCs.",
+      "B": "Add a second virtual private gateway and attach it to the Management VPC.",
+      "C": "Add a second set of VPNs to the Management VPC from a second customer gateway device.",
+      "D": "Add a second VPC peering connection between the Management VPC and the Production VPC."
+    },
+    "answer": "C",
+    "isMultiAnswer": false,
+    "keepOrder": true,
+    "explanation": "Adding a second set of VPN connections from the Management VPC to a second customer gateway device provides redundancy and eliminates this single point of failure.",
+    "source": "Iamrushabhshahh/aws-saa-c03-practice-questions"
+  },
+  {
+    "id": "rush-452",
+    "question": "A company runs a Java-based job on an Amazon EC2 instance. The job runs every hour and takes 10 seconds to run. The job runs on a scheduled interval and consumes 1 GB of memory. The CPU utilization of the instance is low except for short surges during which the job uses the maximum CPU available. The company wants to optimize the costs to run the job. Which solution will meet these requirements?",
+    "options": {
+      "A": "Use AWS App2Container (A2C) to containerize the job. Run the job as an Amazon Elastic Container Service (Amazon ECS) task on AWS Fargate with 0.5 virtual CPU (vCPU) and 1 GB of memory.",
+      "B": "Copy the code into an AWS Lambda function that has 1 GB of memory. Create an Amazon EventBridge scheduled rule to run the code each hour.",
+      "C": "Use AWS App2Container (A2C) to containerize the job. Install the container in the existing Amazon Machine Image (AMI). Ensure that the schedule stops the container when the task finishes.",
+      "D": "Configure the existing schedule to stop the EC2 instance at the completion of the job and restart the EC2 instance when the next job starts."
+    },
+    "answer": "B",
+    "isMultiAnswer": false,
+    "keepOrder": true,
+    "explanation": "AWS Lambda is a serverless compute service that allows you to run code without provisioning or managing servers. It automatically scales based on the number of requests, making it cost-effective for sporadic workloads.\nScheduled Rule with Amazon EventBridge:\n\nAmazon EventBridge allows you to schedule events at specified intervals. By creating a scheduled rule, you can trigger the Lambda function to run the Java-based job every hour.",
+    "source": "Iamrushabhshahh/aws-saa-c03-practice-questions"
+  },
+  {
+    "id": "rush-464",
+    "question": "A company hosts an online shopping application that stores all orders in an Amazon RDS for PostgreSQL Single-AZ DB instance. Management wants to eliminate single points of failure and has asked a solutions architect to recommend an approach to minimize database downtime without requiring any changes to the application code. Which solution meets these requirements?",
+    "options": {
+      "A": "Convert the existing database instance to a Multi-AZ deployment by modifying the database instance and specifying the Multi-AZ option.",
+      "B": "Create a new RDS Multi-AZ deployment. Take a snapshot of the current RDS instance and restore the new Multi-AZ deployment with the snapshot.",
+      "C": "Create a read-only replica of the PostgreSQL database in another Availability Zone. Use Amazon Route 53 weighted record sets to distribute requests across the databases.",
+      "D": "Place the RDS for PostgreSQL database in an Amazon EC2 Auto Scaling group with a minimum group size of two. Use Amazon Route 53 weighted record sets to distribute requests across instances."
+    },
+    "answer": "A",
+    "isMultiAnswer": false,
+    "keepOrder": true,
+    "explanation": "By converting the existing RDS instance to a Multi-AZ deployment, you enable high availability with automatic failover. Amazon RDS will automatically replicate the database to a standby instance in a different Availability Zone (AZ). In the event of a failure, Amazon RDS will automatically promote the standby to the primary, minimizing downtime.",
+    "source": "Iamrushabhshahh/aws-saa-c03-practice-questions"
+  },
+  {
+    "id": "rush-466",
+    "question": "A company designed a stateless two-tier application that uses Amazon EC2 in a single Availability Zone and an Amazon RDS Multi-AZ DB instance. New company management wants to ensure the application is highly available. What should a solutions architect do to meet this requirement?",
+    "options": {
+      "A": "Configure the application to use Multi-AZ EC2 Auto Scaling and create an Application Load Balancer",
+      "B": "Configure the application to take snapshots of the EC2 instances and send them to a different AWS Region",
+      "C": "Configure the application to use Amazon Route 53 latency-based routing to feed requests to the application",
+      "D": "Configure Amazon Route 53 rules to handle incoming requests and create a Multi-AZ Application Load Balancer"
+    },
+    "answer": "A",
+    "isMultiAnswer": false,
+    "keepOrder": true,
+    "explanation": "",
+    "source": "Iamrushabhshahh/aws-saa-c03-practice-questions"
+  },
+  {
+    "id": "rush-479",
+    "question": "A company is making a prototype of the infrastructure for its new website by manually provisioning the necessary infrastructure. This infrastructure includes an Auto Scaling group, an Application Load Balancer and an Amazon RDS database. After the configuration has been thoroughly validated, the company wants the capability to immediately deploy the infrastructure for development and production use in two Availability Zones in an automated fashion. What should a solutions architect recommend to meet these requirements?",
+    "options": {
+      "A": "Use AWS Systems Manager to replicate and provision the prototype infrastructure in two Availability Zones",
+      "B": "Define the infrastructure as a template by using the prototype infrastructure as a guide. Deploy the infrastructure with AWS CloudFormation.",
+      "C": "Use AWS Config to record the inventory of resources that are used in the prototype infrastructure. Use AWS Config to deploy the prototype infrastructure into two Availability Zones.",
+      "D": "Use AWS Elastic Beanstalk and configure it to use an automated reference to the prototype infrastructure to automatically deploy new environments in two Availability Zones."
+    },
+    "answer": "B",
+    "isMultiAnswer": false,
+    "keepOrder": true,
+    "explanation": "AWS CloudFormation is a service specifically designed for defining and deploying AWS infrastructure as code using templates. In this case, you can create a CloudFormation template based on the validated prototype infrastructure, and then use CloudFormation to deploy and manage the infrastructure in an automated and repeatable way.",
+    "source": "Iamrushabhshahh/aws-saa-c03-practice-questions"
+  },
+  {
+    "id": "rush-487",
+    "question": "A company seeks a storage solution for its application. The solution must be highly available and scalable. The solution also must function as a file system be mountable by multiple Linux instances in AWS and on premises through native protocols, and have no minimum size requirements. The company has set up a Site-to-Site VPN for access from its on-premises network to its VPC. Which storage solution meets these requirements?",
+    "options": {
+      "A": "Amazon FSx Multi-AZ deployments",
+      "B": "Amazon Elastic Block Store (Amazon EBS) Multi-Attach volumes",
+      "C": "Amazon Elastic File System (Amazon EFS) with multiple mount targets",
+      "D": "Amazon Elastic File System (Amazon EFS) with a single mount target and multiple access points"
+    },
+    "answer": "C",
+    "isMultiAnswer": false,
+    "keepOrder": true,
+    "explanation": "Amazon EFS is a scalable file storage service that can be mounted by multiple Amazon EC2 instances and on-premises servers.\nIt provides a shared file system with multiple mount targets in different Availability Zones (AZs) for high availability.\nMultiple mount targets allow you to mount the file system from different subnets, ensuring that instances in different network segments can access the file system.",
+    "source": "Iamrushabhshahh/aws-saa-c03-practice-questions"
+  },
+  {
+    "id": "rush-489",
+    "question": "An ecommerce company runs an application in the AWS Cloud that is integrated with an on-premises warehouse solution. The company uses Amazon Simple Notification Service (Amazon SNS) to send order messages to an on-premises HTTPS endpoint so the warehouse application can process the orders. The local data center team has detected that some of the order messages were not received. A solutions architect needs to retain messages that are not delivered and analyze the messages for up to 14 days. Which solution will meet these requirements with the LEAST development effort?",
+    "options": {
+      "A": "Configure an Amazon SNS dead letter queue that has an Amazon Kinesis Data Stream target with a retention period of 14 days.",
+      "B": "Add an Amazon Simple Queue Service (Amazon SQS) queue with a retention period of 14 days between the application and Amazon SNS.",
+      "C": "Configure an Amazon SNS dead letter queue that has an Amazon Simple Queue Service (Amazon SQS) target with a retention period of 14 days.",
+      "D": "Configure an Amazon SNS dead letter queue that has an Amazon DynamoDB target with a TTL attribute set for a retention period of 14 days."
+    },
+    "answer": "C",
+    "isMultiAnswer": false,
+    "keepOrder": true,
+    "explanation": "Amazon SNS allows you to set up a dead letter queue to capture and retain messages that cannot be delivered to the intended endpoint.\nWhen configuring a DLQ, you can specify an Amazon SQS queue as the target for messages that fail to be delivered.\nAmazon SQS provides message retention settings, and in this case, you can set the retention period to 14 days.",
+    "source": "Iamrushabhshahh/aws-saa-c03-practice-questions"
+  },
+  {
+    "id": "rush-490",
+    "question": "A gaming company uses Amazon DynamoDB to store user information such as geographic location, player data, and leaderboards. The company needs to configure continuous backups to an Amazon S3 bucket with a minimal amount of coding. The backups must not affect availability of the application and must not affect the read capacity units (RCUs) that are defined for the table. Which solution meets these requirements?",
+    "options": {
+      "A": "Use an Amazon EMR cluster. Create an Apache Hive job to back up the data to Amazon S3.",
+      "B": "Export the data directly from DynamoDB to Amazon S3 with continuous backups. Turn on point-in-time recovery for the table.",
+      "C": "Configure Amazon DynamoDB Streams. Create an AWS Lambda function to consume the stream and export the data to an Amazon S3 bucket.",
+      "D": "Create an AWS Lambda function to export the data from the database tables to Amazon S3 on a regular basis. Turn on point-in-time recovery for the table."
+    },
+    "answer": "B",
+    "isMultiAnswer": false,
+    "keepOrder": true,
+    "explanation": "",
+    "source": "Iamrushabhshahh/aws-saa-c03-practice-questions"
+  },
+  {
+    "id": "rush-513",
+    "question": "A social media company wants to allow its users to upload images in an application that is hosted in the AWS Cloud. The company needs a solution that automatically resizes the images so that the images can be displayed on multiple device types. The application experiences unpredictable traffic patterns throughout the day. The company is seeking a highly available solution that maximizes scalability. What should a solutions architect do to meet these requirements?",
+    "options": {
+      "A": "Create a static website hosted in Amazon S3 that invokes AWS Lambda functions to resize the images and store the images in an Amazon S3 bucket.",
+      "B": "Create a static website hosted in Amazon CloudFront that invokes AWS Step Functions to resize the images and store the images in an Amazon RDS database.",
+      "C": "Create a dynamic website hosted on a web server that runs on an Amazon EC2 instance. Configure a process that runs on the EC2 instance to resize the images and store the images in an Amazon S3 bucket.",
+      "D": "Create a dynamic website hosted on an automatically scaling Amazon Elastic Container Service (Amazon ECS) cluster that creates a resize job in Amazon Simple Queue Service (Amazon SQS). Set up an image-resizing program that runs on an Amazon EC2 instance to process the resize jobs."
+    },
+    "answer": "A",
+    "isMultiAnswer": false,
+    "keepOrder": true,
+    "explanation": "Hosting a static website in Amazon S3 is a cost-effective and highly available solution. Amazon S3 provides scalable and durable object storage.\nA static website in S3 can serve as the front end for user interactions.\nIn this option, Lambda functions can be triggered by events (e.g., new image uploads to an S3 bucket) to perform image resizing. Lambda can efficiently handle sporadic and unpredictable workloads.",
+    "source": "Iamrushabhshahh/aws-saa-c03-practice-questions"
+  },
+  {
+    "id": "rush-518",
+    "question": "An application uses an Amazon RDS MySQL DB instance. The RDS database is becoming low on disk space. A solutions architect wants to increase the disk space without downtime. Which solution meets these requirements with the LEAST amount of effort?",
+    "options": {
+      "A": "Enable storage autoscaling in RDS",
+      "B": "Increase the RDS database instance size",
+      "C": "Change the RDS database instance storage type to Provisioned IOPS",
+      "D": "Back up the RDS database, increase the storage capacity, restore the database, and stop the previous instance"
+    },
+    "answer": "A",
+    "isMultiAnswer": false,
+    "keepOrder": true,
+    "explanation": "Enabling storage autoscaling allows Amazon RDS to automatically adjust the storage capacity of the database without requiring manual intervention.\nWith autoscaling, the storage capacity can increase dynamically based on the actual usage, preventing the need for manual adjustments.",
+    "source": "Iamrushabhshahh/aws-saa-c03-practice-questions"
+  },
+  {
+    "id": "rush-526",
+    "question": "A solutions architect is reviewing the resilience of an application. The solutions architect notices that a database administrator recently failed over the application's Amazon Aurora PostgreSQL database writer instance as part of a scaling exercise. The failover resulted in 3 minutes of downtime for the application. Which solution will reduce the downtime for scaling exercises with the LEAST operational overhead?",
+    "options": {
+      "A": "Create more Aurora PostgreSQL read replicas in the cluster to handle the load during failover.",
+      "B": "Set up a secondary Aurora PostgreSQL cluster in the same AWS Region. During failover, update the application to use the secondary cluster's writer endpoint.",
+      "C": "Create an Amazon ElastiCache for Memcached cluster to handle the load during failover.",
+      "D": "Set up an Amazon RDS proxy for the database. Update the application to use the proxy endpoint."
+    },
+    "answer": "D",
+    "isMultiAnswer": false,
+    "keepOrder": true,
+    "explanation": "Amazon RDS Proxy is a fully managed, highly available database proxy for Amazon RDS (Relational Database Service). It provides connection pooling, read/write splitting, and automatic failover, helping to improve the availability and scalability of database workloads.",
+    "source": "Iamrushabhshahh/aws-saa-c03-practice-questions"
+  },
+  {
+    "id": "rush-527",
+    "question": "A company has a regional subscription-based streaming service that runs in a single AWS Region. The architecture consists of web servers and application servers on Amazon EC2 instances. The EC2 instances are in Auto Scaling groups behind Elastic Load Balancers. The architecture includes an Amazon Aurora global database cluster that extends across multiple Availability Zones. The company wants to expand globally and to ensure that its application has minimal downtime. Which solution will provide the MOST fault tolerance?",
+    "options": {
+      "A": "Extend the Auto Scaling groups for the web tier and the application tier to deploy instances in Availability Zones in a second Region. Use an Aurora global database to deploy the database in the primary Region and the second Region. Use Amazon Route 53 health checks with a failover routing policy to the second Region.",
+      "B": "Deploy the web tier and the application tier to a second Region. Add an Aurora PostgreSQL cross-Region Aurora Replica in the second Region. Use Amazon Route 53 health checks with a failover routing policy to the second Region. Promote the secondary to primary as needed.",
+      "C": "Deploy the web tier and the application tier to a second Region. Create an Aurora PostgreSQL database in the second Region. Use AWS Database Migration Service (AWS DMS) to replicate the primary database to the second Region. Use Amazon Route 53 health checks with a failover routing policy to the second Region.",
+      "D": "Deploy the web tier and the application tier to a second Region. Use an Amazon Aurora global database to deploy the database in the primary Region and the second Region. Use Amazon Route 53 health checks with a failover routing policy to the second Region. Promote the secondary to primary as needed."
+    },
+    "answer": "D",
+    "isMultiAnswer": false,
+    "keepOrder": true,
+    "explanation": "An Aurora global database allows you to replicate your database across multiple AWS Regions. This ensures that you have a read-capable secondary database in the second Region, providing low-latency access to the database.\nAmazon Route 53 can be configured with health checks to monitor the health of the web and application tiers in both Regions. In the event of a failure in the primary Region, Route 53 can automatically route traffic to the healthy resources in the second Region.",
+    "source": "Iamrushabhshahh/aws-saa-c03-practice-questions"
+  },
+  {
+    "id": "rush-537",
+    "question": "A company runs a three-tier web application in the AWS Cloud that operates across three Availability Zones. The application architecture has an Application Load Balancer, an Amazon EC2 web server that hosts user session states, and a MySQL database that runs on an EC2 instance. The company expects sudden increases in application traffic. The company wants to be able to scale to meet future application capacity demands and to ensure high availability across all three Availability Zones. Which solution will meet these requirements?",
+    "options": {
+      "A": "Migrate the MySQL database to Amazon RDS for MySQL with a Multi-AZ DB cluster deployment. Use Amazon ElastiCache for Redis with high availability to store session data and to cache reads. Migrate the web server to an Auto Scaling group that is in three Availability Zones.",
+      "B": "Migrate the MySQL database to Amazon RDS for MySQL with a Multi-AZ DB cluster deployment. Use Amazon ElastiCache for Memcached with high availability to store session data and to cache reads. Migrate the web server to an Auto Scaling group that is in three Availability Zones.",
+      "C": "Migrate the MySQL database to Amazon DynamoDB Use DynamoDB Accelerator (DAX) to cache reads. Store the session data in DynamoDB. Migrate the web server to an Auto Scaling group that is in three Availability Zones.",
+      "D": "Migrate the MySQL database to Amazon RDS for MySQL in a single Availability Zone. Use Amazon ElastiCache for Redis with high availability to store session data and to cache reads. Migrate the web server to an Auto Scaling group that is in three Availability Zones."
+    },
+    "answer": "A",
+    "isMultiAnswer": false,
+    "keepOrder": true,
+    "explanation": "Migrating the MySQL database to Amazon RDS for MySQL with a Multi-AZ DB cluster deployment provides high availability by replicating the database across multiple Availability Zones.\nUsing Amazon ElastiCache for Redis with high availability ensures that session data and reads are cached effectively, improving performance",
+    "source": "Iamrushabhshahh/aws-saa-c03-practice-questions"
+  },
+  {
+    "id": "rush-544",
+    "question": "A retail company uses a regional Amazon API Gateway API for its public REST APIs. The API Gateway endpoint is a custom domain name that points to an Amazon Route 53 alias record. A solutions architect needs to create a solution that has minimal effects on customers and minimal data loss to release the new version of APIs. Which solution will meet these requirements?",
+    "options": {
+      "A": "Create a canary release deployment stage for API Gateway. Deploy the latest API version. Point an appropriate percentage of traffic to the canary stage. After API verification, promote the canary stage to the production stage.",
+      "B": "Create a new API Gateway endpoint with a new version of the API in OpenAPI YAML file format. Use the import-to-update operation in merge mode into the API in API Gateway. Deploy the new version of the API to the production stage.",
+      "C": "Create a new API Gateway endpoint with a new version of the API in OpenAPI JSON file format. Use the import-to-update operation in overwrite mode into the API in API Gateway. Deploy the new version of the API to the production stage.",
+      "D": "Create a new API Gateway endpoint with new versions of the API definitions. Create a custom domain name for the new API Gateway API. Point the Route 53 alias record to the new API Gateway API custom domain name."
+    },
+    "answer": "A",
+    "isMultiAnswer": false,
+    "keepOrder": true,
+    "explanation": "A canary release deployment is a strategy in software development and release management where a new version of a software application or service is gradually rolled out to a small subset of users before making it available to the entire user base.",
+    "source": "Iamrushabhshahh/aws-saa-c03-practice-questions"
+  },
+  {
+    "id": "rush-545",
+    "question": "A company wants to direct its users to a backup static error page if the company's primary website is unavailable. The primary website's DNS records are hosted in Amazon Route 53. The domain is pointing to an Application Load Balancer (ALB). The company needs a solution that minimizes changes and infrastructure overhead. Which solution will meet these requirements?",
+    "options": {
+      "A": "Update the Route 53 records to use a latency routing policy. Add a static error page that is hosted in an Amazon S3 bucket to the records so that the traffic is sent to the most responsive endpoints.",
+      "B": "Set up a Route 53 active-passive failover configuration. Direct traffic to a static error page that is hosted in an Amazon S3 bucket when Route 53 health checks determine that the ALB endpoint is unhealthy.",
+      "C": "Set up a Route 53 active-active configuration with the ALB and an Amazon EC2 instance that hosts a static error page as endpoints. Configure Route 53 to send requests to the instance only if the health checks fail for the ALB.",
+      "D": "Update the Route 53 records to use a multivalue answer routing policy. Create a health check. Direct traffic to the website if the health check passes. Direct traffic to a static error page that is hosted in Amazon S3 if the health check does not pass."
+    },
+    "answer": "B",
+    "isMultiAnswer": false,
+    "keepOrder": true,
+    "explanation": "An active-passive failover configuration in Route 53 involves designating one endpoint (primary, in this case, the ALB) as active and another endpoint (S3 bucket hosting a static error page) as passive.\nRoute 53 health checks can be configured to monitor the health of the ALB endpoint. If the health checks determine that the ALB endpoint is unhealthy (i.e., the primary website is unavailable), Route 53 automatically directs traffic to the passive endpoint (S3 bucket with the static error page).",
+    "source": "Iamrushabhshahh/aws-saa-c03-practice-questions"
+  },
+  {
+    "id": "rush-565",
+    "question": "A company has an on-premises MySQL database that handles transactional data. The company is migrating the database to the AWS Cloud. The migrated database must maintain compatibility with the company's applications that use the database. The migrated database also must scale automatically during periods of increased demand. Which migration solution will meet these requirements?",
+    "options": {
+      "A": "Use native MySQL tools to migrate the database to Amazon RDS for MySQL. Configure elastic storage scaling.",
+      "B": "Migrate the database to Amazon Redshift by using the mysqldump utility. Turn on Auto Scaling for the Amazon Redshift cluster.",
+      "C": "Use AWS Database Migration Service (AWS DMS) to migrate the database to Amazon Aurora. Turn on Aurora Auto Scaling.",
+      "D": "Use AWS Database Migration Service (AWS DMS) to migrate the database to Amazon DynamoDB. Configure an Auto Scaling policy."
+    },
+    "answer": "C",
+    "isMultiAnswer": false,
+    "keepOrder": true,
+    "explanation": "AWS DMS is a fully managed service that helps you migrate databases to AWS easily and securely. It supports homogeneous and heterogeneous database migrations.\nAmazon Aurora is a fully managed relational database service that is compatible with MySQL and PostgreSQL. It provides high performance and availability with compatibility for MySQL, making it a seamless choice for migrating MySQL databases.",
+    "source": "Iamrushabhshahh/aws-saa-c03-practice-questions"
+  },
+  {
+    "id": "rush-570",
+    "question": "A company has a large workload that runs every Friday evening. The workload runs on Amazon EC2 instances that are in two Availability Zones in the us-east-1 Region. Normally, the company must run no more than two instances at all times. However, the company wants to scale up to six instances each Friday to handle a regularly repeating increased workload. Which solution will meet these requirements with the LEAST operational overhead?",
+    "options": {
+      "A": "Create a reminder in Amazon EventBridge to scale the instances.",
+      "B": "Create an Auto Scaling group that has a scheduled action.",
+      "C": "Create an Auto Scaling group that uses manual scaling.",
+      "D": "Create an Auto Scaling group that uses automatic scaling."
+    },
+    "answer": "B",
+    "isMultiAnswer": false,
+    "keepOrder": true,
+    "explanation": "By creating an Auto Scaling group with a scheduled action, you can configure the group to automatically adjust the desired capacity based on a specified schedule. In this case, you can set up a scheduled action to increase the desired capacity to six instances every Friday evening.",
+    "source": "Iamrushabhshahh/aws-saa-c03-practice-questions"
+  },
+  {
+    "id": "rush-575",
+    "question": "A company deploys its applications on Amazon Elastic Kubernetes Service (Amazon EKS) behind an Application Load Balancer in an AWS Region. The application needs to store data in a PostgreSQL database engine. The company wants the data in the database to be highly available. The company also needs increased capacity for read workloads. Which solution will meet these requirements with the MOST operational efficiency?",
+    "options": {
+      "A": "Create an Amazon DynamoDB database table configured with global tables.",
+      "B": "Create an Amazon RDS database with Multi-AZ deployments.",
+      "C": "Create an Amazon RDS database with Multi-AZ DB cluster deployment.",
+      "D": "Create an Amazon RDS database configured with cross-Region read replicas."
+    },
+    "answer": "C",
+    "isMultiAnswer": false,
+    "keepOrder": true,
+    "explanation": "Amazon RDS with Multi-AZ (Availability Zone) DB cluster deployment provides high availability by automatically replicating the primary database to a standby instance in a different Availability Zone. This helps ensure database availability in the event of a failure in the primary Availability Zone.",
+    "source": "Iamrushabhshahh/aws-saa-c03-practice-questions"
+  },
+  {
+    "id": "rush-585",
+    "question": "A solutions architect is designing a disaster recovery (DR) strategy to provide Amazon EC2 capacity in a failover AWS Region. Business requirements state that the DR strategy must meet capacity in the failover Region. Which solution will meet these requirements?",
+    "options": {
+      "A": "Purchase On-Demand Instances in the failover Region.",
+      "B": "Purchase an EC2 Savings Plan in the failover Region.",
+      "C": "Purchase regional Reserved Instances in the failover Region.",
+      "D": "Purchase a Capacity Reservation in the failover Region."
+    },
+    "answer": "D",
+    "isMultiAnswer": false,
+    "keepOrder": true,
+    "explanation": "A Capacity Reservation allows you to reserve a specific amount of EC2 instance capacity in a given region without purchasing specific instances. This reserved capacity is dedicated to your account and can be utilized for launching instances when needed. Capacity Reservations offer flexibility, allowing you to launch different instance types and sizes within the reserved capacity.",
+    "source": "Iamrushabhshahh/aws-saa-c03-practice-questions"
+  },
+  {
+    "id": "rush-589",
+    "question": "A company runs a web application on Amazon EC2 instances in an Auto Scaling group behind an Application Load Balancer that has sticky sessions enabled. The web server currently hosts the user session state. The company wants to ensure high availability and avoid user session state loss in the event of a web server outage. Which solution will meet these requirements?",
+    "options": {
+      "A": "Use an Amazon ElastiCache for Memcached instance to store the session data. Update the application to use ElastiCache for Memcached to store the session state.",
+      "B": "Use Amazon ElastiCache for Redis to store the session state. Update the application to use ElastiCache for Redis to store the session state.",
+      "C": "Use an AWS Storage Gateway cached volume to store session data. Update the application to use AWS Storage Gateway cached volume to store the session state.",
+      "D": "Use Amazon RDS to store the session state. Update the application to use Amazon RDS to store the session state."
+    },
+    "answer": "B",
+    "isMultiAnswer": false,
+    "keepOrder": true,
+    "explanation": "ElastiCache for Redis is an in-memory data store service that is well-suited for storing session data. It provides high availability and durability. Using Redis allows the application to offload the session state from individual EC2 instances to a centralized and highly available Redis cluster.",
+    "source": "Iamrushabhshahh/aws-saa-c03-practice-questions"
+  },
+  {
+    "id": "rush-594",
+    "question": "A company plans to migrate to AWS and use Amazon EC2 On-Demand Instances for its application. During the migration testing phase, a technical team observes that the application takes a long time to launch and load memory to become fully productive. Which solution will reduce the launch time of the application during the next testing phase?",
+    "options": {
+      "A": "Launch two or more EC2 On-Demand Instances. Turn on auto scaling features and make the EC2 On-Demand Instances available during the next testing phase.",
+      "B": "Launch EC2 Spot Instances to support the application and to scale the application so it is available during the next testing phase.",
+      "C": "Launch the EC2 On-Demand Instances with hibernation turned on. Configure EC2 Auto Scaling warm pools during the next testing phase.",
+      "D": "Launch EC2 On-Demand Instances with Capacity Reservations. Start additional EC2 instances during the next testing phase."
+    },
+    "answer": "C",
+    "isMultiAnswer": false,
+    "keepOrder": true,
+    "explanation": "When you launch EC2 On-Demand Instances with hibernation turned on, the instances can be hibernated and resumed rather than terminated and launched.",
+    "source": "Iamrushabhshahh/aws-saa-c03-practice-questions"
+  },
+  {
+    "id": "rush-601",
+    "question": "A company runs its critical database on an Amazon RDS for PostgreSQL DB instance. The company wants to migrate to Amazon Aurora PostgreSQL with minimal downtime and data loss. Which solution will meet these requirements with the LEAST operational overhead?",
+    "options": {
+      "A": "Create a DB snapshot of the RDS for PostgreSQL DB instance to populate a new Aurora PostgreSQL DB cluster.",
+      "B": "Create an Aurora read replica of the RDS for PostgreSQL DB instance. Promote the Aurora read replicate to a new Aurora PostgreSQL DB cluster.",
+      "C": "Use data import from Amazon S3 to migrate the database to an Aurora PostgreSQL DB cluster.",
+      "D": "Use the pg_dump utility to back up the RDS for PostgreSQL database. Restore the backup to a new Aurora PostgreSQL DB cluster."
+    },
+    "answer": "B",
+    "isMultiAnswer": false,
+    "keepOrder": true,
+    "explanation": "Aurora Read Replica: Creating an Aurora read replica from the RDS for PostgreSQL DB instance is a low-impact operation that allows you to replicate the data to Aurora with minimal downtime.\nPromote to Aurora PostgreSQL DB Cluster: Once the read replica is in sync with the primary RDS instance, you can promote the Aurora read replica to become the new primary cluster.",
+    "source": "Iamrushabhshahh/aws-saa-c03-practice-questions"
+  },
+  {
+    "id": "rush-602",
+    "question": "A company's infrastructure consists of hundreds of Amazon EC2 instances that use Amazon Elastic Block Store (Amazon EBS) storage. A solutions architect must ensure that every EC2 instance can be recovered after a disaster. What should the solutions architect do to meet this requirement with the LEAST amount of effort?",
+    "options": {
+      "A": "Take a snapshot of the EBS storage that is attached to each EC2 instance. Create an AWS CloudFormation template to launch new EC2 instances from the EBS storage.",
+      "B": "Take a snapshot of the EBS storage that is attached to each EC2 instance. Use AWS Elastic Beanstalk to set the environment based on the EC2 template and attach the EBS storage.",
+      "C": "Use AWS Backup to set up a backup plan for the entire group of EC2 instances. Use the AWS Backup API or the AWS CLI to speed up the restore process for multiple EC2 instances.",
+      "D": "Create an AWS Lambda function to take a snapshot of the EBS storage that is attached to each EC2 instance and copy the Amazon Machine Images (AMIs). Create another Lambda function to perform the restores with the copied AMIs and attach the EBS storage."
+    },
+    "answer": "C",
+    "isMultiAnswer": false,
+    "keepOrder": true,
+    "explanation": "AWS Backup: AWS Backup is a fully managed backup service that centralizes and automates the backup of data across AWS services. \nBackup Plan: You can set up a backup plan in AWS Backup to create and manage backups of the entire group of EC2 instances. \nAWS Backup provides a streamlined process for restoring data. You can use the AWS Backup console, API, or AWS CLI to initiate the restore process for multiple EC2 instances.",
+    "source": "Iamrushabhshahh/aws-saa-c03-practice-questions"
+  },
+  {
+    "id": "rush-603",
+    "question": "A company recently migrated to the AWS Cloud. The company wants a serverless solution for large-scale parallel on-demand processing of a semistructured dataset. The data consists of logs, media files, sales transactions, and IoT sensor data that is stored in Amazon S3. The company wants the solution to process thousands of items in the dataset in parallel. Which solution will meet these requirements with the MOST operational efficiency?",
+    "options": {
+      "A": "Use the AWS Step Functions Map state in Inline mode to process the data in parallel.",
+      "B": "Use the AWS Step Functions Map state in Distributed mode to process the data in parallel.",
+      "C": "Use AWS Glue to process the data in parallel.",
+      "D": "Use several AWS Lambda functions to process the data in parallel."
+    },
+    "answer": "B",
+    "isMultiAnswer": false,
+    "keepOrder": true,
+    "explanation": "The Map state in AWS Step Functions is designed for parallel processing. In Distributed mode, it efficiently processes items in parallel, providing a scalable solution. This allows you to process thousands of items concurrently, achieving high throughput.",
+    "source": "Iamrushabhshahh/aws-saa-c03-practice-questions"
+  },
+  {
+    "id": "rush-611",
+    "question": "A company has an application with a REST-based interface that allows data to be received in near-real time from a third-party vendor. Once received, the application processes and stores the data for further analysis. The application is running on Amazon EC2 instances. The third-party vendor has received many 503 Service Unavailable Errors when sending data to the application. When the data volume spikes, the compute capacity reaches its maximum limit and the application is unable to process all requests. Which design should a solutions architect recommend to provide a more scalable solution?",
+    "options": {
+      "A": "Use Amazon Kinesis Data Streams to ingest the data. Process the data using AWS Lambda functions.",
+      "B": "Use Amazon API Gateway on top of the existing application. Create a usage plan with a quota limit for the third-party vendor.",
+      "C": "Use Amazon Simple Notification Service (Amazon SNS) to ingest the data. Put the EC2 instances in an Auto Scaling group behind an Application Load Balancer.",
+      "D": "Repackage the application as a container. Deploy the application using Amazon Elastic Container Service (Amazon ECS) using the EC2 launch type with an Auto Scaling group."
+    },
+    "answer": "A",
+    "isMultiAnswer": false,
+    "keepOrder": true,
+    "explanation": "Kinesis Data Streams is designed for ingesting and processing real-time streaming data at scale. It can handle large volumes of data and provides the ability to scale horizontally.\n Using Lambda functions allows for serverless, event-driven processing of the data. Lambda automatically scales based on the number of incoming events, providing the needed elasticity to handle spikes in data volume without the need to manage underlying infrastructure.",
+    "source": "Iamrushabhshahh/aws-saa-c03-practice-questions"
+  },
+  {
+    "id": "rush-618",
+    "question": "A company wants to use Amazon FSx for Windows File Server for its Amazon EC2 instances that have an SMB file share mounted as a volume in the us-east-1 Region. The company has a recovery point objective (RPO) of 5 minutes for planned system maintenance or unplanned service disruptions. The company needs to replicate the file system to the us-west-2 Region. The replicated data must not be deleted by any user for 5 years. Which solution will meet these requirements?",
+    "options": {
+      "A": "Create an FSx for Windows File Server file system in us-east-1 that has a Single-AZ 2 deployment type. Use AWS Backup to create a daily backup plan that includes a backup rule that copies the backup to us-west-2. Configure AWS Backup Vault Lock in compliance mode for a target vault in us-west-2. Configure a minimum duration of 5 years.",
+      "B": "Create an FSx for Windows File Server file system in us-east-1 that has a Multi-AZ deployment type. Use AWS Backup to create a daily backup plan that includes a backup rule that copies the backup to us-west-2. Configure AWS Backup Vault Lock in governance mode for a target vault in us-west-2. Configure a minimum duration of 5 years.",
+      "C": "Create an FSx for Windows File Server file system in us-east-1 that has a Multi-AZ deployment type. Use AWS Backup to create a daily backup plan that includes a backup rule that copies the backup to us-west-2. Configure AWS Backup Vault Lock in compliance mode for a target vault in us-west-2. Configure a minimum duration of 5 years.",
+      "D": "Create an FSx for Windows File Server file system in us-east-1 that has a Single-AZ 2 deployment type. Use AWS Backup to create a daily backup plan that includes a backup rule that copies the backup to us-west-2. Configure AWS Backup Vault Lock in governance mode for a target vault in us-west-2. Configure a minimum duration of 5 years."
+    },
+    "answer": "C",
+    "isMultiAnswer": false,
+    "keepOrder": true,
+    "explanation": "FSx for Windows File Server:\nCreate an FSx for Windows File Server file system in the us-east-1 Region with a Multi-AZ deployment type. The Multi-AZ deployment type ensures high availability.\nAWS Backup:\nUse AWS Backup to create a daily backup plan for the FSx file system. Include a backup rule that copies the backup to the us-west-2 Region. This ensures that a backup is replicated to the us-west-2 Region regularly.",
+    "source": "Iamrushabhshahh/aws-saa-c03-practice-questions"
+  },
+  {
+    "id": "rush-621",
+    "question": "An online photo-sharing company stores its photos in an Amazon S3 bucket that exists in the us-west-1 Region. The company needs to store a copy of all new photos in the us-east-1 Region. Which solution will meet this requirement with the LEAST operational effort?",
+    "options": {
+      "A": "Create a second S3 bucket in us-east-1. Use S3 Cross-Region Replication to copy photos from the existing S3 bucket to the second S3 bucket.",
+      "B": "Create a cross-origin resource sharing (CORS) configuration of the existing S3 bucket. Specify us-east-1 in the CORS rule's AllowedOrigin element.",
+      "C": "Create a second S3 bucket in us-east-1 across multiple Availability Zones. Create an S3 Lifecycle rule to save photos into the second S3 bucket.",
+      "D": "Create a second S3 bucket in us-east-1. Configure S3 event notifications on object creation and update events to invoke an AWS Lambda function to copy photos from the existing S3 bucket to the second S3 bucket."
+    },
+    "answer": "A",
+    "isMultiAnswer": false,
+    "keepOrder": true,
+    "explanation": "S3 Cross-Region Replication (CRR) is designed specifically for replicating objects across different AWS regions. It is a fully managed feature that automatically replicates objects from the source bucket to the destination bucket in a different region. This requires minimal operational effort as it is a built-in S3 feature for cross-region replication, and you don't have to manually trigger actions or configure additional services.",
+    "source": "Iamrushabhshahh/aws-saa-c03-practice-questions"
+  },
+  {
+    "id": "rush-622",
+    "question": "A company is creating a new web application for its subscribers. The application will consist of a static single page and a persistent database layer. The application will have millions of users for 4 hours in the morning, but the application will have only a few thousand users during the rest of the day. The company's data architects have requested the ability to rapidly evolve their schema. Which solutions will meet these requirements and provide the MOST scalability? (Choose two.)",
+    "options": {
+      "A": "Deploy Amazon DynamoDB as the database solution. Provision on-demand capacity.",
+      "B": "Deploy Amazon Aurora as the database solution. Choose the serverless DB engine mode.",
+      "C": "Deploy Amazon DynamoDB as the database solution. Ensure that DynamoDB auto scaling is enabled.",
+      "D": "Deploy the static content into an Amazon S3 bucket. Provision an Amazon CloudFront distribution with the S3 bucket as the origin.",
+      "E": "Deploy the web servers for static content across a fleet of Amazon EC2 instances in Auto Scaling groups. Configure the instances to periodically refresh the content from an Amazon Elastic File System (Amazon EFS) volume."
+    },
+    "answer": [
+      "C",
+      "D"
+    ],
+    "isMultiAnswer": true,
+    "keepOrder": true,
+    "explanation": "Amazon S3 is a highly scalable and durable object storage service, and using CloudFront, a content delivery network (CDN), helps distribute static content globally, reducing latency and providing scalability.",
+    "source": "Iamrushabhshahh/aws-saa-c03-practice-questions"
+  },
+  {
+    "id": "rush-625",
+    "question": "A company is hosting a website behind multiple Application Load Balancers. The company has different distribution rights for its content around the world. A solutions architect needs to ensure that users are served the correct content without violating distribution rights. Which configuration should the solutions architect choose to meet these requirements?",
+    "options": {
+      "A": "Configure Amazon CloudFront with AWS WAF.",
+      "B": "Configure Application Load Balancers with AWS WAF",
+      "C": "Configure Amazon Route 53 with a geolocation policy",
+      "D": "Configure Amazon Route 53 with a geoproximity routing policy"
+    },
+    "answer": "C",
+    "isMultiAnswer": false,
+    "keepOrder": true,
+    "explanation": "Geolocation routing in Amazon Route 53 allows you to route traffic based on the geographic location of the user.\nYou can create different records for your website content and associate them with specific geographic locations. This way, users from different regions will be directed to the appropriate servers or load balancers hosting the content that adheres to the distribution rights for that region.",
+    "source": "Iamrushabhshahh/aws-saa-c03-practice-questions"
+  },
+  {
+    "id": "rush-627",
+    "question": "A company wants to migrate two DNS servers to AWS. The servers host a total of approximately 200 zones and receive 1 million requests each day on average. The company wants to maximize availability while minimizing the operational overhead that is related to the management of the two servers. What should a solutions architect recommend to meet these requirements?",
+    "options": {
+      "A": "Create 200 new hosted zones in the Amazon Route 53 console Import zone files.",
+      "B": "Launch a single large Amazon EC2 instance Import zone tiles. Configure Amazon CloudWatch alarms and notifications to alert the company about any downtime.",
+      "C": "Migrate the servers to AWS by using AWS Server Migration Service (AWS SMS). Configure Amazon CloudWatch alarms and notifications to alert the company about any downtime.",
+      "D": "Launch an Amazon EC2 instance in an Auto Scaling group across two Availability Zones. Import zone files. Set the desired capacity to 1 and the maximum capacity to 3 for the Auto Scaling group. Configure scaling alarms to scale based on CPU utilization."
+    },
+    "answer": "A",
+    "isMultiAnswer": false,
+    "keepOrder": true,
+    "explanation": "Amazon Route 53 is a highly available and scalable domain name system (DNS) web service provided by AWS.\nBy creating 200 new hosted zones in the Amazon Route 53 console and importing the existing zone files, you can take advantage of the fully managed and highly available nature of Route 53 without the need to manage servers.",
+    "source": "Iamrushabhshahh/aws-saa-c03-practice-questions"
+  },
+  {
+    "id": "rush-635",
+    "question": "A company uses Amazon FSx for NetApp ONTAP in its primary AWS Region for CIFS and NFS file shares. Applications that run on Amazon EC2 instances access the file shares. The company needs a storage disaster recovery (DR) solution in a secondary Region. The data that is replicated in the secondary Region needs to be accessed by using the same protocols as the primary Region. Which solution will meet these requirements with the LEAST operational overhead?",
+    "options": {
+      "A": "Create an AWS Lambda function to copy the data to an Amazon S3 bucket. Replicate the S3 bucket to the secondary Region.",
+      "B": "Create a backup of the FSx for ONTAP volumes by using AWS Backup. Copy the volumes to the secondary Region. Create a new FSx for ONTAP instance from the backup.",
+      "C": "Create an FSx for ONTAP instance in the secondary Region. Use NetApp SnapMirror to replicate data from the primary Region to the secondary Region.",
+      "D": "Create an Amazon Elastic File System (Amazon EFS) volume. Migrate the current data to the volume. Replicate the volume to the secondary Region."
+    },
+    "answer": "C",
+    "isMultiAnswer": false,
+    "keepOrder": true,
+    "explanation": "FSx for ONTAP supports NetApp SnapMirror, which is a robust data replication technology. You can use SnapMirror to replicate data from the primary FSx for ONTAP instance in the primary Region to an FSx for ONTAP instance in the secondary Region.",
+    "source": "Iamrushabhshahh/aws-saa-c03-practice-questions"
+  },
+  {
+    "id": "rush-636",
+    "question": "A development team is creating an event-based application that uses AWS Lambda functions. Events will be generated when files are added to an Amazon S3 bucket. The development team currently has Amazon Simple Notification Service (Amazon SNS) configured as the event target from Amazon S3. What should a solutions architect do to process the events from Amazon S3 in a scalable way?",
+    "options": {
+      "A": "Create an SNS subscription that processes the event in Amazon Elastic Container Service (Amazon ECS) before the event runs in Lambda.",
+      "B": "Create an SNS subscription that processes the event in Amazon Elastic Kubernetes Service (Amazon EKS) before the event runs in Lambda",
+      "C": "Create an SNS subscription that sends the event to Amazon Simple Queue Service (Amazon SQS). Configure the SOS queue to trigger a Lambda function.",
+      "D": "Create an SNS subscription that sends the event to AWS Server Migration Service (AWS SMS). Configure the Lambda function to poll from the SMS event."
+    },
+    "answer": "C",
+    "isMultiAnswer": false,
+    "keepOrder": true,
+    "explanation": "",
+    "source": "Iamrushabhshahh/aws-saa-c03-practice-questions"
+  },
+  {
+    "id": "rush-642",
+    "question": "A company wants to run a gaming application on Amazon EC2 instances that are part of an Auto Scaling group in the AWS Cloud. The application will transmit data by using UDP packets. The company wants to ensure that the application can scale out and in as traffic increases and decreases. What should a solutions architect do to meet these requirements?",
+    "options": {
+      "A": "Attach a Network Load Balancer to the Auto Scaling group.",
+      "B": "Attach an Application Load Balancer to the Auto Scaling group.",
+      "C": "Deploy an Amazon Route 53 record set with a weighted policy to route traffic appropriately.",
+      "D": "Deploy a NAT instance that is configured with port forwarding to the EC2 instances in the Auto Scaling group."
+    },
+    "answer": "A",
+    "isMultiAnswer": false,
+    "keepOrder": true,
+    "explanation": "UDP is a connectionless protocol, and Network Load Balancers (NLB) support UDP, making them suitable for applications that use UDP for transmitting data.",
+    "source": "Iamrushabhshahh/aws-saa-c03-practice-questions"
+  },
+  {
+    "id": "rush-654",
+    "question": "A company recently migrated its web application to the AWS Cloud. The company uses an Amazon EC2 instance to run multiple processes to host the application. The processes include an Apache web server that serves static content. The Apache web server makes requests to a PHP application that uses a local Redis server for user sessions. The company wants to redesign the architecture to be highly available and to use AWS managed solutions. Which solution will meet these requirements?",
+    "options": {
+      "A": "Use AWS Elastic Beanstalk to host the static content and the PHP application. Configure Elastic Beanstalk to deploy its EC2 instance into a public subnet. Assign a public IP address.",
+      "B": "Use AWS Lambda to host the static content and the PHP application. Use an Amazon API Gateway REST API to proxy requests to the Lambda function. Set the API Gateway CORS configuration to respond to the domain name. Configure Amazon ElastiCache for Redis to handle session information.",
+      "C": "Keep the backend code on the EC2 instance. Create an Amazon ElastiCache for Redis cluster that has Multi-AZ enabled. Configure the ElastiCache for Redis cluster in cluster mode. Copy the frontend resources to Amazon S3. Configure the backend code to reference the EC2 instance.",
+      "D": "Configure an Amazon CloudFront distribution with an Amazon S3 endpoint to an S3 bucket that is configured to host the static content. Configure an Application Load Balancer that targets an Amazon Elastic Container Service (Amazon ECS) service that runs AWS Fargate tasks for the PHP application. Configure the PHP application to use an Amazon ElastiCache for Redis cluster that runs in multiple Availability Zones."
+    },
+    "answer": "D",
+    "isMultiAnswer": false,
+    "keepOrder": true,
+    "explanation": "Fully managed services (ECS, ElastiCache) ensure high availability. CloudFront improves static content delivery.\nElastic Beanstalk (Option A) lacks decoupling, and Lambda (Option B) is unsuitable for PHP sessions.",
+    "source": "Iamrushabhshahh/aws-saa-c03-practice-questions"
+  },
+  {
+    "id": "rush-666",
+    "question": "A startup company is hosting a website for its customers on an Amazon EC2 instance. The website consists of a stateless Python application and a MySQL database. The website serves only a small amount of traffic. The company is concerned about the reliability of the instance and needs to migrate to a highly available architecture. The company cannot modify the application code. Which combination of actions should a solutions architect take to achieve high availability for the website? (Choose two.)",
+    "options": {
+      "A": "Provision an internet gateway in each Availability Zone in use.",
+      "B": "Migrate the database to an Amazon RDS for MySQL Multi-AZ DB instance.",
+      "C": "Migrate the database to Amazon DynamoDB, and enable DynamoDB auto scaling.",
+      "D": "Use AWS DataSync to synchronize the database data across multiple EC2 instances.",
+      "E": "Create an Application Load Balancer to distribute traffic to an Auto Scaling group of EC2 instances that are distributed across two Availability Zones."
+    },
+    "answer": [
+      "B",
+      "E"
+    ],
+    "isMultiAnswer": true,
+    "keepOrder": true,
+    "explanation": "RDS Multi-AZ ensures DB high availability. ALB + Auto Scaling distributes traffic across AZs.\nDynamoDB (Option C) requires code changes; DataSync (Option D) doesn’t solve HA.",
+    "source": "Iamrushabhshahh/aws-saa-c03-practice-questions"
+  },
+  {
+    "id": "rush-683",
+    "question": "A company is migrating its multi-tier on-premises application to AWS. The application consists of a single-node MySQL database and a multi-node web tier. The company must minimize changes to the application during the migration. The company wants to improve application resiliency after the migration. Which combination of steps will meet these requirements? (Choose two.)",
+    "options": {
+      "A": "Migrate the web tier to Amazon EC2 instances in an Auto Scaling group behind an Application Load Balancer.",
+      "B": "Migrate the database to Amazon EC2 instances in an Auto Scaling group behind a Network Load Balancer.",
+      "C": "Migrate the database to an Amazon RDS Multi-AZ deployment.",
+      "D": "Migrate the web tier to an AWS Lambda function.",
+      "E": "Migrate the database to an Amazon DynamoDB table."
+    },
+    "answer": [
+      "A",
+      "C"
+    ],
+    "isMultiAnswer": true,
+    "keepOrder": true,
+    "explanation": "Auto Scaling improves web tier resiliency; RDS Multi-AZ ensures DB HA.\nLambda (Option D) requires code changes; DynamoDB (Option E) is incompatible.",
+    "source": "Iamrushabhshahh/aws-saa-c03-practice-questions"
   }
 ]
