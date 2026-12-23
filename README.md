@@ -2,7 +2,7 @@
 
 Practice with **942 AWS Solutions Architect Associate questions** across all four exam domains. Get immediate feedback during a study session or take a **65-question, 130-minute mock exam** and review your answers at the end.
 
-**[Download the offline practice app](https://github.com/Saadx-git/AWS-Certified-Solutions-Architect-Exam-Preparation/raw/refs/heads/main/AWS-Practice.html)** · [Download the full question bank and app](https://github.com/Saadx-git/AWS-Certified-Solutions-Architect-Exam-Preparation/archive/refs/heads/main.zip) · [Official AWS exam guide](https://docs.aws.amazon.com/aws-certification/latest/solutions-architect-associate-03/solutions-architect-associate-03.html)
+**[Download the offline practice app](https://github.com/Saadx-git/AWS-Certified-Solutions-Architect-Associate-Exam-Preparation/raw/refs/heads/main/AWS-Practice.html)** · [Download the full question bank and app](https://github.com/Saadx-git/AWS-Certified-Solutions-Architect-Associate-Exam-Preparation/archive/refs/heads/main.zip) · [Official AWS exam guide](https://docs.aws.amazon.com/aws-certification/latest/solutions-architect-associate-03/solutions-architect-associate-03.html)
 
 ## Start practicing
 
@@ -43,7 +43,7 @@ In Chrome, select **Connect folder** and choose the extracted folder. The app ch
 
 ## Report an error or contribute
 
-[Open an issue](https://github.com/Saadx-git/AWS-Certified-Solutions-Architect-Exam-Preparation/issues/new) with the domain, question ID, proposed correction, and a link to the relevant AWS documentation. For new questions, please submit original scenarios with clear explanations and avoid sharing confidential exam material.
+[Open an issue](https://github.com/Saadx-git/AWS-Certified-Solutions-Architect-Associate-Exam-Preparation/issues/new) with the domain, question ID, proposed correction, and a link to the relevant AWS documentation. For new questions, please submit original scenarios with clear explanations and avoid sharing confidential exam material.
 
 ## Sources and study guidance
 
