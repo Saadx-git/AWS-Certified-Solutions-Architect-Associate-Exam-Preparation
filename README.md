@@ -1,10 +1,14 @@
 # AWS Certified Solutions Architect – Associate (SAA-C03) Exam Preparation
 
+[![Practice online](https://img.shields.io/badge/Practice_online-174C3C?style=for-the-badge&logo=githubpages&logoColor=white)](https://saadx-git.github.io/AWS-Certified-Solutions-Architect-Associate-Exam-Preparation/) [![Buy me a coffee](https://img.shields.io/badge/Buy_me_a_coffee-FFDC77?style=for-the-badge&logo=buymeacoffee&logoColor=171717)](https://whop.com/checkout/plan_7cu4DekkgxJLN)
+
 Practice with **942 AWS Solutions Architect Associate questions** across all four exam domains. Get immediate feedback during a study session or take a **65-question, 130-minute mock exam** and review your answers at the end.
 
 **[Download the offline practice app](https://github.com/Saadx-git/AWS-Certified-Solutions-Architect-Associate-Exam-Preparation/raw/refs/heads/main/AWS-Practice.html)** · [Download the full question bank and app](https://github.com/Saadx-git/AWS-Certified-Solutions-Architect-Associate-Exam-Preparation/archive/refs/heads/main.zip) · [Official AWS exam guide](https://docs.aws.amazon.com/aws-certification/latest/solutions-architect-associate-03/solutions-architect-associate-03.html)
 
 ## Start practicing
+
+[Start practicing in your browser](https://saadx-git.github.io/AWS-Certified-Solutions-Architect-Associate-Exam-Preparation/) or follow these steps to study offline.
 
 1. Save `AWS-Practice.html` to your computer. If you downloaded the ZIP, extract it first.
 2. Open the HTML file in your browser. All 942 questions are built in, so you can practice offline without an account, server, or installation.
@@ -62,6 +66,10 @@ Download the ZIP and edit the relevant `domain1.json` through `domain4.json` fil
 To override automatic classification, add a `difficulty` field with the value `"fundamentals"`, `"intermediate"`, or `"exam-realistic"`. Leave the field out for automatic classification.
 
 In Chrome, select **Connect folder** and choose the extracted folder. The app checks for updates when you reopen it, return to the tab, or start a session. Changes apply to future sessions. If your browser does not support folder access, use **Load JSON** to select the updated files.
+
+## Support the project
+
+If this app helped you study, you can [buy me a coffee on Whop](https://whop.com/checkout/plan_7cu4DekkgxJLN). Your support is optional. All practice modes are free.
 
 ## Report an error or contribute
 
