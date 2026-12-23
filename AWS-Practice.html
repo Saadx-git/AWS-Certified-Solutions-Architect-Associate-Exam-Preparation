@@ -5,6 +5,30 @@ main{max-width:1080px;margin:auto;padding:7vh 32px}header,.row,nav,.brand{displa
 @media(max-width:760px){main{padding:24px 16px}.layout,.answers,.exam{grid-template-columns:1fr}.exam{margin:28px 0;gap:16px}.ring{width:86px;grid-row:1;justify-self:center}.ring div{font-size:16px}.ring small{font-size:10px}.domain{padding:14px;gap:10px}nav{gap:8px}nav button{min-width:33px;padding:7px}.brand{font-size:12px}.panel header{flex-wrap:wrap}.layout{gap:16px}}
 .levels{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:18px}.levels button{padding:9px 15px;font-size:13px;border-radius:8px}.levels [aria-pressed=true]{background:#203c33;color:var(--m);border-color:#549a82}.primary:disabled{opacity:.45}.warning{color:#ffbf93}.domain small{font-variant-numeric:tabular-nums}@media(max-width:540px){.levels button{flex:1;padding:9px 5px;font-size:11px}}
 .coffee{display:inline-flex;align-items:center;gap:8px;text-decoration:none;color:#151914;background:#ffdc77;border-radius:9px;padding:10px 14px;font-weight:700;font-size:13px;white-space:nowrap}.coffee:hover{background:#ffe69e}.coffee svg{width:19px;height:19px}.topbar{flex-wrap:wrap}.actions{display:flex;align-items:center;gap:9px;flex-wrap:wrap}@media(max-width:680px){.actions{display:contents}.coffee{order:1;font-size:12px;padding:8px 10px}.topbar{gap:8px}}
+main:has(.panel){max-width:1600px;padding:clamp(12px,2vw,34px)}
+.panel{margin:0;padding:clamp(20px,3vw,48px);padding-top:clamp(16px,2vw,28px)}
+.panel header{display:grid;grid-template-columns:1fr auto 1fr;border-bottom:1px solid var(--line);padding-bottom:18px}
+.panel header>:last-child{justify-self:end}
+.panel .brand{justify-self:start}
+.panel .ring{grid-column:2;grid-row:1;width:86px}
+.panel .ring div{font-size:17px}
+.panel .ring small{font-size:10px}
+.exam{display:block;margin:26px 0 32px;overflow-wrap:anywhere}
+.exam small,.panel .link{font-size:15px}
+.exam h2{font-size:clamp(19px,1.35vw,23px);font-weight:600;line-height:1.55;letter-spacing:0;margin:12px 0 26px}
+.answers{gap:20px;grid-template-columns:repeat(2,minmax(0,1fr))}
+.answers button{align-items:flex-start;gap:16px;padding:22px 24px;font-size:clamp(17px,1.05vw,19px);font-weight:500;line-height:1.6}
+.answers b{flex:none;white-space:nowrap}
+.answers button:last-child:nth-child(odd){grid-column:1/-1}
+.feedback{font-size:18px;line-height:1.65}
+@media(max-width:1080px){.answers{grid-template-columns:1fr;gap:14px}.answers button{padding:17px}}
+@media(max-width:650px){
+.panel header{grid-template-columns:1fr auto;gap:8px}
+.panel header>:last-child{grid-column:1/-1;display:flex;align-items:center;gap:18px}
+.panel .ring{width:78px}
+.exam h2{font-size:18px}.exam small{font-size:13px}
+.answers button{font-size:16px;gap:10px;padding:15px}.feedback{font-size:16px}
+}
 </style>
 <main id="app"></main><dialog id="modal"><h2>Submit answers?</h2><p id="notice"></p><div class=row><button onclick="modal.close()">Go back</button><button class=primary onclick="finish()">Submit</button></div></dialog>
 <script>
@@ -108,12 +132,12 @@ modal.showModal()}
 function finish(){modal.close();clearInterval(timer);review=true;go(0)}
 function render(){
 let q=qs[pos],show=review||(!mock&&complete(q)),total=qs.length,answered=qs.filter(complete).length,scored=qs.filter(x=>x.scored),score=scored.filter(correct).length,ratio=review?score/scored.length:answered/total
-app.innerHTML=`<section class=panel><header>${review?`<strong>Results &nbsp; · &nbsp; ${score} of ${scored.length} scored answers correct</strong><button class=primary onclick="home()">New session</button>`:`<div class=brand>${icon('M22 12a10 10 0 1 1-20 0 10 10 0 1 1 20 0 M12 6v6l4 3')}<div><small>Time ${mock?'remaining':'elapsed'}</small><div class=time id=clock></div></div></div><div><button class=link onclick="qs[pos].flag=!qs[pos].flag;render()">${q.flag?'★ Flagged':'☆ Flag'}</button> <button class=primary onclick="submitExam()">Submit</button></div>`}</header>
+app.innerHTML=`<section class=panel><header><div class=ring style="--pct:${ratio*100}%"><div>${review?Math.round(ratio*100)+'%':answered+'/'+total}<small>${review?'Raw score':'Answered'}</small></div></div>${review?`<strong>Results &nbsp; · &nbsp; ${score} of ${scored.length} scored answers correct</strong><button class=primary onclick="home()">New session</button>`:`<div class=brand>${icon('M22 12a10 10 0 1 1-20 0 10 10 0 1 1 20 0 M12 6v6l4 3')}<div><small>Time ${mock?'remaining':'elapsed'}</small><div class=time id=clock></div></div></div><div><button class=link onclick="qs[pos].flag=!qs[pos].flag;render()">${q.flag?'★ Flagged':'☆ Flag'}</button> <button class=primary onclick="submitExam()">Submit</button></div>`}</header>
 <div class=exam><div><small>Question ${pos+1} of ${total}${!mock||review?' &nbsp; · &nbsp; '+names[q.d]:''}${review?' · ' +levels[mock?2:level]+(q.scored?'':' · Unscored'):''}</small>
 <h2>${esc(q.question)}</h2>${keys(q).length>1?`<p class=accent>Choose ${keys(q).length} answers · ${q.picked.length} selected</p>`:''}
 <div class=answers>${q.order.map((k,i)=>{let selected=q.picked.includes(k),right=keys(q).includes(k);return `<button aria-pressed="${selected}" class="${show?right?'good':selected?'bad':'':selected?'chosen':''}" onclick="pick('${k}')" ${show?'disabled':''}><b>${'ABCDEFGHIJKLMNOPQRSTUVWXYZ'[i]}.</b><span>${esc(q.options[k])}${show&&right?' ✓':''}${selected?(show&&!right?' ✕':' •'):''}</span></button>`}).join('')}</div>
 ${show?`<div class=feedback><strong style="color:${correct(q)?'var(--m)':'#ffabae'}">${correct(q)?'Correct':!complete(q)?'Incomplete':'Incorrect'}</strong><p>${esc(q.explanation||'')}</p></div>`:''}</div>
-<div class=ring style="--pct:${ratio*100}%"><div>${review?Math.round(ratio*100)+'%':answered+'/'+total}<small>${review?'Raw score':'Answered'}</small></div></div></div>
+</div>
 <nav><button onclick="go(pos-1)" ${pos===0?'disabled':''}>Prev</button>${qs.map((x,i)=>`<button class="${review||(!mock&&complete(x))?correct(x)?'good':'bad':complete(x)?'done':''} ${i===pos?'current':''}" onclick="go(${i})">${i+1}${x.flag?'★':''}</button>`).join('')}<button onclick="${pos+1<total?'go(pos+1)':review?'home()':'submitExam()'}">${pos+1<total?'Next':review?'Done':'Finish'}</button></nav></section>`
 tick()}
 // Resolve paths relative to the app so project Pages URLs and forks both work.
