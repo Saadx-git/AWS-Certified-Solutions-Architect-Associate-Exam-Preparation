@@ -157,6 +157,15 @@ else if(a.includes(k))a.splice(a.indexOf(k),1)
 else if(a.length<l)a.push(k)
 render()}
 function go(i){pos=i;render();window.scrollTo(0,0)}
+document.addEventListener('keydown',event=>{
+ if(event.key!=='ArrowLeft'&&event.key!=='ArrowRight')return
+ if(event.defaultPrevented||event.altKey||event.ctrlKey||event.metaKey||event.shiftKey)return
+ if(!app.querySelector('.exam')||document.querySelector('dialog[open]'))return
+ if(event.target.isContentEditable||event.target.closest('input, textarea, select'))return
+ event.preventDefault()
+ const next=pos+(event.key==='ArrowRight'?1:-1)
+ if(!event.repeat&&next>=0&&next<qs.length)go(next)
+})
 function submitExam(){let left=qs.filter(q=>!complete(q)).length
 notice.textContent=left?left+' incomplete. These will count as incorrect if scored.':'All questions answered. You can review your answers after submitting.'
 modal.showModal()}
