@@ -14,7 +14,7 @@
   },
   {
     "id": "saa-d3-002",
-    "question": "Which service should be used to run containers without managing servers or clusters?",
+    "question": "A team runs containers on Amazon ECS and wants AWS to provision the underlying compute capacity for each task. Which option should it use?",
     "options": {
       "A": "Amazon EC2",
       "B": "Amazon ECS on EC2",
@@ -22,7 +22,7 @@
       "D": "AWS Elastic Beanstalk"
     },
     "answer": "C",
-    "explanation": "AWS Fargate is a serverless compute engine for containers that removes the need to manage servers. ECS on EC2 requires managing EC2 instances. Elastic Beanstalk is a PaaS for web applications.",
+    "explanation": "Fargate supplies compute for ECS tasks. The team still configures the ECS cluster, task definitions, and services.",
     "isMultiAnswer": false
   },
   {
@@ -96,7 +96,7 @@
   },
   {
     "id": "cvkd-01-8",
-    "question": "An application requires 15 milliseconds or less of latency for users in a specific metropolitan area. Which AWS infrastructure component should be used?",
+    "question": "A Regional application needs lower latency for users on fixed broadband in one metropolitan area. Where should the team evaluate placing its EC2 instances?",
     "options": {
       "A": "AWS Region",
       "B": "Availability Zone",
@@ -104,7 +104,7 @@
       "D": "AWS Wavelength Zone"
     },
     "answer": "C",
-    "explanation": "• AWS Local Zones bring compute, storage, and database closer to end-users\n• Designed for single-digit millisecond latency requirements\n• Placed in metropolitan areas for ultra-low latency applications\n• Wavelength Zones are for 5G edge computing\n• Regular Regions/AZs may not meet ultra-low latency requirements",
+    "explanation": "A Local Zone places supported compute closer to users in a metro area. Measure latency from the target networks. Wavelength Zones serve workloads at carrier network edges.",
     "isMultiAnswer": false,
     "sourceModule": "AWS Fundamentals",
     "keepOrder": true
@@ -160,15 +160,15 @@
   },
   {
     "id": "cvkd-01-18",
-    "question": "Which pillar of the AWS Well-Architected Framework includes the principle \"Stop guessing your capacity needs\"?",
+    "question": "Which AWS Well-Architected pillar includes the design principle “Stop guessing capacity”?",
     "options": {
       "A": "Cost Optimization",
       "B": "Performance Efficiency",
       "C": "Reliability",
       "D": "Operational Excellence"
     },
-    "answer": "B",
-    "explanation": "• Performance Efficiency pillar includes capacity planning principles\n• \"Stop guessing capacity\" - use Auto Scaling and elastic services\n• Enables right-sizing and dynamic capacity adjustment\n• Cost Optimization focuses on eliminating waste\n• Reliability focuses on recovery and testing\n• Operational Excellence focuses on running/monitoring",
+    "answer": "C",
+    "explanation": "Reliability includes monitoring demand and adjusting capacity so resource saturation does not cause failures.",
     "isMultiAnswer": false,
     "sourceModule": "AWS Fundamentals",
     "keepOrder": true
@@ -400,7 +400,7 @@
   },
   {
     "id": "cvkd-03-26",
-    "question": "A company wants to run Amazon ECS and EKS workloads on its own infrastructure outside AWS, managed from the AWS Console. Which services should they use?",
+    "question": "A company runs ECS tasks and Kubernetes workloads in AWS and wants corresponding deployment options for its own servers. Which pair should it evaluate?",
     "options": {
       "A": "Amazon ECS Anywhere and Amazon EKS Anywhere",
       "B": "AWS Outposts",
@@ -408,14 +408,14 @@
       "D": "Amazon EC2 Dedicated Hosts"
     },
     "answer": "A",
-    "explanation": "• ECS Anywhere and EKS Anywhere extend container orchestration to on-premises infrastructure\n• Managed from AWS Console\n• Outposts is for running AWS infrastructure on-premises\n• Fargate is for serverless containers in AWS\n• Dedicated Hosts are for compliance",
+    "explanation": "ECS Anywhere uses the AWS-hosted ECS control plane for external instances. EKS Anywhere lets the company operate Kubernetes clusters on its own infrastructure.",
     "isMultiAnswer": false,
     "sourceModule": "Compute",
     "keepOrder": true
   },
   {
     "id": "cvkd-04-1",
-    "question": "A company needs to store frequently accessed data with the lowest latency and highest throughput. Cost is not the primary concern. Which S3 storage class should be used?",
+    "question": "A company stores frequently read objects across multiple Availability Zones. Access is predictable, and the company wants to avoid retrieval and tier-monitoring charges. Which S3 storage class fits?",
     "options": {
       "A": "S3 Standard",
       "B": "S3 Intelligent-Tiering",
@@ -423,7 +423,7 @@
       "D": "S3 One Zone-IA"
     },
     "answer": "A",
-    "explanation": "• S3 Standard provides:\n• Millisecond latency\n• High throughput\n• 99.99% availability\n• 11 9's durability\n• Designed for frequently accessed data\nS3 Storage Classes Comparison:\n• Standard: Frequent access, highest cost\n• Intelligent-Tiering: Unknown/changing patterns, automatic tiering\n• Standard-IA: Infrequent access, lower cost, retrieval fees\n• One Zone-IA: Infrequent, single AZ, lowest IA cost\n• Glacier: Archive, minutes to hours retrieval\n• Glacier Deep Archive: Long-term archive, 12+ hours retrieval",
+    "explanation": "S3 Standard provides multi-AZ storage for frequent access without per-GB retrieval fees or Intelligent-Tiering monitoring fees.",
     "isMultiAnswer": false,
     "sourceModule": "Storage",
     "keepOrder": true
@@ -520,7 +520,7 @@
   },
   {
     "id": "cvkd-04-13",
-    "question": "A company needs to store petabytes of data for machine learning training with the fastest possible throughput. Which storage service is MOST appropriate?",
+    "question": "A machine learning cluster needs many training workers to read the same dataset through a shared POSIX file system at high aggregate throughput. Which storage service fits?",
     "options": {
       "A": "Amazon S3",
       "B": "Amazon EFS",
@@ -565,22 +565,22 @@
   },
   {
     "id": "cvkd-05-1",
-    "question": "A company needs a relational database with automatic scaling, high availability across multiple AZs, and automatic failover. They want minimal database administration. Which service should be used?",
+    "question": "A relational database needs compute capacity that adjusts with demand and a failover target in another Availability Zone. Which deployment fits?",
     "options": {
-      "A": "Amazon RDS MySQL",
-      "B": "Amazon Aurora",
+      "A": "RDS for MySQL with storage autoscaling",
+      "B": "Aurora Serverless v2 with a cross-AZ reader",
       "C": "Amazon DynamoDB",
       "D": "Amazon Redshift"
     },
     "answer": "B",
-    "explanation": "• Amazon Aurora provides:\n• MySQL/PostgreSQL compatibility\n• 5x performance of MySQL, 3x of PostgreSQL\n• Automatic scaling (storage up to 128 TB)\n• Multi-AZ by design (6 copies across 3 AZs)\n• Automatic failover (< 30 seconds)\n• Serverless option available\nAurora vs RDS:\n• Aurora: Better performance, auto-scaling storage, faster replication\n• RDS: Standard MySQL/PostgreSQL, simpler\nAurora Features:\n• Up to 15 read replicas\n• Continuous backup to S3\n• Point-in-time recovery\n• Backtrack (rewind database)",
+    "explanation": "Aurora Serverless v2 adjusts compute capacity with demand. A reader in a second AZ provides a failover target. RDS storage autoscaling increases allocated storage.",
     "isMultiAnswer": false,
     "sourceModule": "Database",
     "keepOrder": true
   },
   {
     "id": "cvkd-05-2",
-    "question": "An application requires sub-millisecond latency for read/write operations with automatic scaling to handle millions of requests per second. Which database should be used?",
+    "question": "An application requires single-digit millisecond latency for read/write operations with automatic scaling to handle millions of requests per second. Which database should be used?",
     "options": {
       "A": "Amazon RDS",
       "B": "Amazon DynamoDB",
@@ -655,7 +655,7 @@
   },
   {
     "id": "cvkd-05-8",
-    "question": "An application requires DynamoDB but needs to support complex queries with multiple attributes. What feature should be used?",
+    "question": "A DynamoDB table uses order ID as its partition key. The application also needs to query orders by customer ID and order date. Which feature supports this access pattern?",
     "options": {
       "A": "DynamoDB Streams",
       "B": "DynamoDB Global Secondary Index (GSI)",
@@ -663,7 +663,7 @@
       "D": "DynamoDB Accelerator (DAX)"
     },
     "answer": "B",
-    "explanation": "• Global Secondary Index (GSI):\n• Query on non-primary key attributes\n• Different partition and sort keys than base table\n• Eventually consistent reads\n• Can be added after table creation\nDynamoDB Index Types:\n| Type | Keys | Projection | Creation |\n|------|------|------------|----------|\n| LSI | Same partition key | Can choose | At table creation only |\n| GSI | Different keys | Can choose | Anytime |\nGSI Use Cases:\n• Query by different attributes\n• Support multiple access patterns\n• Flexible querying",
+    "explanation": "A global secondary index can use customer ID as its partition key and order date as its sort key, allowing a Query on that access pattern.",
     "isMultiAnswer": false,
     "sourceModule": "Database",
     "keepOrder": true
@@ -715,7 +715,7 @@
   },
   {
     "id": "cvkd-05-19",
-    "question": "An Aurora database cluster needs to handle analytics queries without impacting production traffic. What should be configured?",
+    "question": "A single-Region Aurora cluster serves a transactional workload. How can the team offload read-only reporting queries from the writer instance?",
     "options": {
       "A": "Aurora Read Replicas",
       "B": "Aurora Serverless",
@@ -723,7 +723,7 @@
       "D": "RDS Read Replicas"
     },
     "answer": "A",
-    "explanation": "• Aurora Read Replicas:\n• Up to 15 replicas\n• Low replication lag (< 10ms)\n• Offload read traffic\n• Can have custom endpoints\nAurora Custom Endpoints:\n• Direct specific workloads to specific replicas\n• Example: Analytics queries to larger instances\nReader Endpoint:\n• Load balances across all read replicas\n• Automatic failover if primary fails\nAurora Auto Scaling:\n• Automatically add/remove replicas based on load",
+    "explanation": "Add an Aurora reader and direct reporting connections to the reader endpoint. The reader has its own compute capacity and shares the cluster volume.",
     "isMultiAnswer": false,
     "sourceModule": "Database",
     "keepOrder": true
@@ -781,7 +781,7 @@
   },
   {
     "id": "cvkd-06-3",
-    "question": "A company has a VPC with CIDR 10.0.0.0/16. They want to divide it into subnets. How many IP addresses are available in a /24 subnet?",
+    "question": "How many IPv4 addresses in an ordinary AWS-provided /24 VPC subnet can be assigned to resources?",
     "options": {
       "A": "128",
       "B": "256",
@@ -789,7 +789,7 @@
       "D": "254"
     },
     "answer": "C",
-    "explanation": "• /24 subnet has 256 total IP addresses (2^8)\n• AWS reserves 5 IP addresses in each subnet:\n• .0: Network address\n• .1: VPC router\n• .2: DNS server\n• .3: Future use\n• .255: Broadcast\n• Available: 256 - 5 = 251 IP addresses\nCIDR Calculations:\n• /16: 65,536 IPs (65,531 usable)\n• /24: 256 IPs (251 usable)\n• /28: 16 IPs (11 usable)",
+    "explanation": "A /24 contains 256 IPv4 addresses. AWS reserves the first four and the last address, leaving 251 assignable addresses.",
     "isMultiAnswer": false,
     "sourceModule": "Networking",
     "keepOrder": true
@@ -856,7 +856,7 @@
   },
   {
     "id": "cvkd-06-19",
-    "question": "A company wants to implement a global accelerator for their application with static IP addresses and deterministic routing. Which service should be used?",
+    "question": "A TCP application runs in two AWS Regions. Clients need fixed public IP addresses and routing to healthy regional endpoints. Which service fits?",
     "options": {
       "A": "Amazon CloudFront",
       "B": "AWS Global Accelerator",
@@ -961,7 +961,7 @@
   },
   {
     "id": "cvkd-08-43",
-    "question": "A company needs to deploy containerized workloads to on-premises servers and manage them using AWS services. Which solution should they use?",
+    "question": "A company wants its existing ECS cluster to schedule tasks on servers it owns in a data center. Which deployment option should it use?",
     "options": {
       "A": "Amazon ECS Anywhere",
       "B": "Amazon EKS Anywhere",
@@ -991,15 +991,15 @@
   },
   {
     "id": "cvkd-08-45",
-    "question": "A marketing team wants to send targeted push notifications, emails, and SMS messages to users based on their behavior in a mobile app. Which AWS service should be used?",
+    "question": "A marketing team wants to run scheduled email and SMS campaigns for groups of customers selected by profile attributes. Which AWS capability should it use?",
     "options": {
-      "A": "Amazon Pinpoint",
-      "B": "Amazon SNS",
-      "C": "AWS Amplify",
-      "D": "Amazon SQS"
+      "A": "Amazon Connect outbound campaigns",
+      "B": "Amazon SNS topics",
+      "C": "AWS Amplify Hosting",
+      "D": "Amazon SQS queues"
     },
     "answer": "A",
-    "explanation": "• Amazon Pinpoint is a multi-channel marketing and analytics service\n• Supports push, email, SMS, and in-app messaging\n• Provides segmentation, analytics, and campaign management\n• SNS is for basic notifications, not targeted campaigns\n• Amplify is for app development, not marketing\n• SQS is for queuing, not messaging users",
+    "explanation": "Amazon Connect outbound campaigns can target customer segments and coordinate outreach over email and SMS. SNS distributes published messages to subscribers.",
     "isMultiAnswer": false,
     "sourceModule": "Application Integration",
     "keepOrder": true
@@ -1066,7 +1066,7 @@
   },
   {
     "id": "cvkd-10-2",
-    "question": "A solutions architect needs to migrate 50 TB of data from an on-premises NFS server to Amazon S3. The company has a 100 Mbps internet connection. Which service is MOST appropriate?",
+    "question": "A solutions architect needs to migrate 50 TB of data from an on-premises NFS server to Amazon S3. The company has a 100 Mbps internet connection. The transfer must finish within a month. Which service is MOST appropriate?",
     "options": {
       "A": "AWS DataSync",
       "B": "AWS Snowball",
@@ -1074,7 +1074,7 @@
       "D": "AWS Transfer Family"
     },
     "answer": "B",
-    "explanation": "• 50 TB over 100 Mbps would take approximately 46 days\n• Snowball is designed for large data transfers with limited bandwidth\n• Can transfer 50-80 TB per device in about a week\n• DataSync works over network but would be too slow\n• Direct Connect is for ongoing connectivity, not one-time migration\n• Transfer Family is for SFTP/FTPS access to S3\nCalculation: 50 TB = 400,000 Gb ÷ 100 Mbps = 4,000,000 seconds ≈ 46 days",
+    "explanation": "Even at full utilization, 50 TB takes more than 46 days over 100 Mbps. A physical Snowball Edge import avoids that bandwidth limit. Device orders are available to eligible existing customers.",
     "isMultiAnswer": false,
     "sourceModule": "Migration",
     "keepOrder": true
@@ -1219,12 +1219,12 @@
     "question": "A company needs to process streaming data in real-time using SQL queries and send alerts when certain thresholds are exceeded. Which service should be used?",
     "options": {
       "A": "Amazon Athena",
-      "B": "Amazon Kinesis Data Analytics",
+      "B": "Amazon Managed Service for Apache Flink",
       "C": "Amazon Kinesis Data Firehose",
       "D": "AWS Glue"
     },
     "answer": "B",
-    "explanation": "• Kinesis Data Analytics processes streaming data with SQL\n• Real-time analytics on streaming data\n• Can send results to Lambda for alerts\n• Athena queries static data in S3\n• Firehose loads data but doesn't analyze\n• Glue is for ETL jobs",
+    "explanation": "A managed Flink application can run continuous SQL queries over event-time windows and emit matching results to a downstream alerting destination.",
     "isMultiAnswer": false,
     "sourceModule": "Analytics",
     "keepOrder": true
@@ -1261,7 +1261,7 @@
   },
   {
     "id": "cvkd-11-10",
-    "question": "A Kinesis Data Stream has 4 shards. Producers are writing 5,000 records per second. What is the likely issue and solution?",
+    "question": "A provisioned Kinesis stream has four shards. Producers submit 5,000 small, unaggregated records per second, evenly distributed. Which change addresses sustained write throttling?",
     "options": {
       "A": "Shards are over capacity; add more shards",
       "B": "Retention period is too short; increase it",
@@ -1269,7 +1269,7 @@
       "D": "Use Kinesis Data Firehose instead"
     },
     "answer": "A",
-    "explanation": "• Each shard supports 1,000 records/sec write capacity\n• 4 shards = 4,000 records/sec capacity\n• 5,000 records/sec exceeds capacity\n• Need at least 5 shards (or use on-demand mode)\n• Will receive ProvisionedThroughputExceededException\n• Retention doesn't affect write capacity\n• Firehose is for different use cases\nCalculation: 4 shards × 1,000 records/sec = 4,000 records/sec < 5,000 needed",
+    "explanation": "Each shard accepts up to 1,000 Kinesis records per second for sustained writes. Four shards cannot sustain this workload even with evenly distributed partition keys.",
     "isMultiAnswer": false,
     "sourceModule": "Analytics",
     "keepOrder": true
@@ -1321,7 +1321,7 @@
   },
   {
     "id": "cvkd-11-16",
-    "question": "An analytics application queries data in S3 using Athena. The queries are running slowly despite optimizations. The data is already in Parquet format and partitioned. What else can improve performance?",
+    "question": "Athena queries a partitioned Parquet dataset in S3. Each partition contains thousands of 1 MB files. Which change is most likely to improve query performance?",
     "options": {
       "A": "Optimize file sizes to 128 MB - 1 GB per file",
       "B": "Switch to CSV format",
@@ -1339,12 +1339,12 @@
     "question": "A company needs to load VPC Flow Logs into Amazon S3 for analysis with Athena. The solution should be fully managed with minimal setup. What should be configured?",
     "options": {
       "A": "Use Kinesis Data Streams with Lambda",
-      "B": "Use Kinesis Data Firehose as the Flow Logs destination",
+      "B": "Select Amazon S3 as the flow log destination",
       "C": "Use CloudWatch Logs with manual export",
       "D": "Use custom EC2 instances to collect logs"
     },
     "answer": "B",
-    "explanation": "• VPC Flow Logs can deliver directly to Kinesis Data Firehose\n• Firehose automatically loads to S3\n• Fully managed, no code required\n• Can compress and partition data\n• Manual export isn't automated\n• Data Streams requires consumer application\n• EC2 instances add operational overhead",
+    "explanation": "VPC Flow Logs can publish directly to an S3 bucket that Athena queries. A Firehose delivery stream is optional when additional delivery processing is needed.",
     "isMultiAnswer": false,
     "sourceModule": "Analytics",
     "keepOrder": true
@@ -1426,7 +1426,7 @@
   },
   {
     "id": "cvkd-12-8",
-    "question": "An application requires sub-millisecond latency for database queries. The data is accessed in a key-value pattern. Which database solution should be used?",
+    "question": "A DynamoDB application repeatedly reads the same items and accepts eventually consistent results. Which option can provide sub-millisecond reads?",
     "options": {
       "A": "Amazon RDS with read replicas",
       "B": "DynamoDB with DAX (DynamoDB Accelerator)",
@@ -1434,7 +1434,7 @@
       "D": "Amazon Redshift"
     },
     "answer": "B",
-    "explanation": "• DAX provides microsecond latency for DynamoDB\n• In-memory cache specifically for DynamoDB\n• Key-value access pattern is perfect for DynamoDB\n• Meets sub-millisecond requirement\n• RDS/Aurora have millisecond latency\n• Redshift is for analytics, not operational workloads",
+    "explanation": "DAX can return cached results in microseconds. Cache misses and strongly consistent reads go to the underlying table.",
     "isMultiAnswer": false,
     "sourceModule": "Architecture Patterns",
     "keepOrder": true
@@ -1486,7 +1486,7 @@
   },
   {
     "id": "cvkd-12-17",
-    "question": "An application uses CloudFront, ALB, EC2, and RDS. Users in a specific region experience slow performance. What is the MOST likely cause and solution?",
+    "question": "Users far from the application Region report slow dynamic requests. Traces show that most time is spent on the network round trip to the origin. Server processing time is low. What should the team do?",
     "options": {
       "A": "Increase EC2 instance size",
       "B": "Deploy application stack in the user's region with Route 53 latency-based routing",
@@ -1556,7 +1556,7 @@
     "answer": "B",
     "isMultiAnswer": false,
     "keepOrder": true,
-    "explanation": "",
+    "explanation": "Shipping a loaded device avoids sending the dataset over the site uplink. Snowball Edge device orders are available to eligible existing customers.",
     "source": "Iamrushabhshahh/aws-saa-c03-practice-questions"
   },
   {
@@ -1711,17 +1711,17 @@
   },
   {
     "id": "rush-047",
-    "question": "A company needs guaranteed Amazon EC2 capacity in three specific Availability Zones in a specific AWS Region for an upcoming event that will last 1 week. What should the company do to guarantee the EC2 capacity?",
+    "question": "A company needs guaranteed Amazon EC2 capacity in three specific Availability Zones in a specific AWS Region without a long-term commitment for an upcoming event that will last 1 week. What should the company do to guarantee the EC2 capacity?",
     "options": {
       "A": "Purchase Reserved Instances that specify the Region needed.",
       "B": "Create an On-Demand Capacity Reservation that specifies the Region needed.",
       "C": "Purchase Reserved Instances that specify the Region and three Availability Zones needed.",
-      "D": "Create an On-Demand Capacity Reservation that specifies the Region and three Availability Zones needed."
+      "D": "Create a separate On-Demand Capacity Reservation in each required Availability Zone."
     },
     "answer": "D",
     "isMultiAnswer": false,
     "keepOrder": true,
-    "explanation": "An On-Demand Capacity Reservation is a type of Amazon EC2 reservation that enables you to create and manage reserved capacity on Amazon EC2. With an On-Demand Capacity Reservation, you can specify the Region and Availability Zones where you want to reserve capacity, and the number of EC2 instances you want to reserve. This allows you to guarantee capacity in specific Availability Zones in a specific Region.",
+    "explanation": "Each Capacity Reservation reserves matching EC2 capacity in one AZ. Create three and cancel them after the event.",
     "source": "Iamrushabhshahh/aws-saa-c03-practice-questions"
   },
   {
@@ -2015,17 +2015,17 @@
   },
   {
     "id": "rush-107",
-    "question": "A bicycle sharing company is developing a multi-tier architecture to track the location of its bicycles during peak operating hours. The company wants to use these data points in its existing analytics platform. A solutions architect must determine the most viable multi-tier option to support this architecture. The data points must be accessible from the REST API. Which action meets these requirements for storing and retrieving location data?",
+    "question": "A bicycle sharing company needs a REST API to store bicycle locations and retrieve the latest location by bicycle ID. Which architecture meets the requirement?",
     "options": {
-      "A": "Use Amazon Athena with Amazon S3.",
-      "B": "Use Amazon API Gateway with AWS Lambda.",
-      "C": "Use Amazon QuickSight with Amazon Redshift.",
-      "D": "Use Amazon API Gateway with Amazon Kinesis Data Analytics."
+      "A": "Query location files in S3 with Athena.",
+      "B": "Invoke Lambda through API Gateway to read and write DynamoDB items.",
+      "C": "Load location events into Redshift and query them through QuickSight.",
+      "D": "Send API Gateway requests to a streaming analytics application."
     },
-    "answer": "D",
+    "answer": "B",
     "isMultiAnswer": false,
     "keepOrder": true,
-    "explanation": "",
+    "explanation": "API Gateway exposes the endpoints. Lambda writes location updates and reads the latest item by bicycle ID from DynamoDB.",
     "source": "Iamrushabhshahh/aws-saa-c03-practice-questions"
   },
   {
@@ -2059,7 +2059,7 @@
     "answer": "C",
     "isMultiAnswer": false,
     "keepOrder": true,
-    "explanation": "",
+    "explanation": "Shipping a loaded device avoids sending the dataset over the site uplink. Snowball Edge device orders are available to eligible existing customers.",
     "source": "Iamrushabhshahh/aws-saa-c03-practice-questions"
   },
   {
@@ -2364,14 +2364,14 @@
     "question": "A company is developing a marketing communications service that targets mobile app users. The company needs to send confirmation messages with Short Message Service (SMS) to its users. The users must be able to reply to the SMS messages. The company must store the responses for a year for analysis. What should a solutions architect do to meet these requirements?",
     "options": {
       "A": "Create an Amazon Connect contact flow to send the SMS messages. Use AWS Lambda to process the responses.",
-      "B": "Build an Amazon Pinpoint journey. Configure Amazon Pinpoint to send events to an Amazon Kinesis data stream for analysis and archiving.",
+      "B": "Send two-way SMS with AWS End User Messaging. Route replies through SNS to a Lambda function that archives them in S3.",
       "C": "Use Amazon Simple Queue Service (Amazon SQS) to distribute the SMS messages. Use AWS Lambda to process the responses.",
       "D": "Create an Amazon Simple Notification Service (Amazon SNS) FIFO topic. Subscribe an Amazon Kinesis data stream to the SNS topic for analysis and archiving."
     },
     "answer": "B",
     "isMultiAnswer": false,
     "keepOrder": true,
-    "explanation": "Amazon Pinpoint is a fully managed service for sending messages to mobile app users. With Amazon Pinpoint journeys, you can create multi-step campaigns to engage with users. By configuring Amazon Pinpoint to send events to an Amazon Kinesis data stream, you can capture the responses for further analysis and archiving. This solution provides a comprehensive approach to managing SMS messages and their responses in a scalable and efficient manner.",
+    "explanation": "A two-way-enabled number publishes incoming message bodies to the configured SNS topic. A subscribed function can retain those replies in S3 for one year.",
     "source": "Iamrushabhshahh/aws-saa-c03-practice-questions"
   },
   {
@@ -2622,12 +2622,12 @@
       "A": "Create an Amazon Kinesis data stream to store the data in Amazon S3. Create an Amazon Kinesis Data Analytics application to analyze the data. Invoke an AWS Lambda function to send the data to the Kinesis Data Analytics application.",
       "B": "Create an Amazon Kinesis data stream to store the data in Amazon S3. Create an Amazon EMR cluster to analyze the data. Invoke an AWS Lambda function to send the data to the EMR cluster.",
       "C": "Create an Amazon Kinesis Data Firehose delivery stream to store the data in Amazon S3. Create an Amazon EMR cluster to analyze the data.",
-      "D": "Create an Amazon Kinesis Data Firehose delivery stream to store the data in Amazon S3. Create an Amazon Kinesis Data Analytics application to analyze the data."
+      "D": "Ingest events in encrypted Kinesis Data Streams. Use managed Flink for analytics and Amazon Data Firehose for Parquet delivery to encrypted S3 storage."
     },
     "answer": "D",
     "isMultiAnswer": false,
     "keepOrder": true,
-    "explanation": "",
+    "explanation": "Flink and Firehose can consume the same Kinesis stream independently. Firehose can use a Glue schema to convert JSON records to Parquet before delivery to S3.",
     "source": "Iamrushabhshahh/aws-saa-c03-practice-questions"
   },
   {
@@ -2739,10 +2739,10 @@
     "id": "rush-292",
     "question": "A company is preparing a new data platform that will ingest real-time streaming data from multiple sources. The company needs to transform the data before writing the data to Amazon S3. The company needs the ability to use SQL to query the transformed data. Which solutions will meet these requirements? (Choose two.)",
     "options": {
-      "A": "Use Amazon Kinesis Data Streams to stream the data. Use Amazon Kinesis Data Analytics to transform the data. Use Amazon Kinesis Data Firehose to write the data to Amazon S3. Use Amazon Athena to query the transformed data from Amazon S3.",
+      "A": "Use Amazon Kinesis Data Streams to stream the data. Use Amazon Managed Service for Apache Flink to transform the data. Use Amazon Kinesis Data Firehose to write the data to Amazon S3. Use Amazon Athena to query the transformed data from Amazon S3.",
       "B": "Use Amazon Managed Streaming for Apache Kafka (Amazon MSK) to stream the data. Use AWS Glue to transform the data and to write the data to Amazon S3. Use Amazon Athena to query the transformed data from Amazon S3.",
       "C": "Use AWS Database Migration Service (AWS DMS) to ingest the data. Use Amazon EMR to transform the data and to write the data to Amazon S3. Use Amazon Athena to query the transformed data from Amazon S3.",
-      "D": "Use Amazon Managed Streaming for Apache Kafka (Amazon MSK) to stream the data. Use Amazon Kinesis Data Analytics to transform the data and to write the data to Amazon S3. Use the Amazon RDS query editor to query the transformed data from Amazon S3.",
+      "D": "Use Amazon Managed Streaming for Apache Kafka (Amazon MSK) to stream the data. Use Amazon Managed Service for Apache Flink to transform the data and to write the data to Amazon S3. Use the Amazon RDS query editor to query the transformed data from Amazon S3.",
       "E": "Use Amazon Kinesis Data Streams to stream the data. Use AWS Glue to transform the data. Use Amazon Kinesis Data Firehose to write the data to Amazon S3. Use the Amazon RDS query editor to query the transformed data from Amazon S3."
     },
     "answer": [
@@ -2751,7 +2751,7 @@
     ],
     "isMultiAnswer": true,
     "keepOrder": true,
-    "explanation": "Use Amazon Kinesis Data Streams to stream the data.\nUse Amazon Kinesis Data Analytics to transform the data.\nUse Amazon Kinesis Data Firehose to write the data to Amazon S3.\nUse Amazon Athena to query the transformed data from Amazon S3.\nThis option uses the Kinesis suite for streaming, analytics, and Firehose for writing to S3, with Athena for querying.\n\nUse Amazon Managed Streaming for Apache Kafka (Amazon MSK) to stream the data.\nUse AWS Glue to transform the data and write the data to Amazon S3.\nUse Amazon Athena to query the transformed data from Amazon S3.\nThis option leverages Amazon MSK for streaming, AWS Glue for transformation, and Athena for querying, providing a comprehensive solution.",
+    "explanation": "A Flink application can transform Kinesis records for delivery through Firehose to S3. A Glue streaming job can also transform MSK records and write to S3. Athena queries the resulting S3 data in either design.",
     "source": "Iamrushabhshahh/aws-saa-c03-practice-questions"
   },
   {
@@ -2920,7 +2920,7 @@
     "answer": "A",
     "isMultiAnswer": false,
     "keepOrder": true,
-    "explanation": "AWS Snowball is a physical data transport solution that helps customers transfer large amounts of data into and out of AWS. It addresses challenges associated with large-scale data transfers, particularly when network constraints, transfer times, or security concerns make online data transfer less practical.",
+    "explanation": "AWS Snowball is a physical data transport solution that helps customers transfer large amounts of data into and out of AWS. It addresses challenges associated with large-scale data transfers, particularly when network constraints, transfer times, or security concerns make online data transfer less practical.\n\nSnowball Edge device orders are available to eligible existing customers.",
     "source": "Iamrushabhshahh/aws-saa-c03-practice-questions"
   },
   {
@@ -3467,8 +3467,8 @@
       "A": "Use Amazon Comprehend to translate the audio recordings into English.",
       "B": "Use Amazon Lex to create the written sentiment analysis reports.",
       "C": "Use Amazon Polly to convert the audio recordings into text.",
-      "D": "Use Amazon Transcribe to convert the audio recordings in any language into text.",
-      "E": "Use Amazon Translate to translate text in any language to English.",
+      "D": "Use Amazon Transcribe to transcribe recordings in the supported call languages.",
+      "E": "Use Amazon Translate to translate the resulting transcripts into English.",
       "F": "Use Amazon Comprehend to create the sentiment analysis reports."
     },
     "answer": [
@@ -3478,7 +3478,7 @@
     ],
     "isMultiAnswer": true,
     "keepOrder": true,
-    "explanation": "Use Amazon Transcribe to Convert Audio Recordings into Text:\n\nAmazon Transcribe is a service that converts speech into text. Use it to transcribe the customer service call recordings into text.\nUse Amazon Translate to Translate Text into English:\n\nAmazon Translate is a service that provides language translation. After transcribing the call recordings into text, use Amazon Translate to translate the text into English.\nUse Amazon Comprehend to Create Sentiment Analysis Reports:\n\nAmazon Comprehend can be used for sentiment analysis, which involves determining the sentiment or emotion expressed in the text. After translating the text into English, use Amazon Comprehend to analyze the sentiment and create sentiment analysis reports.",
+    "explanation": "Transcribe produces text for supported source languages. Translate converts non-English transcripts into English, and Comprehend detects sentiment in the resulting text.",
     "source": "Iamrushabhshahh/aws-saa-c03-practice-questions"
   },
   {
@@ -3502,17 +3502,17 @@
   },
   {
     "id": "rush-501",
-    "question": "A company wants to ingest customer payment data into the company's data lake in Amazon S3. The company receives payment data every minute on average. The company wants to analyze the payment data in real time. Then the company wants to ingest the data into the data lake. Which solution will meet these requirements with the MOST operational efficiency?",
+    "question": "A company wants to ingest customer payment data into the company's data lake in Amazon S3. The company receives payment data every minute on average. The company wants to analyze the payment data in near real time. Then the company wants to ingest the data into the data lake. Which solution will meet these requirements with the MOST operational efficiency?",
     "options": {
-      "A": "Use Amazon Kinesis Data Streams to ingest data. Use AWS Lambda to analyze the data in real time.",
-      "B": "Use AWS Glue to ingest data. Use Amazon Kinesis Data Analytics to analyze the data in real time.",
-      "C": "Use Amazon Kinesis Data Firehose to ingest data. Use Amazon Kinesis Data Analytics to analyze the data in real time.",
-      "D": "Use Amazon API Gateway to ingest data. Use AWS Lambda to analyze the data in real time."
+      "A": "Consume a Kinesis stream with Lambda and manage S3 writes in the function.",
+      "B": "Run a scheduled Glue batch job and write its results to S3.",
+      "C": "Use a Firehose delivery stream with Lambda processing and an S3 destination.",
+      "D": "Invoke Lambda from API Gateway and manage S3 writes in the function."
     },
     "answer": "C",
     "isMultiAnswer": false,
     "keepOrder": true,
-    "explanation": "Amazon Kinesis Data Firehose:\n\nIt is a fully managed service that can reliably load streaming data into data lakes, data stores, and analytics tools.\nIt can automatically scale to handle varying data throughput.\nIt simplifies the data delivery process, making it easy to ingest data into Amazon S3.\n\nAmazon Kinesis Data Analytics:\n\nIt enables you to analyze streaming data in real-time with SQL queries.\nIt integrates seamlessly with other AWS services, including Kinesis Data Firehose.\nIt provides the capability to perform real-time analytics on the streaming data before storing it in Amazon S3.",
+    "explanation": "Firehose invokes the processor on buffered records before delivering the returned records to S3. It manages delivery buffering and retries, reducing custom ingestion code.",
     "source": "Iamrushabhshahh/aws-saa-c03-practice-questions"
   },
   {
@@ -3690,17 +3690,17 @@
   },
   {
     "id": "rush-540",
-    "question": "A company has an on-premises server that uses an Oracle database to process and store customer information. The company wants to use an AWS database service to achieve higher availability and to improve application performance. The company also wants to offload reporting from its primary database system. Which solution will meet these requirements in the MOST operationally efficient way?",
+    "question": "A company has an on-premises server that uses an Oracle database to process and store customer information. The application must remain on Oracle Enterprise Edition and the company has Active Data Guard licenses. The company wants to use an AWS database service to achieve higher availability and to improve application performance. The company also wants to offload reporting from its primary database system. Which solution will meet these requirements in the MOST operationally efficient way?",
     "options": {
       "A": "Use AWS Database Migration Service (AWS DMS) to create an Amazon RDS DB instance in multiple AWS Regions. Point the reporting functions toward a separate DB instance from the primary DB instance.",
       "B": "Use Amazon RDS in a Single-AZ deployment to create an Oracle database. Create a read replica in the same zone as the primary DB instance. Direct the reporting functions to the read replica.",
       "C": "Use Amazon RDS deployed in a Multi-AZ cluster deployment to create an Oracle database. Direct the reporting functions to use the reader instance in the cluster deployment.",
-      "D": "Use Amazon RDS deployed in a Multi-AZ instance deployment to create an Amazon Aurora database. Direct the reporting functions to the reader instances."
+      "D": "Deploy RDS for Oracle Multi-AZ and direct reporting to a separate read-only replica."
     },
     "answer": "D",
     "isMultiAnswer": false,
     "keepOrder": true,
-    "explanation": "Deploying Amazon RDS in a Multi-AZ instance deployment ensures high availability by replicating the primary database instance in a different Availability Zone (AZ). This provides automatic failover in case of a hardware failure or maintenance event.",
+    "explanation": "The Multi-AZ standby provides failover. A separate read-only Oracle replica serves reports using Active Data Guard. The standby of a Multi-AZ DB instance does not serve application queries.",
     "source": "Iamrushabhshahh/aws-saa-c03-practice-questions"
   },
   {
@@ -4019,7 +4019,7 @@
     "answer": "D",
     "isMultiAnswer": false,
     "keepOrder": true,
-    "explanation": "With only a 500 Mbps uplink bandwidth shared among other on-premises applications, transferring 10 PB of data over the internet would be impractical and time-consuming. AWS Snowball provides a physical device that can be shipped to the company to facilitate faster initial data transfer.",
+    "explanation": "With only a 500 Mbps uplink bandwidth shared among other on-premises applications, transferring 10 PB of data over the internet would be impractical and time-consuming. AWS Snowball provides a physical device that can be shipped to the company to facilitate faster initial data transfer.\n\nSnowball Edge device orders are available to eligible existing customers.",
     "source": "Iamrushabhshahh/aws-saa-c03-practice-questions"
   },
   {
@@ -4210,7 +4210,7 @@
     "id": "rush-650",
     "question": "A company wants to migrate its on-premises Microsoft SQL Server Enterprise edition database to AWS. The company's online application uses the database to process transactions. The data analysis team uses the same production database to run reports for analytical processing. The company wants to reduce operational overhead by moving to managed services wherever possible. Which solution will meet these requirements with the LEAST operational overhead?",
     "options": {
-      "A": "Migrate to Amazon RDS for Microsoft SOL Server. Use read replicas for reporting purposes",
+      "A": "Migrate to Amazon RDS for Microsoft SQL Server. Use read replicas for reporting purposes",
       "B": "Migrate to Microsoft SQL Server on Amazon EC2. Use Always On read replicas for reporting purposes",
       "C": "Migrate to Amazon DynamoDB. Use DynamoDB on-demand replicas for reporting purposes",
       "D": "Migrate to Amazon Aurora MySQL. Use Aurora read replicas for reporting purposes"

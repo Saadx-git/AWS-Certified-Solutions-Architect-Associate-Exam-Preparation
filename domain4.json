@@ -14,7 +14,7 @@
   },
   {
     "id": "saa-d4-002",
-    "question": "Which AWS service helps identify underutilized resources and provides cost optimization recommendations?",
+    "question": "A team wants to review underused resources alongside security and fault tolerance checks. Which service provides that view?",
     "options": {
       "A": "AWS Budgets",
       "B": "AWS Trusted Advisor",
@@ -22,7 +22,7 @@
       "D": "AWS Pricing Calculator"
     },
     "answer": "B",
-    "explanation": "Trusted Advisor inspects your AWS environment and provides recommendations for cost optimization, security, performance, and fault tolerance. Cost Explorer visualizes costs. Budgets sets alerts. Pricing Calculator estimates costs.",
+    "explanation": "Trusted Advisor groups resource checks into categories including cost optimization, security, and fault tolerance. Cost Explorer also provides EC2 rightsizing recommendations.",
     "isMultiAnswer": false
   },
   {
@@ -201,7 +201,7 @@
   },
   {
     "id": "cvkd-04-14",
-    "question": "A company wants to move infrequently accessed EBS snapshots to cheaper storage automatically. What feature should be used?",
+    "question": "A team keeps monthly EBS snapshots for several years and can wait days for a restore. Which storage tier should it use for those snapshots?",
     "options": {
       "A": "S3 Lifecycle Policies",
       "B": "EBS Snapshot Archive",
@@ -209,14 +209,14 @@
       "D": "Amazon Glacier"
     },
     "answer": "B",
-    "explanation": "• EBS Snapshot Archive tier:\n• 75% cheaper than standard snapshots\n• For snapshots stored 90+ days\n• Restore time: 24-72 hours\n• Minimum 90-day storage\nEBS Snapshot Management:\n• Standard: Fast restore (minutes), higher cost\n• Archive: Cheaper, slower restore (24-72 hrs)\n• Automatic archival with lifecycle policies\nEBS Snapshot Features:\n• Incremental backups (only changed blocks)\n• Stored in S3 (managed by AWS)\n• Cross-region copy available\n• Fast Snapshot Restore (FSR) for instant recovery\nUse Cases:\n• Standard: Frequent restores, DR\n• Archive: Compliance, long-term retention",
+    "explanation": "EBS Snapshots Archive suits long-lived backups with infrequent restores. A qualifying Amazon Data Lifecycle Manager snapshot policy can schedule archival.",
     "isMultiAnswer": false,
     "sourceModule": "Storage",
     "keepOrder": true
   },
   {
     "id": "cvkd-04-20",
-    "question": "A company has data in S3 Standard storage. Objects accessed within 30 days should remain in Standard, but older objects should move to S3 Glacier. How can this be automated?",
+    "question": "Logs are stored in S3 Standard for their first 30 days. After that they must move to S3 Glacier Flexible Retrieval. Which feature automates this transition?",
     "options": {
       "A": "S3 Intelligent-Tiering",
       "B": "S3 Lifecycle Policies",
@@ -224,7 +224,7 @@
       "D": "Manual migration"
     },
     "answer": "B",
-    "explanation": "• S3 Lifecycle Policies automate transitions and expiration\n• Rule-based transitions between storage classes\n• Can filter by prefix or tags\n• No code required\nLifecycle Policy Example:\nLifecycle Actions:\n• Transition: Move to different storage class\n• Expiration: Delete objects\n• NoncurrentVersionTransition: Transition previous versions\n• NoncurrentVersionExpiration: Delete previous versions\n• AbortIncompleteMultipartUpload: Clean up incomplete uploads\nTransition Rules:\n• Standard → Standard-IA (30 days min)\n• Standard → Glacier (0 days min)\n• Can't transition backwards (Glacier → Standard)",
+    "explanation": "Configure an S3 Lifecycle transition based on days since object creation. Reading an object does not reset its age.",
     "isMultiAnswer": false,
     "sourceModule": "Storage",
     "keepOrder": true
@@ -246,7 +246,7 @@
   },
   {
     "id": "cvkd-05-16",
-    "question": "A DynamoDB table experiences variable traffic patterns throughout the day. What capacity mode should be used to optimize costs?",
+    "question": "A DynamoDB table is idle most days and gets short, unpredictable bursts of traffic. The team wants to pay per request. Which capacity mode fits?",
     "options": {
       "A": "Provisioned Capacity",
       "B": "On-Demand Capacity",
@@ -254,7 +254,7 @@
       "D": "Auto Scaling"
     },
     "answer": "B",
-    "explanation": "• On-Demand Capacity:\n• Pay per request\n• No capacity planning\n• Scales automatically\n• Ideal for unpredictable/variable workloads\nCapacity Modes Comparison:\n| Mode | Best For | Pricing | Scaling |\n|------|----------|---------|---------|\n| On-Demand | Variable traffic | Per request | Automatic |\n| Provisioned | Predictable traffic | Per hour (RCU/WCU) | Manual or Auto Scaling |\nWhen to Use:\n• On-Demand: New tables, unpredictable, spiky traffic\n• Provisioned: Predictable, steady traffic, cost optimization\nCost: On-Demand can be more expensive for consistent workloads\nCan switch between modes once per 24 hours",
+    "explanation": "On-demand mode charges for reads and writes without reserving throughput between bursts. Provisioned capacity can be economical for sustained utilization.",
     "isMultiAnswer": false,
     "sourceModule": "Database",
     "keepOrder": true
@@ -276,7 +276,7 @@
   },
   {
     "id": "cvkd-09-10",
-    "question": "A company needs to store CloudWatch Logs for 10 years to meet compliance requirements. What is the MOST cost-effective approach?",
+    "question": "A company needs to store CloudWatch Logs for 10 years to meet compliance requirements. The archive is rarely read, and restores may take two days. What is the MOST cost-effective approach?",
     "options": {
       "A": "Keep logs in CloudWatch Logs with 10-year retention",
       "B": "Export logs to S3, then transition to S3 Glacier Deep Archive",
@@ -291,15 +291,15 @@
   },
   {
     "id": "cvkd-10-12",
-    "question": "A company has 500 TB of data to migrate from on-premises to AWS. The internet connection is 1 Gbps, but business requirements prohibit using the full bandwidth. Which solution is MOST cost-effective?",
+    "question": "A company with an existing Snowball Edge fleet must move 500 TB to S3 in one month. Its 1 Gbps uplink is shared with production. Which transfer method meets the deadline without a network upgrade?",
     "options": {
       "A": "Use AWS DataSync with bandwidth throttling",
-      "B": "Order multiple AWS Snowball devices",
+      "B": "Transfer the data on its Snowball Edge devices",
       "C": "Upgrade internet connection to 10 Gbps",
       "D": "Use AWS Direct Connect with 10 Gbps connection"
     },
     "answer": "B",
-    "explanation": "• 500 TB is very large, Snowball is designed for this\n• Even with 1 Gbps, transfer would take months\n• Can't use full bandwidth due to business requirements\n• Snowball is faster and more cost-effective for large migrations\n• DataSync with throttling would be too slow\n• Upgrading connection is expensive\n• Direct Connect requires time to provision",
+    "explanation": "Even continuous use of the full 1 Gbps link would take more than 46 days for 500 TB. An eligible existing customer can use multiple Snowball Edge devices in parallel.",
     "isMultiAnswer": false,
     "sourceModule": "Migration",
     "keepOrder": true
@@ -351,7 +351,7 @@
   },
   {
     "id": "cvkd-11-14",
-    "question": "A company collects application logs in CloudWatch Logs and wants to analyze them using SQL queries. What is the MOST cost-effective solution?",
+    "question": "A company is moving historical application logs from CloudWatch Logs to S3 for long-term retention. Analysts need to run occasional SQL queries on the archive. Which approach has the lowest operational overhead?",
     "options": {
       "A": "Keep logs in CloudWatch and use Logs Insights",
       "B": "Export logs to S3 and query with Athena",
@@ -359,22 +359,22 @@
       "D": "Load logs into Redshift"
     },
     "answer": "B",
-    "explanation": "• CloudWatch Logs storage is expensive for long-term retention\n• Export to S3 significantly reduces storage costs\n• Athena queries S3 data with SQL ($5/TB scanned)\n• Most cost-effective for infrequent analysis\n• Logs Insights is good for recent logs\n• Kinesis adds streaming costs\n• Redshift requires cluster costs",
+    "explanation": "Athena queries the archived objects in S3 without a persistent database or cluster. CloudWatch Logs Insights also supports SQL for logs held in CloudWatch.",
     "isMultiAnswer": false,
     "sourceModule": "Analytics",
     "keepOrder": true
   },
   {
     "id": "cvkd-11-20",
-    "question": "An Athena workgroup is configured with a data usage control of 1 TB per day. A user's query would scan 1.5 TB of data. What happens?",
+    "question": "An Athena workgroup sets a 1 TB per-query scan limit. A query would need to scan 1.5 TB to produce its result. What happens?",
     "options": {
       "A": "The query runs and scans 1.5 TB",
-      "B": "The query is rejected",
-      "C": "The query runs but only scans 1 TB",
+      "B": "Athena cancels the query when the scan exceeds the limit",
+      "C": "Athena returns a partial result covering the first 1 TB",
       "D": "The user receives a warning but query proceeds"
     },
     "answer": "B",
-    "explanation": "• Workgroup data usage controls enforce limits\n• Queries exceeding the limit are rejected\n• Prevents cost overruns\n• User must optimize query or request limit increase\n• Query doesn't partially execute\n• Hard enforcement, not just a warning",
+    "explanation": "Athena cancels a running query when its scan exceeds the per-query limit. Scanned data can still incur charges. Workgroup-wide daily thresholds can trigger notifications.",
     "isMultiAnswer": false,
     "sourceModule": "Analytics",
     "keepOrder": true
@@ -396,15 +396,15 @@
   },
   {
     "id": "cvkd-12-20",
-    "question": "A company wants to optimize costs for a development environment that runs Monday-Friday, 9 AM-6 PM. The environment uses EC2, RDS, and NAT Gateway. What should be done?",
+    "question": "A company wants to optimize costs for a development environment that runs Monday-Friday, 9 AM-6 PM. The environment uses EC2 instances and a stoppable RDS DB instance. What should be done?",
     "options": {
       "A": "Use Reserved Instances",
-      "B": "Use Instance Scheduler to start/stop resources outside business hours",
+      "B": "Schedule EC2 and RDS around business hours",
       "C": "Migrate to Serverless",
       "D": "Use Spot Instances"
     },
     "answer": "B",
-    "explanation": "• Instance Scheduler automatically starts/stops resources on schedule\n• Saves costs during nights and weekends (65% of week)\n• Works with EC2 and RDS\n• Reserved Instances require 1-3 year commitment, doesn't stop resources\n• Serverless may not support all workloads\n• Spot Instances can be interrupted during work hours\n• Scheduled stop/start is most cost-effective for dev environments",
+    "explanation": "Scheduling EC2 and RDS around the development workday reduces billed running hours. Persistent storage continues to incur charges.",
     "isMultiAnswer": false,
     "sourceModule": "Architecture Patterns",
     "keepOrder": true
@@ -561,15 +561,15 @@
   },
   {
     "id": "cvkd-13-11",
-    "question": "An RDS database runs continuously but only needs Multi-AZ during business hours for high availability. How can costs be optimized?",
+    "question": "A test RDS DB instance runs continuously in a Multi-AZ deployment. The team now accepts downtime during an Availability Zone outage. Which change reduces recurring costs while keeping the database online for tests?",
     "options": {
-      "A": "This is not possible; Multi-AZ cannot be toggled",
-      "B": "Disable Multi-AZ outside business hours, re-enable during business hours",
-      "C": "Use Aurora Serverless",
-      "D": "Use read replicas instead of Multi-AZ"
+      "A": "Retain Multi-AZ and shorten backup retention",
+      "B": "Modify the deployment to Single-AZ",
+      "C": "Increase the standby instance size",
+      "D": "Add a read replica in the same AZ"
     },
     "answer": "B",
-    "explanation": "• Multi-AZ can be enabled/disabled (causes brief downtime)\n• For non-production databases, can disable outside business hours\n• Reduces costs by ~50% when disabled\n• Can be scripted/automated with Lambda\n• Aurora Serverless has different use case\n• Read replicas don't provide automatic failover\nNote: This is only suitable for non-production workloads",
+    "explanation": "Modifying the deployment to Single-AZ removes the standby and its recurring cost. Schedule the change during a maintenance window and account for any interruption.",
     "isMultiAnswer": false,
     "sourceModule": "Cost Optimization",
     "keepOrder": true
@@ -594,12 +594,12 @@
     "question": "A Lambda function is configured with 3008 MB memory but only uses 512 MB. The function runs 10 million times per month. What should be done to optimize costs?",
     "options": {
       "A": "Increase memory to 10 GB",
-      "B": "Reduce memory allocation to 512 MB",
+      "B": "Benchmark lower memory settings",
       "C": "Switch to EC2",
       "D": "Keep current configuration"
     },
     "answer": "B",
-    "explanation": "• Lambda charges based on GB-seconds (memory × duration)\n• Allocating 3008 MB when only 512 MB is used wastes money\n• Reducing to 512 MB reduces costs ~6x\n• Right-sizing memory is critical for Lambda cost optimization\n• Increasing memory increases costs\n• EC2 adds operational overhead\n• Current configuration is wasteful\nCalculation: 3008 MB vs 512 MB = 5.86x cost reduction",
+    "explanation": "Memory allocation also controls available CPU. Benchmark representative invocations at lower memory sizes and compare duration, cost and error rates before changing production.",
     "isMultiAnswer": false,
     "sourceModule": "Cost Optimization",
     "keepOrder": true
@@ -696,15 +696,15 @@
   },
   {
     "id": "cvkd-13-20",
-    "question": "A company runs a web application with unpredictable traffic that can spike 10x instantly. They want to minimize costs while ensuring performance. What architecture should be used?",
+    "question": "A stateless EC2 web application has a steady baseline and short periods of higher demand. It can replace interrupted instances during bursts. Which architecture can lower compute costs and scale automatically?",
     "options": {
       "A": "Fixed number of EC2 On-Demand instances",
-      "B": "EC2 Auto Scaling with target tracking + Spot Instances",
+      "B": "Auto Scaling with On-Demand and Spot capacity",
       "C": "Large Reserved Instances",
       "D": "Manual scaling with CloudWatch alarms"
     },
     "answer": "B",
-    "explanation": "• Auto Scaling automatically adjusts capacity based on demand\n• Target tracking scales based on metrics (CPU, requests, etc.)\n• Spot Instances reduce costs (up to 90%) for scale-out capacity\n• Can combine On-Demand (baseline) + Spot (spikes)\n• Fixed capacity wastes money during low traffic\n• Reserved Instances charge for capacity even if unused\n• Manual scaling is slow and error-prone",
+    "explanation": "Use a mixed-instance Auto Scaling group. On-Demand capacity covers baseline traffic, and diversified Spot capacity can reduce the cost of bursts.",
     "isMultiAnswer": false,
     "sourceModule": "Cost Optimization",
     "keepOrder": true
@@ -730,7 +730,7 @@
   },
   {
     "id": "cvkd-14-14",
-    "question": "Most cost-effective connectivity for small vendor team to VPC databases?",
+    "question": "A small vendor team works from home and needs private access from individual laptops to a database in a VPC. Which connection is the best fit?",
     "options": {
       "A": "AWS Client VPN",
       "B": "Direct Connect",
@@ -738,7 +738,7 @@
       "D": "Site-to-Site VPN to Transit Gateway"
     },
     "answer": "A",
-    "explanation": "Client VPN provides user-level auth, pay-as-you-go pricing, minimal setup.",
+    "explanation": "AWS Client VPN supports individual client connections. Site-to-Site VPN and Direct Connect connect networks.",
     "isMultiAnswer": false,
     "sourceModule": "Cost Optimization",
     "keepOrder": true
@@ -883,14 +883,14 @@
     "question": "A company stores call transcript files on a monthly basis. Users access the files randomly within 1 year of the call, but users access the files infrequently after 1 year. The company wants to optimize its solution by giving users the ability to query and retrieve files that are less than 1-year- old as quickly as possible. A delay in retrieving older files is acceptable. Which solution will meet these requirements MOST cost-effectively?",
     "options": {
       "A": "Store individual files with tags in Amazon S3 Glacier Instant Retrieval. Query the tags to retrieve the files from S3 Glacier Instant Retrieval.",
-      "B": "Store individual files in Amazon S3 Intelligent-Tiering. Use S3 Lifecycle policies to move the files to S3 Glacier Flexible Retrieval after 1 year. Query and retrieve the files that are in Amazon S3 by using Amazon Athena. Query and retrieve the files that are in S3 Glacier by using S3 Glacier Select.",
+      "B": "Store transcripts in S3 Intelligent-Tiering and transition them to S3 Glacier Flexible Retrieval after a year. Query recent files with Athena and restore archived files before querying them.",
       "C": "Store individual files with tags in Amazon S3 Standard storage. Store search metadata for each archive in Amazon S3 Standard storage. Use S3 Lifecycle policies to move the files to S3 Glacier Instant Retrieval after 1 year. Query and retrieve the files by searching for metadata from Amazon S3.",
       "D": "Store individual files in Amazon S3 Standard storage. Use S3 Lifecycle policies to move the files to S3 Glacier Deep Archive after 1 year. Store search metadata in Amazon RDS. Query the files from Amazon RDS. Retrieve the files from S3 Glacier Deep Archive."
     },
     "answer": "B",
     "isMultiAnswer": false,
     "keepOrder": true,
-    "explanation": "S3 Intelligent-Tiering is the ideal storage class for data with unknown, changing, or unpredictable access patterns, independent of object size or retention period. You can use S3 Intelligent-Tiering as the default storage class for virtually any workload, especially data lakes, data analytics, new applications, and user-generated content.",
+    "explanation": "Athena can query recent transcripts held in accessible S3 tiers. Restore archived objects first and configure the Athena table to include restored Glacier objects when querying older transcripts.",
     "source": "Iamrushabhshahh/aws-saa-c03-practice-questions"
   },
   {
@@ -1274,7 +1274,7 @@
   },
   {
     "id": "rush-215",
-    "question": "A company has 700 TB of backup data stored in network attached storage (NAS) in its data center. This backup data need to be accessible for infrequent regulatory requests and must be retained 7 years. The company has decided to migrate this backup data from its data center to AWS. The migration must be complete within 1 month. The company has 500 Mbps of dedicated bandwidth on its public internet connection available for data transfer. What should a solutions architect do to migrate and store the data at the LOWEST cost?",
+    "question": "A company has 700 TB of backup data stored in network attached storage (NAS) in its data center. The company is an existing Snowball Edge customer. This backup data need to be accessible for infrequent regulatory requests and must be retained 7 years. The company has decided to migrate this backup data from its data center to AWS. The migration must be complete within 1 month. The company has 500 Mbps of dedicated bandwidth on its public internet connection available for data transfer. What should a solutions architect do to migrate and store the data at the LOWEST cost?",
     "options": {
       "A": "Order AWS Snowball devices to transfer the data. Use a lifecycle policy to transition the files to Amazon S3 Glacier Deep Archive.",
       "B": "Deploy a VPN connection between the data center and Amazon VPC. Use the AWS CLI to copy the data from on premises to Amazon S3 Glacier.",
@@ -1364,9 +1364,9 @@
   },
   {
     "id": "rush-245",
-    "question": "A company is launching an application on AWS. The application uses an Application Load Balancer (ALB) to direct traffic to at least two Amazon EC2 instances in a single target group. The instances are in an Auto Scaling group for each environment. The company requires a development environment and a production environment. The production environment will have periods of high traffic. Which solution will configure the development environment MOST cost-effectively?",
+    "question": "A company is launching an application on AWS. The application uses an Application Load Balancer (ALB) to direct traffic to Amazon EC2 instances in a single target group. The instances are in an Auto Scaling group for each environment. The company requires a development environment and a production environment. Production requires multiple instances. Development has light traffic and can tolerate downtime. Which solution will configure the development environment MOST cost-effectively?",
     "options": {
-      "A": "Reconfigure the target group in the development environment to have only one EC2 instance as a target.",
+      "A": "Set development minimum and desired capacity to one instance.",
       "B": "Change the ALB balancing algorithm to least outstanding requests.",
       "C": "Reduce the size of the EC2 instances in both environments.",
       "D": "Reduce the maximum number of EC2 instances in the development environment’s Auto Scaling group."
@@ -1374,7 +1374,7 @@
     "answer": "A",
     "isMultiAnswer": false,
     "keepOrder": true,
-    "explanation": "For a development environment, where high availability and scalability might not be as critical as in production, having only one EC2 instance as a target in the target group could be a cost-effective solution. This reduces the number of running instances in the development environment when compared to production.",
+    "explanation": "Reducing development minimum and desired capacity lets Auto Scaling terminate surplus instances. Target registration alone does not stop EC2 charges.",
     "source": "Iamrushabhshahh/aws-saa-c03-practice-questions"
   },
   {
@@ -1416,10 +1416,10 @@
       "C": "Implement a target tracking action triggered at a lower CPU threshold, and decrease the cooldown period.",
       "D": "Implement a scheduled action that sets the minimum and maximum capacity to 20 shortly before the office opens."
     },
-    "answer": "C",
+    "answer": "A",
     "isMultiAnswer": false,
     "keepOrder": true,
-    "explanation": "",
+    "explanation": "A scheduled increase in desired capacity lets instances start before staff arrive. Dynamic scaling can still adjust to actual demand after opening. Fixing both bounds at 20 would remove that flexibility.",
     "source": "Iamrushabhshahh/aws-saa-c03-practice-questions"
   },
   {
@@ -1745,15 +1745,15 @@
     "id": "rush-383",
     "question": "A company is planning to migrate a commercial off-the-shelf application from its on-premises data center to AWS. The software has a software licensing model using sockets and cores with predictable capacity and uptime requirements. The company wants to use its existing licenses, which were purchased earlier this year. Which Amazon EC2 pricing option is the MOST cost-effective?",
     "options": {
-      "A": "Dedicated Reserved Hosts",
-      "B": "Dedicated On-Demand Hosts",
+      "A": "Dedicated Host Reservation",
+      "B": "On-Demand Dedicated Host",
       "C": "Dedicated Reserved Instances",
       "D": "Dedicated On-Demand Instances"
     },
     "answer": "A",
     "isMultiAnswer": false,
     "keepOrder": true,
-    "explanation": "A Dedicated Host is a physical server with EC2 instance capacity fully dedicated to your use. When you launch instances on a Dedicated Host, those instances run on the dedicated hardware of that host.\nDedicated Hosts provide control over the placement of instances for compliance, licensing, or regulatory requirements.\nYou can purchase Dedicated Hosts on a reservation model (Reserved Hosts) or pay for them on-demand. The host remains dedicated to you for the specified term in the case of Reserved Hosts.\nDedicated Hosts can be useful for workloads with specific licensing models tied to physical sockets or cores.",
+    "explanation": "A Dedicated Host exposes socket and core information for eligible licenses. A Dedicated Host Reservation discounts the host for the committed term.",
     "source": "Iamrushabhshahh/aws-saa-c03-practice-questions"
   },
   {
@@ -1773,7 +1773,7 @@
   },
   {
     "id": "rush-398",
-    "question": "A company needs to transfer 600 TB of data from its on-premises network-attached storage (NAS) system to the AWS Cloud. The data transfer must be complete within 2 weeks. The data is sensitive and must be encrypted in transit. The company’s internet connection can support an upload speed of 100 Mbps. Which solution meets these requirements MOST cost-effectively?",
+    "question": "An existing Snowball Edge customer needs to transfer 600 TB of data from its on-premises network-attached storage (NAS) system to the AWS Cloud. The data transfer must be complete within 2 weeks. The data is sensitive and must be encrypted in transit. The company’s internet connection can support an upload speed of 100 Mbps. Which solution meets these requirements MOST cost-effectively?",
     "options": {
       "A": "Use Amazon S3 multi-part upload functionality to transfer the files over HTTPS.",
       "B": "Create a VPN connection between the on-premises NAS system and the nearest AWS Region. Transfer the data over the VPN connection.",
@@ -1867,17 +1867,17 @@
   },
   {
     "id": "rush-435",
-    "question": "A company needs to migrate a MySQL database from its on-premises data center to AWS within 2 weeks. The database is 20 TB in size. The company wants to complete the migration with minimal downtime. Which solution will migrate the database MOST cost-effectively?",
+    "question": "A company must migrate its 20 TB on-premises MySQL database to Amazon RDS for MySQL in two weeks. It has a private 1 Gbps connection with enough spare capacity for the initial transfer. Downtime must be limited to a short cutover. Which approach fits?",
     "options": {
-      "A": "Order an AWS Snowball Edge Storage Optimized device. Use AWS Database Migration Service (AWS DMS) with AWS Schema Conversion Tool (AWS SCT) to migrate the database with replication of ongoing changes. Send the Snowball Edge device to AWS to finish the migration and continue the ongoing replication.",
-      "B": "Order an AWS Snowmobile vehicle. Use AWS Database Migration Service (AWS DMS) with AWS Schema Conversion Tool (AWS SCT) to migrate the database with ongoing changes. Send the Snowmobile vehicle back to AWS to finish the migration and continue the ongoing replication.",
-      "C": "Order an AWS Snowball Edge Compute Optimized with GPU device. Use AWS Database Migration Service (AWS DMS) with AWS Schema Conversion Tool (AWS SCT) to migrate the database with ongoing changes. Send the Snowball device to AWS to finish the migration and continue the ongoing replication",
-      "D": "Order a 1 GB dedicated AWS Direct Connect connection to establish a connection with the data center. Use AWS Database Migration Service (AWS DMS) with AWS Schema Conversion Tool (AWS SCT) to migrate the database with replication of ongoing changes."
+      "A": "Run a DMS full-load and change data capture task over the existing connection.",
+      "B": "Restore a logical backup taken at the start of the two-week window and switch endpoints.",
+      "C": "Run a DMS change data capture task against an empty target database.",
+      "D": "Stop application writes and run a DMS full-load task over the existing connection."
     },
     "answer": "A",
     "isMultiAnswer": false,
     "keepOrder": true,
-    "explanation": "This is a cost-effective solution for shipping large amounts of data to AWS. Snowball Edge devices are designed for efficient data transfer, and they can handle the 20 TB database.\n\nAWS DMS is a managed service for migrating databases to AWS, and AWS SCT can assist in converting the database schema. Using these tools in combination allows for a smooth migration process.",
+    "explanation": "DMS can load existing tables over the existing connection and then replicate changes from the MySQL binary log. Cut over after replication catches up. A homogeneous migration does not inherently require schema conversion.",
     "source": "Iamrushabhshahh/aws-saa-c03-practice-questions"
   },
   {
@@ -1912,17 +1912,17 @@
   },
   {
     "id": "rush-443",
-    "question": "A company wants to host a scalable web application on AWS. The application will be accessed by users from different geographic regions of the world. Application users will be able to download and upload unique data up to gigabytes in size. The development team wants a cost-effective solution to minimize upload and download latency and maximize performance. What should a solutions architect do to accomplish this?",
+    "question": "A company wants to host a scalable web application on AWS. The application will be accessed by users from different geographic regions of the world. Application users will be able to download and upload unique data up to gigabytes in size. The development team wants a cost-effective solution to minimize upload and download latency and maximize performance. The application tier is already deployed. How should the team serve the file transfers?",
     "options": {
-      "A": "Use Amazon S3 with Transfer Acceleration to host the application.",
-      "B": "Use Amazon S3 with CacheControl headers to host the application.",
-      "C": "Use Amazon EC2 with Auto Scaling and Amazon CloudFront to host the application.",
-      "D": "Use Amazon EC2 with Auto Scaling and Amazon ElastiCache to host the application."
+      "A": "Transfer objects through the S3 accelerated endpoint.",
+      "B": "Serve objects from S3 with Cache-Control headers.",
+      "C": "Proxy transfers through EC2 instances behind CloudFront.",
+      "D": "Proxy transfers through EC2 instances backed by ElastiCache."
     },
     "answer": "A",
     "isMultiAnswer": false,
     "keepOrder": true,
-    "explanation": "",
+    "explanation": "S3 Transfer Acceleration can shorten the network path for long-distance transfers of unique objects. Use the accelerated endpoint for uploads and downloads and measure the improvement against the additional charge.",
     "source": "Iamrushabhshahh/aws-saa-c03-practice-questions"
   },
   {
@@ -2032,9 +2032,9 @@
   },
   {
     "id": "rush-473",
-    "question": "A company hosts a website on Amazon EC2 instances behind an Application Load Balancer (ALB). The website serves static content. Website traffic is increasing, and the company is concerned about a potential increase in cost.",
+    "question": "A company hosts a website on Amazon EC2 instances behind an Application Load Balancer (ALB). The website serves static content. Website traffic is increasing, and the company is concerned about a potential increase in cost. Which change can reduce requests to the origin as traffic grows?",
     "options": {
-      "A": "Create an Amazon CloudFront distribution to cache state files at edge locations",
+      "A": "Create a CloudFront distribution to cache static files at edge locations.",
       "B": "Create an Amazon ElastiCache cluster. Connect the ALB to the ElastiCache cluster to serve cached files",
       "C": "Create an AWS WAF web ACL and associate it with the ALB. Add a rule to the web ACL to cache static files",
       "D": "Create a second ALB in an alternative AWS Region. Route user traffic to the closest Region to minimize data transfer costs"
@@ -2079,15 +2079,15 @@
     "id": "rush-485",
     "question": "A company is looking for a solution that can store video archives in AWS from old news footage. The company needs to minimize costs and will rarely need to restore these files. When the files are needed, they must be available in a maximum of five minutes. What is the MOST cost-effective solution?",
     "options": {
-      "A": "Store the video archives in Amazon S3 Glacier and use Expedited retrievals.",
-      "B": "Store the video archives in Amazon S3 Glacier and use Standard retrievals.",
+      "A": "Store the archives in S3 Glacier Instant Retrieval.",
+      "B": "Store the archives in S3 Glacier Flexible Retrieval and use Standard retrievals.",
       "C": "Store the video archives in Amazon S3 Standard-Infrequent Access (S3 Standard-IA).",
       "D": "Store the video archives in Amazon S3 One Zone-Infrequent Access (S3 One Zone-IA)."
     },
     "answer": "A",
     "isMultiAnswer": false,
     "keepOrder": true,
-    "explanation": "",
+    "explanation": "S3 Glacier Instant Retrieval provides millisecond access for rarely read archives. Expedited retrieval from Flexible Retrieval typically takes one to five minutes, which does not establish a hard maximum.",
     "source": "Iamrushabhshahh/aws-saa-c03-practice-questions"
   },
   {
@@ -2122,9 +2122,9 @@
   },
   {
     "id": "rush-498",
-    "question": "A company uses Amazon S3 to store high-resolution pictures in an S3 bucket. To minimize application changes, the company stores the pictures as the latest version of an S3 object. The company needs to retain only the two most recent versions of the pictures. The company wants to reduce costs. The company has identified the S3 bucket as a large expense. Which solution will reduce the S3 costs with the LEAST operational overhead?",
+    "question": "A company uses Amazon S3 to store high-resolution pictures in an S3 bucket. To minimize application changes, the company stores the pictures as the latest version of an S3 object. The company needs to keep the current and previous versions of each picture after routine cleanup. The company wants to reduce costs. The company has identified the S3 bucket as a large expense. Which solution will reduce the S3 costs with the LEAST operational overhead?",
     "options": {
-      "A": "Use S3 Lifecycle to delete expired object versions and retain the two most recent versions.",
+      "A": "Expire older noncurrent versions with an S3 Lifecycle rule.",
       "B": "Use an AWS Lambda function to check for older versions and delete all but the two most recent versions.",
       "C": "Use S3 Batch Operations to delete noncurrent object versions and retain only the two most recent versions.",
       "D": "Deactivate versioning on the S3 bucket and retain the two most recent versions."
@@ -2132,7 +2132,7 @@
     "answer": "A",
     "isMultiAnswer": false,
     "keepOrder": true,
-    "explanation": "This approach allows you to automate the deletion of object versions based on lifecycle policies, reducing manual intervention and operational overhead.",
+    "explanation": "Configure noncurrent version expiration with one newer noncurrent version retained and an age threshold. The current version and one prior version remain after eligible older versions are removed.",
     "source": "Iamrushabhshahh/aws-saa-c03-practice-questions"
   },
   {
@@ -2246,17 +2246,17 @@
   },
   {
     "id": "rush-536",
-    "question": "A company wants to provide data scientists with near real-time read-only access to the company's production Amazon RDS for PostgreSQL database. The database is currently configured as a Single-AZ database. The data scientists use complex queries that will not affect the production database. The company needs a solution that is highly available. Which solution will meet these requirements MOST cost-effectively?",
+    "question": "A company wants to provide data scientists with near real-time read-only access to the company's production Amazon RDS for PostgreSQL database. The database is currently configured as a Single-AZ database. The data scientists must run complex queries without burdening the production database. The company needs a solution that is highly available. Which solution will meet these requirements MOST cost-effectively?",
     "options": {
       "A": "Scale the existing production database in a maintenance window to provide enough power for the data scientists.",
       "B": "Change the setup from a Single-AZ to a Multi-AZ instance deployment with a larger secondary standby instance. Provide the data scientists access to the secondary instance.",
       "C": "Change the setup from a Single-AZ to a Multi-AZ instance deployment. Provide two additional read replicas for the data scientists.",
-      "D": "Change the setup from a Single-AZ to a Multi-AZ cluster deployment with two readable standby instances. Provide read endpoints to the data scientists."
+      "D": "Use a Multi-AZ DB cluster deployment. Give the data scientists the reader endpoint."
     },
-    "answer": "C",
+    "answer": "D",
     "isMultiAnswer": false,
     "keepOrder": true,
-    "explanation": "C. Changing to a Multi-AZ instance deployment and providing two additional read replicas for the data scientists is a good solution. Multi-AZ provides high availability, and read replicas can be used to offload read-only queries from the production database, allowing data scientists to run their complex queries without impacting the production environment.",
+    "explanation": "An RDS Multi-AZ DB cluster for PostgreSQL provides two readable standby instances and a reader endpoint. This serves analytics and provides failover capacity without adding two separate read replicas to a primary/standby deployment.",
     "source": "Iamrushabhshahh/aws-saa-c03-practice-questions"
   },
   {
@@ -2297,9 +2297,9 @@
   },
   {
     "id": "rush-551",
-    "question": "A company has a financial application that produces reports. The reports average 50 KB in size and are stored in Amazon S3. The reports are frequently accessed during the first week after production and must be stored for several years. The reports must be retrievable within 6 hours. Which solution meets these requirements MOST cost-effectively?",
+    "question": "A company has a financial application that produces reports. The reports average 5 MB in size and are stored in Amazon S3. The reports are frequently accessed during the first week after production and must be stored for several years. The reports must be retrievable within 6 hours. Which solution meets these requirements MOST cost-effectively?",
     "options": {
-      "A": "Use S3 Standard. Use an S3 Lifecycle rule to transition the reports to S3 Glacier after 7 days.",
+      "A": "Use S3 Standard. Transition reports to S3 Glacier Flexible Retrieval after 7 days.",
       "B": "Use S3 Standard. Use an S3 Lifecycle rule to transition the reports to S3 Standard-Infrequent Access (S3 Standard-IA) after 7 days.",
       "C": "Use S3 Intelligent-Tiering. Configure S3 Intelligent-Tiering to transition the reports to S3 Standard-Infrequent Access (S3 Standard-IA) and S3 Glacier.",
       "D": "Use S3 Standard. Use an S3 Lifecycle rule to transition the reports to S3 Glacier Deep Archive after 7 days."
@@ -2307,7 +2307,7 @@
     "answer": "A",
     "isMultiAnswer": false,
     "keepOrder": true,
-    "explanation": "After the initial period, using an S3 Lifecycle rule to transition the reports to the S3 Glacier storage class is a cost-effective approach. Glacier is designed for long-term archival storage with lower storage costs compared to S3 Standard.",
+    "explanation": "After the busy first week, S3 Glacier Flexible Retrieval reduces storage cost. Its Standard retrieval typically takes three to five hours. Deep Archive Standard retrieval typically takes about 12 hours.",
     "source": "Iamrushabhshahh/aws-saa-c03-practice-questions"
   },
   {
@@ -2421,17 +2421,17 @@
   },
   {
     "id": "rush-583",
-    "question": "A company has 5 PB of archived data on physical tapes. The company needs to preserve the data on the tapes for another 10 years for compliance purposes. The company wants to migrate to AWS in the next 6 months. The data center that stores the tapes has a 1 Gbps uplink internet connectivity. Which solution will meet these requirements MOST cost-effectively?",
+    "question": "A company has 5 PB of archived data on physical tapes. The company needs to preserve the data on the tapes for another 10 years for compliance purposes. The company wants to migrate to AWS in the next 6 months. The company already uses Snowball Edge. The data center that stores the tapes has a 1 Gbps uplink internet connectivity. Which solution will meet these requirements MOST cost-effectively?",
     "options": {
       "A": "Read the data from the tapes on premises. Stage the data in a local NFS storage. Use AWS DataSync to migrate the data to Amazon S3 Glacier Flexible Retrieval.",
       "B": "Use an on-premises backup application to read the data from the tapes and to write directly to Amazon S3 Glacier Deep Archive.",
-      "C": "Order multiple AWS Snowball devices that have Tape Gateway. Copy the physical tapes to virtual tapes in Snowball. Ship the Snowball devices to AWS. Create a lifecycle policy to move the tapes to Amazon S3 Glacier Deep Archive.",
+      "C": "Read the tapes locally and copy the files to Snowball Edge devices. Ship the devices for S3 import, then transition the objects to S3 Glacier Deep Archive.",
       "D": "Configure an on-premises Tape Gateway. Create virtual tapes in the AWS Cloud. Use backup software to copy the physical tape to the virtual tape."
     },
     "answer": "C",
     "isMultiAnswer": false,
     "keepOrder": true,
-    "explanation": "AWS Snowball devices can be more cost-effective than transferring large amounts of data over a 1 Gbps internet connection, especially when dealing with petabytes of data. \nAWS, a lifecycle policy can be configured to move the data to Amazon S3 Glacier Deep Archive, which is a cost-effective storage class designed for long-term archival.",
+    "explanation": "A 1 Gbps uplink cannot move 5 PB within six months. Read the tapes locally, ship their contents on multiple devices for import into S3, and transition the resulting S3 objects to Deep Archive.",
     "source": "Iamrushabhshahh/aws-saa-c03-practice-questions"
   },
   {
@@ -2613,7 +2613,7 @@
     "id": "rush-643",
     "question": "A company runs several websites on AWS for its different brands. Each website generates tens of gigabytes of web traffic logs each day. A solutions architect needs to design a scalable solution to give the company's developers the ability to analyze traffic patterns across all the company's websites. This analysis by the developers will occur on demand once a week over the course of several months. The solution must support queries with standard SQL. Which solution will meet these requirements MOST cost-effectively?",
     "options": {
-      "A": "Store the logs in Amazon S3. Use Amazon Athena tor analysis.",
+      "A": "Store the logs in Amazon S3. Use Amazon Athena for analysis.",
       "B": "Store the logs in Amazon RDS. Use a database client for analysis.",
       "C": "Store the logs in Amazon OpenSearch Service. Use OpenSearch Service for analysis.",
       "D": "Store the logs in an Amazon EMR cluster Use a supported open-source framework for SQL-based analysis."
@@ -2776,23 +2776,23 @@
   },
   {
     "id": "rush-679",
-    "question": "A company wants to back up its on-premises virtual machines (VMs) to AWS. The company's backup solution exports on-premises backups to an Amazon S3 bucket as objects. The S3 backups must be retained for 30 days and must be automatically deleted after 30 days. Which combination of steps will meet these requirements? (Choose three.)",
+    "question": "A company wants to back up its on-premises virtual machines (VMs) to AWS. The company's backup solution exports on-premises backups to an Amazon S3 bucket as objects. The S3 backups must be protected against deletion for 30 days, then automatically cleaned up. Which combination of steps will meet these requirements? (Choose three.)",
     "options": {
       "A": "Create an S3 bucket that has S3 Object Lock enabled.",
       "B": "Create an S3 bucket that has object versioning enabled.",
-      "C": "Configure a default retention period of 30 days for the objects.",
+      "C": "Set a 30-day default compliance-mode retention period.",
       "D": "Configure an S3 Lifecycle policy to protect the objects for 30 days.",
-      "E": "Configure an S3 Lifecycle policy to expire the objects after 30 days.",
+      "E": "Configure Lifecycle expiration and noncurrent version cleanup.",
       "F": "Configure the backup solution to tag the objects with a 30-day retention period"
     },
     "answer": [
-      "B",
+      "A",
       "C",
       "E"
     ],
     "isMultiAnswer": true,
     "keepOrder": true,
-    "explanation": "Versioning + retention policies automate compliance. Lifecycle rules expire objects.\nObject Lock (Option A) prevents deletion; tagging (Option F) doesn’t enforce retention.",
+    "explanation": "Enable S3 Object Lock, which also enables versioning. Default compliance-mode retention protects each backup version for 30 days. Lifecycle rules expire current objects and clean up eligible noncurrent versions asynchronously.",
     "source": "Iamrushabhshahh/aws-saa-c03-practice-questions"
   }
 ]
