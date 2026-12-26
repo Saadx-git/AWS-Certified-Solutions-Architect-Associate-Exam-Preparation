@@ -1,7 +1,7 @@
 [
   {
     "id": "saa-d1-001",
-    "question": "A company wants to ensure that data stored in Amazon S3 is encrypted at rest using keys fully managed by AWS, with no customer-managed key configuration, no per-key access policies, and no AWS KMS audit trail. Which encryption option should they use?",
+    "question": "A company needs server-side encryption for S3 objects using keys managed by Amazon S3. Which encryption option should it use?",
     "options": {
       "A": "SSE-S3",
       "B": "SSE-KMS",
@@ -81,7 +81,7 @@
   },
   {
     "id": "cvkd-01-5",
-    "question": "A company has regulatory requirements to ensure that data stored in AWS does not leave a specific geographic location. How can this be achieved?",
+    "question": "A company must keep its S3 objects and their replicas within one geographic area. Which storage configuration meets this requirement?",
     "options": {
       "A": "Enable AWS GuardDuty",
       "B": "Choose the appropriate AWS Region and do not enable cross-region features",
@@ -89,7 +89,7 @@
       "D": "Enable AWS CloudTrail"
     },
     "answer": "B",
-    "explanation": "• Data in an AWS Region stays in that Region unless you explicitly configure otherwise\n• No cross-region replication, backups, or data transfer ensures data residency\n• GuardDuty is for threat detection, not data residency\n• SCPs can enforce policies but the key is choosing the right Region\n• CloudTrail is for logging, not data residency\n• Primary control: select Region and don't configure cross-region services",
+    "explanation": "Select a Region within the permitted area and keep all copies there. An SCP can restrict which regional operations account principals perform. Choosing the storage and replication locations determines where the objects reside.",
     "isMultiAnswer": false,
     "sourceModule": "AWS Fundamentals",
     "keepOrder": true
@@ -179,7 +179,7 @@
       "D": "Use AWS Firewall Manager to block region access"
     },
     "answer": "C",
-    "explanation": "• Service Control Policies (SCPs) provide centralized, preventive controls\n• SCPs can restrict which AWS regions can be used\n• Applied at the Organization, OU, or account level\n• Cannot be overridden by users in member accounts\n• IAM policies (A) can be changed by account administrators\n• Config rules (B) are detective, not preventive\n• Firewall Manager (D) is for security group/WAF rules, not region restrictions\nSCP Example:",
+    "explanation": "Apply an SCP to the member accounts or their parent OU. For regional operations, deny requests whose aws:RequestedRegion falls outside the approved Regions. Exempt required global services. Config can report violations after resources exist.",
     "isMultiAnswer": false,
     "sourceModule": "AWS Fundamentals",
     "keepOrder": true
@@ -276,15 +276,15 @@
   },
   {
     "id": "cvkd-02-3",
-    "question": "A solutions architect is writing an IAM policy to deny access to all S3 buckets except one specific bucket named \"production-data\". Which policy element should be used?\n\n```json\n{\n  \"Version\": \"2012-10-17\",\n  \"Statement\": [\n    {\n      \"Effect\": \"Allow\",\n      \"Action\": \"s3:*\",\n      \"Resource\": [\n        \"arn:aws:s3:::production-data\",\n        \"arn:aws:s3:::production-data/*\"\n      ]\n    },\n    {\n      \"Effect\": \"Deny\",\n      \"Action\": \"s3:*\",\n      \"Resource\": \"*\",\n      \"Condition\": {\n        \"StringNotEquals\": {\n          \"s3:ResourceAccount\": \"${aws:PrincipalAccount}\"\n        }\n      }\n    }\n  ]\n}\n```\n\nWhat is the correct approach?",
+    "question": "A role has no other S3 permissions. Which identity policy grants it read access to objects only in the production-data bucket?",
     "options": {
-      "A": "Use Allow effect for the specific bucket only",
-      "B": "Use Deny effect for all buckets except the one",
-      "C": "Use both Allow for specific bucket and implicit Deny for others",
-      "D": "Use resource-based policy on S3 bucket"
+      "A": "Allow GetObject on the bucket ARN",
+      "B": "Deny GetObject on other buckets",
+      "C": "Allow GetObject on the bucket’s object ARNs",
+      "D": "Allow GetObject on objects in the bucket owner’s account"
     },
     "answer": "C",
-    "explanation": "• IAM uses default Deny for all actions not explicitly allowed\n• Allow access to \"production-data\" bucket explicitly\n• All other buckets are implicitly denied\n• No need for explicit Deny statement for other buckets\n• IAM Evaluation Logic: Explicit Deny > Allow > Implicit Deny\n• Simpler policy: Just Allow the specific bucket\nCorrect Policy:",
+    "explanation": "Allow s3:GetObject on arn:aws:s3:::production-data/*. Other buckets have no applicable allow. A bucket ARN alone does not identify its objects, and a resource-account condition distinguishes accounts rather than individual buckets.",
     "isMultiAnswer": false,
     "sourceModule": "IAM",
     "keepOrder": true
@@ -321,7 +321,7 @@
   },
   {
     "id": "cvkd-02-6",
-    "question": "A company wants to allow users to change their own passwords but nothing else. Which AWS managed policy should be attached?",
+    "question": "A company wants to allow users to change their own passwords without granting administrative access. Which AWS managed policy should be attached?",
     "options": {
       "A": "IAMFullAccess",
       "B": "IAMUserChangePassword",
@@ -329,14 +329,14 @@
       "D": "PowerUserAccess"
     },
     "answer": "B",
-    "explanation": "• `IAMUserChangePassword` is an AWS managed policy for self-service password changes\n• Follows principle of least privilege\n• Allows users to manage only their own passwords\n• Option A: Too permissive, full IAM access\n• Option C: Read-only, can't change passwords\n• Option D: Almost full access except IAM\nAlternative: Create custom policy:",
+    "explanation": "IAMUserChangePassword lets IAM users change their own password and read the account password policy.",
     "isMultiAnswer": false,
     "sourceModule": "IAM",
     "keepOrder": true
   },
   {
     "id": "cvkd-02-7",
-    "question": "An organization has multiple AWS accounts. They want to centrally manage permissions across all accounts. What is the BEST solution?",
+    "question": "An organization needs a common limit on the permissions administrators can grant in its member accounts. Which approach meets this requirement?",
     "options": {
       "A": "Create identical IAM policies in each account",
       "B": "Use AWS Organizations with Service Control Policies (SCPs)",
@@ -344,7 +344,7 @@
       "D": "Share IAM users across accounts"
     },
     "answer": "B",
-    "explanation": "• Service Control Policies (SCPs) set permission boundaries for entire AWS accounts\n• Applied at organization, OU, or account level\n• Centrally managed from master/management account\n• Maximum permissions available, individual IAM policies still needed\n• Option A: Not centralized, difficult to maintain\n• Option C: Roles help with cross-account access but don't centrally manage permissions\n• Option D: IAM users cannot be shared across accounts\nSCP Example (Deny all regions except us-east-1):",
+    "explanation": "SCPs set permission limits for member accounts. IAM policies within those limits grant permissions.",
     "isMultiAnswer": false,
     "sourceModule": "IAM",
     "keepOrder": true
@@ -381,7 +381,7 @@
   },
   {
     "id": "cvkd-02-10",
-    "question": "A Lambda function needs to access DynamoDB tables. What is the correct way to grant permissions?",
+    "question": "A Lambda function needs credentials to call DynamoDB. How should the function obtain them?",
     "options": {
       "A": "Create an IAM user for the Lambda function",
       "B": "Create an IAM execution role for the Lambda function",
@@ -389,22 +389,22 @@
       "D": "Use resource-based policy on DynamoDB"
     },
     "answer": "B",
-    "explanation": "• Lambda execution role defines what the function can access\n• Role is assumed by Lambda service when function executes\n• Attach policies to role (e.g., AmazonDynamoDBFullAccess or custom policy)\n• Option A: Lambda functions cannot use IAM users\n• Option C: No such mechanism, must use IAM roles\n• Option D: DynamoDB doesn't have resource-based policies like S3\nLambda Execution Role Policy Example:",
+    "explanation": "Lambda assumes its execution role and supplies temporary credentials. Grant the required table actions to that role. DynamoDB supports resource policies, but attaching one to a table does not supply runtime credentials.",
     "isMultiAnswer": false,
     "sourceModule": "IAM",
     "keepOrder": true
   },
   {
     "id": "cvkd-02-11",
-    "question": "What does the following IAM policy condition do?\n\n```json\n\"Condition\": {\n  \"IpAddress\": {\n    \"aws:SourceIp\": \"203.0.113.0/24\"\n  }\n}\n```",
+    "question": "An Allow statement includes this condition. When does the statement apply?\n\n```json\n\"Condition\": {\n  \"IpAddress\": {\n    \"aws:SourceIp\": \"203.0.113.0/24\"\n  }\n}\n```",
     "options": {
-      "A": "Allows access only from the specified IP range",
-      "B": "Denies access from the specified IP range",
-      "C": "Logs access from the specified IP range",
-      "D": "Routes traffic through the specified IP range"
+      "A": "When the source IP is in the specified range",
+      "B": "When the source IP is outside the specified range",
+      "C": "When logging is enabled for the specified range",
+      "D": "When the destination IP is in the specified range"
     },
     "answer": "A",
-    "explanation": "• Condition restricts policy effectiveness to requests from specified IP range\n• When used with \"Effect\": \"Allow\", grants access only from those IPs\n• When used with \"Effect\": \"Deny\", denies access from those IPs\n• Does not log or route traffic\n• Use Case: Restrict access to corporate network IPs\nComplete Policy Example:",
+    "explanation": "The condition matches requests whose source IP falls within the specified CIDR range. Other statements are evaluated separately.",
     "isMultiAnswer": false,
     "sourceModule": "IAM",
     "keepOrder": true
@@ -464,7 +464,7 @@
       "D": "IAM Policy"
     },
     "answer": "C",
-    "explanation": "• IAM Roles have two types of policies:\n• Trust Policy: Defines who can assume the role (principal)\n• Permissions Policy: Defines what the role can do (actions)\n• Users and Groups don't have trust policies\n• Policies are documents, not entities with other policies\nTrust Policy Example:\nPermissions Policy Example:",
+    "explanation": "• IAM Roles have two types of policies:\n• Trust Policy: Defines who can assume the role (principal)\n• Permissions Policy: Defines what the role can do (actions)\n• Users and Groups don't have trust policies\n• Policies are documents, not entities with other policies",
     "isMultiAnswer": false,
     "sourceModule": "IAM",
     "keepOrder": true
@@ -479,7 +479,7 @@
       "D": "Use S3 pre-signed URLs"
     },
     "answer": "B",
-    "explanation": "• Cross-account roles allow external accounts to access resources\n• External ID adds security layer preventing confused deputy problem\n• Vendor assumes role from their AWS account\n• No need to manage IAM users\nSetup:\n1. Create IAM role in your account\n2. Trust policy allows vendor's AWS account\n3. Include External ID for security\n4. Vendor assumes role using STS AssumeRole\nTrust Policy with External ID:",
+    "explanation": "• Cross-account roles allow external accounts to access resources\n• External ID adds security layer preventing confused deputy problem\n• Vendor assumes role from their AWS account\n• No need to manage IAM users\nSetup:\n1. Create IAM role in your account\n2. Trust policy allows vendor's AWS account\n3. Include External ID for security\n4. Vendor assumes role using STS AssumeRole",
     "isMultiAnswer": false,
     "sourceModule": "IAM",
     "keepOrder": true
@@ -531,19 +531,19 @@
   },
   {
     "id": "cvkd-02-20",
-    "question": "Which of the following actions require MFA for the root account according to AWS best practices? (Choose TWO)",
+    "question": "Which two practices help secure the root user of a standalone AWS account? (Choose TWO.)",
     "options": {
-      "A": "Logging into AWS Console",
-      "B": "Changing account settings",
-      "C": "Launching EC2 instances",
-      "D": "Deleting S3 buckets",
-      "E": "Viewing billing information"
+      "A": "Register an MFA device for the root user",
+      "B": "Use an administrative role for routine account changes",
+      "C": "Launch production instances as the root user",
+      "D": "Create root access keys for backup automation",
+      "E": "Share root credentials with billing administrators"
     },
     "answer": [
       "A",
       "B"
     ],
-    "explanation": "• AWS best practices: Enable MFA on root account immediately\n• Root account should be protected with MFA\n• MFA required for sensitive operations\n• Some actions like changing account settings require root + MFA\nRoot Account Best Practices:\n1. ✅ Enable MFA on root account\n2. ✅ Don't use root for everyday tasks\n3. ✅ Delete root access keys (use IAM users instead)\n4. ✅ Create IAM users for administrative tasks\n5. ✅ Use root only for tasks requiring root\n6. ✅ Secure root credentials (password manager)\nTasks Requiring Root Account:\n• Change account settings\n• Close AWS account\n• Change AWS Support plan\n• Restore IAM user permissions\n• Register as seller in Reserved Instance Marketplace\n• Configure S3 bucket for MFA Delete\n• Sign up for GovCloud",
+    "explanation": "MFA protects root sign-in. Using a separate administrative role for routine work reduces exposure of root credentials.",
     "isMultiAnswer": true,
     "sourceModule": "IAM",
     "keepOrder": true
@@ -734,7 +734,7 @@
   },
   {
     "id": "cvkd-06-12",
-    "question": "A company needs to block specific IP addresses from accessing their application. Which is the MOST appropriate solution?",
+    "question": "A company hosts a TCP application on EC2 instances with public IP addresses. Which control can block connections from a known range of client IPs?",
     "options": {
       "A": "Security Group Deny rules",
       "B": "Network ACL Deny rules",
@@ -742,7 +742,7 @@
       "D": "Route 53 DNS filtering"
     },
     "answer": "B",
-    "explanation": "For network-level blocking:\n• Network ACLs support Deny rules\n• Evaluated before traffic reaches instances\n• Can block IP ranges at subnet level\nFor application-level blocking:\n• AWS WAF with IP set match conditions\n• More flexible filtering\n• Works with CloudFront, ALB, API Gateway\nSecurity Groups limitations:\n• Cannot create Deny rules (only Allow)\n• Cannot block specific IPs\nBest Practice:\n• NACL: Network-level IP blocking\n• WAF: Application-level, geographic blocking, rate limiting",
+    "explanation": "An inbound deny rule in the subnet network ACL can block the client CIDR before a matching allow rule. Security groups have allow rules. AWS WAF inspects web requests on supported resources.",
     "isMultiAnswer": false,
     "sourceModule": "Networking",
     "keepOrder": true
@@ -764,7 +764,7 @@
   },
   {
     "id": "cvkd-06-15",
-    "question": "A company wants to use custom domain name with CloudFront distribution. What must be configured?",
+    "question": "A company has added its domain name to a CloudFront distribution and uses Route 53 for DNS. What else is needed to serve the site over HTTPS?",
     "options": {
       "A": "Route 53 CNAME record only",
       "B": "SSL/TLS certificate in ACM and Route 53 alias",
@@ -772,7 +772,7 @@
       "D": "S3 bucket name matching domain"
     },
     "answer": "B",
-    "explanation": "Requirements for custom domain:\n1. SSL/TLS Certificate in ACM (us-east-1 region)\n2. Alternate Domain Names (CNAMEs) in CloudFront\n3. Route 53 Alias Record pointing to CloudFront distribution\nConfiguration Steps:\n1. Request/import certificate in ACM (us-east-1)\n2. Add alternate domain names to CloudFront\n3. Associate ACM certificate with distribution\n4. Create Route 53 alias record\nCertificate Requirements:\n• Must be in us-east-1 for CloudFront\n• Domain name must match\n• Can use wildcard (*.example.com)",
+    "explanation": "Attach a certificate that covers the domain. A viewer certificate issued by ACM for CloudFront must be in us-east-1. A Route 53 alias can direct the domain to the distribution.",
     "isMultiAnswer": false,
     "sourceModule": "Networking",
     "keepOrder": true
@@ -794,15 +794,15 @@
   },
   {
     "id": "cvkd-06-20",
-    "question": "A web application receives sudden traffic spikes. The company wants to protect backend servers from being overwhelmed. What should be implemented at the Network ACL level?",
+    "question": "An application behind an ALB receives bursts of HTTP requests from individual clients. Which control can limit requests from clients that exceed a threshold?",
     "options": {
-      "A": "Allow all traffic",
-      "B": "Rate limiting",
-      "C": "Connection draining",
-      "D": "NACLs don't support rate limiting, use WAF"
+      "A": "An ALB connection idle timeout",
+      "B": "A rate limit on the subnet ACL",
+      "C": "Target group connection draining",
+      "D": "A rate-based rule in AWS WAF"
     },
     "answer": "D",
-    "explanation": "• NACLs provide basic allow/deny rules\n• No rate limiting capabilities\n• AWS WAF provides rate limiting\nRate Limiting Solutions:\n| Service | Level | Capability |\n|---------|-------|------------|\n| AWS WAF | Application (L7) | Rate-based rules |\n| API Gateway | API | Throttling |\n| Shield Advanced | Network | DDoS mitigation |\n| NACL | Network (L4) | No rate limiting |\nWAF Rate-Based Rule:\n• Block IPs exceeding request threshold\n• 5-minute time window\n• Example: Block if > 2000 requests in 5 minutes\nBest Practice for Traffic Spikes:\n1. Auto Scaling for capacity\n2. WAF for rate limiting\n3. CloudFront for caching\n4. ElastiCache for session/data",
+    "explanation": "A rate-based WAF rule on the ALB can aggregate requests by source IP and act on clients that exceed the threshold. Network ACLs evaluate packet attributes and do not count HTTP requests.",
     "isMultiAnswer": false,
     "sourceModule": "Networking",
     "keepOrder": true
@@ -847,7 +847,7 @@
       "D": "Amazon S3 with encryption"
     },
     "answer": "B",
-    "explanation": "• AWS Secrets Manager designed specifically for secrets with built-in rotation\n• Automatic rotation for RDS, DocumentDB, Redshift, Amazon Redshift\n• Lambda-based custom rotation for other services\n• Versioning and immediate rotation\nSecrets Manager Features:\n• Automatic rotation (configurable schedule)\n• Built-in integration with AWS databases\n• Encryption at rest (KMS)\n• Fine-grained access control (IAM)\n• Audit capability (CloudTrail)\n• Cross-region replication\n• Version management\nSecrets Manager vs Parameter Store:\n| Feature | Secrets Manager | Parameter Store (Standard) | Parameter Store (Advanced) |\n|---------|----------------|----------------------------|----------------------------|\n| Automatic Rotation | Yes | No | No |\n| Built-in RDS Integration | Yes | No | No |\n| Cost | $0.40/secret/month + API calls | Free | $0.05/parameter/month |\n| Secret Size | 64 KB | 4 KB | 8 KB |\n| Encryption | Always (KMS) | Optional (KMS) | Optional (KMS) |\n| Use Case | DB credentials, API keys | Configuration, non-rotating secrets | Configuration, larger values |\nRotation Configuration:",
+    "explanation": "• AWS Secrets Manager designed specifically for secrets with built-in rotation\n• Automatic rotation for RDS, DocumentDB, Redshift, Amazon Redshift\n• Lambda-based custom rotation for other services\n• Versioning and immediate rotation\nSecrets Manager Features:\n• Automatic rotation (configurable schedule)\n• Built-in integration with AWS databases\n• Encryption at rest (KMS)\n• Fine-grained access control (IAM)\n• Audit capability (CloudTrail)\n• Cross-region replication\n• Version management\nSecrets Manager vs Parameter Store:\n| Feature | Secrets Manager | Parameter Store (Standard) | Parameter Store (Advanced) |\n|---------|----------------|----------------------------|----------------------------|\n| Automatic Rotation | Yes | No | No |\n| Built-in RDS Integration | Yes | No | No |\n| Cost | $0.40/secret/month + API calls | Free | $0.05/parameter/month |\n| Secret Size | 64 KB | 4 KB | 8 KB |\n| Encryption | Always (KMS) | Optional (KMS) | Optional (KMS) |\n| Use Case | DB credentials, API keys | Configuration, non-rotating secrets | Configuration, larger values |",
     "isMultiAnswer": false,
     "sourceModule": "Security",
     "keepOrder": true
@@ -862,7 +862,7 @@
       "D": "VPC Flow Logs"
     },
     "answer": "B",
-    "explanation": "• AWS CloudTrail records all API calls (management and data events)\n• Store logs in S3 for long-term retention\n• Use S3 Lifecycle policies to transition to Glacier for cost optimization\nCloudTrail Configuration:\n1. Enable CloudTrail in all regions\n2. Store logs in S3 bucket\n3. Enable log file validation (integrity checking)\n4. Configure S3 Lifecycle policy:\n• Transition to Glacier after 90 days\n• Retain for 7 years\nCloudTrail Features:\n• Management Events: Control plane operations (CreateInstance, DeleteBucket)\n• Data Events: Data plane operations (S3 GetObject, Lambda invocations)\n• Insights Events: Detect unusual activity\n• Multi-region: Capture events from all regions\n• Multi-account: Organization trail\n• Log file integrity: Detect tampering\nBest Practice Configuration:\nS3 Lifecycle for Cost Optimization:",
+    "explanation": "• AWS CloudTrail records all API calls (management and data events)\n• Store logs in S3 for long-term retention\n• Use S3 Lifecycle policies to transition to Glacier for cost optimization\nCloudTrail Configuration:\n1. Enable CloudTrail in all regions\n2. Store logs in S3 bucket\n3. Enable log file validation (integrity checking)\n4. Configure S3 Lifecycle policy:\n• Transition to Glacier after 90 days\n• Retain for 7 years\nCloudTrail Features:\n• Management Events: Control plane operations (CreateInstance, DeleteBucket)\n• Data Events: Data plane operations (S3 GetObject, Lambda invocations)\n• Insights Events: Detect unusual activity\n• Multi-region: Capture events from all regions\n• Multi-account: Organization trail\n• Log file integrity: Detect tampering",
     "isMultiAnswer": false,
     "sourceModule": "Security",
     "keepOrder": true
@@ -967,7 +967,7 @@
       "D": "Security Groups"
     },
     "answer": "C",
-    "explanation": "• AWS Shield Advanced provides enhanced DDoS protection with cost protection\n• 24/7 access to DDoS Response Team (DRT)\n• Advanced attack detection and mitigation\n• Cost protection against scaling charges during attacks\nShield Comparison:\n| Feature | Shield Standard | Shield Advanced |\n|---------|----------------|-----------------|\n| Cost | Free | $3,000/month |\n| Protection Level | Network/Transport (L3/L4) | Network + Application (L3/L4/L7) |\n| DDoS Response Team | No | 24/7 access |\n| Cost Protection | No | Yes (scaling charges) |\n| Advanced Detection | Basic | Enhanced, real-time |\n| Health-based Detection | No | Yes |\n| Application Layer | Via WAF | Included + WAF |\nShield Advanced Features:\n1. Cost Protection:\n• Protects against scaling charges during DDoS attacks\n• Covers: EC2, ELB, CloudFront, Route 53, Global Accelerator\n2. DDoS Response Team (DRT):\n• 24/7 expert support\n• Attack analysis and mitigation\n• Custom mitigation rules\n3. Advanced Metrics:\n• Real-time attack visibility\n• Historical attack data\n• Integration with CloudWatch\n4. Protection Scope:\n• CloudFront distributions\n• Route 53 hosted zones\n• Global Accelerator accelerators\n• Elastic Load Balancers\n• EC2 Elastic IP addresses\n5. Health-Based Detection:\n• Monitors application health\n• Proactive mitigation\n• Route 53 health checks integration\nWhen to Use Shield Advanced:\n• Business-critical applications\n• High-profile websites\n• Cannot tolerate downtime\n• Need cost protection\n• Want expert DRT support\nBest Practice Architecture:",
+    "explanation": "• AWS Shield Advanced provides enhanced DDoS protection with cost protection\n• 24/7 access to DDoS Response Team (DRT)\n• Advanced attack detection and mitigation\n• Cost protection against scaling charges during attacks\nShield Comparison:\n| Feature | Shield Standard | Shield Advanced |\n|---------|----------------|-----------------|\n| Cost | Free | $3,000/month |\n| Protection Level | Network/Transport (L3/L4) | Network + Application (L3/L4/L7) |\n| DDoS Response Team | No | 24/7 access |\n| Cost Protection | No | Yes (scaling charges) |\n| Advanced Detection | Basic | Enhanced, real-time |\n| Health-based Detection | No | Yes |\n| Application Layer | Via WAF | Included + WAF |\nShield Advanced Features:\n1. Cost Protection:\n• Protects against scaling charges during DDoS attacks\n• Covers: EC2, ELB, CloudFront, Route 53, Global Accelerator\n2. DDoS Response Team (DRT):\n• 24/7 expert support\n• Attack analysis and mitigation\n• Custom mitigation rules\n3. Advanced Metrics:\n• Real-time attack visibility\n• Historical attack data\n• Integration with CloudWatch\n4. Protection Scope:\n• CloudFront distributions\n• Route 53 hosted zones\n• Global Accelerator accelerators\n• Elastic Load Balancers\n• EC2 Elastic IP addresses\n5. Health-Based Detection:\n• Monitors application health\n• Proactive mitigation\n• Route 53 health checks integration\nWhen to Use Shield Advanced:\n• Business-critical applications\n• High-profile websites\n• Cannot tolerate downtime\n• Need cost protection\n• Want expert DRT support",
     "isMultiAnswer": false,
     "sourceModule": "Security",
     "keepOrder": true
@@ -982,14 +982,14 @@
       "D": "Amazon Macie"
     },
     "answer": "B",
-    "explanation": "• Amazon Inspector provides automated vulnerability assessment\n• Scans EC2 instances, container images (ECR), Lambda functions\n• Network reachability analysis\n• Package vulnerability detection (CVEs)\nAmazon Inspector v2 Features:\n1. Continuous Scanning:\n• Automated, continuous assessment\n• No agents needed for ECR\n• SSM agent for EC2 (automatic deployment)\n2. Vulnerability Detection:\n• CVE (Common Vulnerabilities and Exposures)\n• OS packages\n• Application dependencies\n• Network exposure\n3. Resource Types:\n• EC2 Instances: OS and application vulnerabilities\n• ECR Container Images: Image vulnerabilities\n• Lambda Functions: Code and package vulnerabilities\n4. Risk Scoring:\n• Inspector score (0-10)\n• Severity: Critical, High, Medium, Low, Informational\n• Prioritization based on exploitability and CVSS\n5. Integration:\n• Security Hub (centralized findings)\n• EventBridge (automated remediation)\n• AWS Organizations (multi-account)\nInspector Finding Example:\nInspector vs Other Services:\n• Inspector: Vulnerability scanning (EC2, ECR, Lambda)\n• GuardDuty: Threat detection (malicious activity)\n• Macie: Data protection (PII in S3)\n• Config: Configuration compliance\nAutomated Remediation:",
+    "explanation": "• Amazon Inspector provides automated vulnerability assessment\n• Scans EC2 instances, container images (ECR), Lambda functions\n• Network reachability analysis\n• Package vulnerability detection (CVEs)\nAmazon Inspector v2 Features:\n1. Continuous Scanning:\n• Automated, continuous assessment\n• No agents needed for ECR\n• SSM agent for EC2 (automatic deployment)\n2. Vulnerability Detection:\n• CVE (Common Vulnerabilities and Exposures)\n• OS packages\n• Application dependencies\n• Network exposure\n3. Resource Types:\n• EC2 Instances: OS and application vulnerabilities\n• ECR Container Images: Image vulnerabilities\n• Lambda Functions: Code and package vulnerabilities\n4. Risk Scoring:\n• Inspector score (0-10)\n• Severity: Critical, High, Medium, Low, Informational\n• Prioritization based on exploitability and CVSS\n5. Integration:\n• Security Hub (centralized findings)\n• EventBridge (automated remediation)\n• AWS Organizations (multi-account)\nInspector Finding Example:\nInspector vs Other Services:\n• Inspector: Vulnerability scanning (EC2, ECR, Lambda)\n• GuardDuty: Threat detection (malicious activity)\n• Macie: Data protection (PII in S3)\n• Config: Configuration compliance",
     "isMultiAnswer": false,
     "sourceModule": "Security",
     "keepOrder": true
   },
   {
     "id": "cvkd-07-12",
-    "question": "A company wants to enforce that all new EC2 instances must have encrypted EBS volumes. How can this be enforced across the organization?",
+    "question": "EBS encryption by default is enabled in every Region used by member accounts. How can the organization prevent account administrators from turning it off?",
     "options": {
       "A": "AWS Config rule with manual remediation",
       "B": "Service Control Policy (SCP) in AWS Organizations",
@@ -997,7 +997,7 @@
       "D": "AWS Lambda function to check instances"
     },
     "answer": "B",
-    "explanation": "• Service Control Policies (SCPs) provide centralized, preventive controls\n• Applied at organization, OU, or account level\n• Cannot be overridden by anyone in member accounts\n• Maximum permission boundaries\nSCP Example - Enforce Encrypted EBS:\nSCPs vs Other Controls:\n| Method | Prevention | Detection | Scope | Override |\n|--------|-----------|-----------|-------|----------|\n| SCP | Yes | No | Organization/OU/Account | Cannot override |\n| IAM Policy | Yes | No | User/Role/Group | Admin can change |\n| Config Rule | No | Yes | Account | Detection only |\n| Lambda | Possible | Yes | Custom | Complex |\nSCP Best Practices:\n1. Preventive Controls:\n• Deny unencrypted resources\n• Deny public S3 buckets\n• Restrict regions\n• Prevent root user actions\n2. Example - Region Restriction:\n3. Example - Deny Public S3:\nSCP Evaluation Logic:\n1. Explicit Deny in SCP → DENY\n2. SCP allows + IAM allows → ALLOW\n3. Default → DENY\nMulti-Layer Security:\n• SCP: Preventive (organization-wide)\n• Config: Detective (compliance monitoring)\n• Automated Remediation: Corrective (fix non-compliant)",
+    "explanation": "An SCP can deny ec2:DisableEbsEncryptionByDefault in member accounts. The regional EBS setting encrypts new volumes. Config can report noncompliance after the fact.",
     "isMultiAnswer": false,
     "sourceModule": "Security",
     "keepOrder": true
@@ -1205,22 +1205,22 @@
   },
   {
     "id": "cvkd-14-11",
-    "question": "How do you restrict S3 bucket access to specific IAM roles only?",
+    "question": "Several same-account roles already have S3 access through IAM policies. How can a bucket owner restrict object reads to one designated role?",
     "options": {
-      "A": "Bucket policy with explicit deny for all except listed roles",
-      "B": "Bucket policy with explicit deny for all users except listed",
-      "C": "Bucket policy allowing only specific role; users assume role",
-      "D": "Bucket policy with NotPrincipal"
+      "A": "Deny reads when the principal ARN differs from the role ARN",
+      "B": "Deny reads when the principal account differs from the bucket account",
+      "C": "Add a bucket-policy allow for the designated role",
+      "D": "Grant the designated role access through a bucket ACL"
     },
-    "answer": "C",
-    "explanation": "Grant bucket access to a role; users authenticate then assume that role.",
+    "answer": "A",
+    "explanation": "Use an explicit bucket-policy deny for reads when aws:PrincipalArn differs from the designated role ARN. This overrides existing identity-based allows. The designated role still needs an allow.",
     "isMultiAnswer": false,
     "sourceModule": "Security",
     "keepOrder": true
   },
   {
     "id": "cvkd-14-12",
-    "question": "CloudFront serves private content from S3. How do you grant access to multiple files?",
+    "question": "CloudFront serves private content from S3. How can subscribers access multiple files while keeping the existing file URLs?",
     "options": {
       "A": "S3 pre-signed URLs",
       "B": "CloudFront signed URLs",
@@ -1228,14 +1228,14 @@
       "D": "CloudFront geo restrictions"
     },
     "answer": "C",
-    "explanation": "Signed cookies grant access to multiple objects without changing URLs.",
+    "explanation": "Signed cookies let a browser reuse one authorization across matching CloudFront paths while requesting the original URLs. Signed URLs carry authorization parameters in each request URL.",
     "isMultiAnswer": false,
     "sourceModule": "Security",
     "keepOrder": true
   },
   {
     "id": "cvkd-14-9",
-    "question": "Lambda needs to write CloudWatch Logs. Which permissions required? (Choose 3)",
+    "question": "A Lambda function is deployed without a precreated log group. Which permissions does its execution role need to write its first CloudWatch Logs events? (Choose 3)",
     "options": {
       "A": "logs:CreateLogGroup",
       "B": "logs:GetLogEvents",
@@ -1375,7 +1375,7 @@
   },
   {
     "id": "cvkd-09-13",
-    "question": "A solutions architect needs to store sensitive configuration data like database passwords that can be accessed by EC2 instances and Lambda functions. The solution must support encryption and version history. Which service should be used?",
+    "question": "An application needs encrypted, versioned configuration values under 4 KB for EC2 and Lambda. Which configuration service meets this need at the lowest storage cost?",
     "options": {
       "A": "AWS Secrets Manager",
       "B": "AWS Systems Manager Parameter Store",
@@ -1383,7 +1383,7 @@
       "D": "AWS Config"
     },
     "answer": "B",
-    "explanation": "• Parameter Store securely stores configuration data and secrets\n• Supports encryption with KMS\n• Maintains version history\n• Integrates with EC2, Lambda, CloudFormation\n• Secrets Manager is also valid but more expensive (includes auto-rotation)\n• For exam context, Parameter Store is part of Systems Manager\n• S3 isn't designed for configuration management\n• Config is for compliance tracking",
+    "explanation": "Standard SecureString parameters support encryption and version history without a per-parameter storage fee. Secrets Manager also supports encryption and versions, with a per-secret charge.",
     "isMultiAnswer": false,
     "sourceModule": "Monitoring",
     "keepOrder": true
@@ -1690,7 +1690,7 @@
   },
   {
     "id": "rush-028",
-    "question": "A company is migrating applications to AWS. The applications are deployed in different accounts. The company manages the accounts centrally by using AWS Organizations. The company's security team needs a single sign-on (SSO) solution across all the company's accounts. The company must continue managing the users and groups in its on-premises self-managed Microsoft Active Directory. Which solution will meet these requirements?",
+    "question": "A company is migrating applications to AWS. The applications are deployed in different accounts. The company manages the accounts centrally by using AWS Organizations. The company's security team needs a single sign-on (SSO) solution across all the company's accounts. The company must continue managing the users and groups in its on-premises self-managed Microsoft Active Directory. The company already uses AWS Managed Microsoft AD and wants to reuse it. Which solution will meet these requirements?",
     "options": {
       "A": "Enable AWS Single Sign-On (AWS SSO) from the AWS SSO console. Create a one-way forest trust or a one-way domain trust to connect the company's self-managed Microsoft Active Directory with AWS SSO by using AWS Directory Service for Microsoft Active Directory.",
       "B": "Enable AWS Single Sign-On (AWS SSO) from the AWS SSO console. Create a two-way forest trust to connect the company's self-managed Microsoft Active Directory with AWS SSO by using AWS Directory Service for Microsoft Active Directory.",
@@ -1724,13 +1724,13 @@
     "options": {
       "A": "Store the transactions data into Amazon DynamoDB. Set up a rule in DynamoDB to remove sensitive data from every transaction upon write. Use DynamoDB Streams to share the transactions data with other applications.",
       "B": "Stream the transactions data into Amazon Kinesis Data Firehose to store data in Amazon DynamoDB and Amazon S3. Use AWS Lambda integration with Kinesis Data Firehose to remove sensitive data. Other applications can consume the data stored in Amazon S3.",
-      "C": "Stream the transactions data into Amazon Kinesis Data Streams. Use AWS Lambda integration to remove sensitive data from every transaction and then store the transactions data in Amazon DynamoDB. Other applications can consume the transactions data off the Kinesis data stream.",
+      "C": "Stream transactions into Amazon Kinesis Data Streams. Use AWS Lambda to remove sensitive fields and write the transactions to DynamoDB. Have the other applications consume changes from DynamoDB Streams.",
       "D": "Store the batched transactions data in Amazon S3 as files. Use AWS Lambda to process every file and remove sensitive data before updating the files in Amazon S3. The Lambda function then stores the data in Amazon DynamoDB. Other applications can consume transaction files stored in Amazon S3."
     },
     "answer": "C",
     "isMultiAnswer": false,
     "keepOrder": true,
-    "explanation": "",
+    "explanation": "Lambda reads the raw Kinesis records and removes sensitive fields before writing each item to DynamoDB. With new item images enabled, DynamoDB Streams delivers the sanitized changes to downstream consumers. Reading the original Kinesis stream would expose the raw records.",
     "source": "Iamrushabhshahh/aws-saa-c03-practice-questions"
   },
   {

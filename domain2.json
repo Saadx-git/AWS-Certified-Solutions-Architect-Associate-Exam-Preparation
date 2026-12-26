@@ -40,7 +40,7 @@
   },
   {
     "id": "saa-d2-004",
-    "question": "Which S3 storage class should be used for data that is accessed less than once per quarter and can tolerate retrieval times of 12 hours?",
+    "question": "A company archives records for several years and rarely reads them. Standard restores taking about 12 hours are acceptable. Which S3 storage class minimizes storage cost?",
     "options": {
       "A": "S3 Standard",
       "B": "S3 Glacier Instant Retrieval",
@@ -141,7 +141,7 @@
   },
   {
     "id": "cvkd-03-13",
-    "question": "An Auto Scaling group has 10 instances. An administrator manually terminates 3 instances. What happens next?",
+    "question": "An Auto Scaling group has a desired capacity of 10 and runs 10 instances. An administrator terminates three through the EC2 console. What happens next?",
     "options": {
       "A": "Auto Scaling terminates 3 more instances",
       "B": "Auto Scaling launches 3 new instances",
@@ -149,7 +149,7 @@
       "D": "Auto Scaling sends an alert"
     },
     "answer": "B",
-    "explanation": "• Auto Scaling maintains desired capacity\n• If instances are terminated (manually or automatically), ASG replaces them\n• Ensures desired count is maintained\nAuto Scaling Group Configuration:\n• Minimum: Minimum number of instances\n• Desired: Target number of instances\n• Maximum: Maximum number of instances\nScaling Activities:\n• Scale out: Launch instances (desired < current)\n• Scale in: Terminate instances (desired > current)\n• Replace unhealthy: Terminate and replace\n• Rebalance across AZs\nInstance Protection:\n• Can enable scale-in protection on specific instances\n• Prevents Auto Scaling from terminating protected instances\n• Manual termination still works",
+    "explanation": "EC2 Auto Scaling launches three replacements to restore desired capacity. Terminating the instances through EC2 leaves the group’s desired capacity at 10.",
     "isMultiAnswer": false,
     "sourceModule": "Compute",
     "keepOrder": true
@@ -164,22 +164,22 @@
       "D": "Amazon EventBridge"
     },
     "answer": "C",
-    "explanation": "• AWS Step Functions orchestrates serverless workflows\n• Coordinate multiple Lambda functions\n• Built-in error handling, retries, parallel execution\n• Visual workflow designer\nStep Functions Features:\n• State machine: Define workflow as states\n• Error handling: Catch errors, retry logic\n• Parallel execution: Run steps concurrently\n• Wait states: Delays between steps\n• Choice states: Conditional logic\n• Map states: Iterate over arrays\nWorkflow Types:\n• Standard: Long-running (up to 1 year), exactly-once execution\n• Express: Short-lived (5 min), at-least-once, high-rate\nUse Cases:\n• ETL pipelines\n• Order processing\n• Video processing\n• Machine learning workflows\nStep Functions vs Alternatives:\n• SQS: Message queue, no orchestration\n• SNS: Pub/sub messaging, no orchestration\n• EventBridge: Event routing, simpler workflows",
+    "explanation": "• AWS Step Functions orchestrates serverless workflows\n• Coordinate multiple Lambda functions\n• Built-in error handling, retries, parallel execution\n• Visual workflow designer\nStep Functions Features:\n• State machine: Define workflow as states\n• Error handling: Catch errors, retry logic\n• Parallel execution: Run steps concurrently\n• Wait states: Delays between steps\n• Choice states: Conditional logic\n• Map states: Iterate over arrays\nWorkflow Types:\n• Standard: Long-running (up to 1 year), exactly-once execution\n• Express: Short-lived (5 min), high-rate. Asynchronous Express executions are at least once. Synchronous Express executions are at most once\nUse Cases:\n• ETL pipelines\n• Order processing\n• Video processing\n• Machine learning workflows\nStep Functions vs Alternatives:\n• SQS: Message queue, no orchestration\n• SNS: Pub/sub messaging, no orchestration\n• EventBridge: Event routing, simpler workflows",
     "isMultiAnswer": false,
     "sourceModule": "Compute",
     "keepOrder": true
   },
   {
     "id": "cvkd-03-17",
-    "question": "An Auto Scaling group needs to ensure that newly launched instances are ready to serve traffic before receiving requests. What should be configured?",
+    "question": "New EC2 instances behind an ALB take several minutes to initialize. Which check tells the load balancer when an instance is ready for requests?",
     "options": {
       "A": "EC2 Status Checks",
-      "B": "ELB Health Checks",
+      "B": "Target group health checks",
       "C": "Auto Scaling Health Check Grace Period",
       "D": "CloudWatch Alarms"
     },
-    "answer": "C",
-    "explanation": "• Health Check Grace Period gives instances time to boot and pass checks\n• Prevents premature termination during initialization\n• Default: 300 seconds (5 minutes)\n• Should be longer than application startup time\nAuto Scaling Health Checks:\n• EC2 health check: Instance running (default)\n• ELB health check: Instance passes load balancer health checks\n• Grace period applies to both types\nRecommended Configuration:\n1. Set grace period > application startup time\n2. Enable ELB health checks\n3. Configure ELB health check with appropriate interval/threshold",
+    "answer": "B",
+    "explanation": "Configure the target group health check to probe an application readiness endpoint. The Auto Scaling grace period affects when Auto Scaling acts on unhealthy instances. It does not control ALB routing.",
     "isMultiAnswer": false,
     "sourceModule": "Compute",
     "keepOrder": true
@@ -216,7 +216,7 @@
   },
   {
     "id": "cvkd-14-1",
-    "question": "An Auto Scaling group isn't responding to CloudWatch alarms despite the alarm firing. What's the most likely cause?",
+    "question": "A simple scaling policy recently added capacity. Its alarm is still active, but the group has paused further scaling. What is the most likely cause?",
     "options": {
       "A": "Wrong CloudWatch metric configured",
       "B": "The Auto Scaling group is in cooldown period",
@@ -261,7 +261,7 @@
   },
   {
     "id": "cvkd-04-11",
-    "question": "A company wants to ensure deleted S3 objects can be recovered for 30 days. What should be enabled?",
+    "question": "Users sometimes delete the current object in an S3 bucket by mistake. Which feature lets them recover the previous contents?",
     "options": {
       "A": "S3 Lifecycle Policies",
       "B": "S3 Versioning",
@@ -269,7 +269,7 @@
       "D": "MFA Delete"
     },
     "answer": "B",
-    "explanation": "• S3 Versioning preserves all versions of objects\n• Deleted objects become delete markers (recoverable)\n• Previous versions retained\n• Protection against accidental deletion\nS3 Versioning Features:\n• Stores all versions (including deleted)\n• Recover from accidental deletes\n• Recover from application failures\n• Can suspend (not disable completely)\n• Each version counted for storage costs\nRelated Features:\n• MFA Delete: Requires MFA to delete versions or suspend versioning\n• Object Lock: WORM (Write Once Read Many), compliance\n• Lifecycle: Transition or delete versions after time period\nBest Practice: Enable versioning + lifecycle to delete old versions",
+    "explanation": "With versioning enabled, a delete request without a version ID creates a delete marker. Removing that marker makes the prior version current again.",
     "isMultiAnswer": false,
     "sourceModule": "Storage",
     "keepOrder": true
@@ -291,7 +291,7 @@
   },
   {
     "id": "cvkd-04-19",
-    "question": "A database backup is stored in S3. The company wants to ensure the backup can be restored quickly if needed. What feature should be enabled?",
+    "question": "A database backup is written to the same S3 Standard object key each night. Which feature lets the company restore yesterday’s backup after an accidental overwrite?",
     "options": {
       "A": "S3 Transfer Acceleration",
       "B": "S3 Versioning",
@@ -299,7 +299,7 @@
       "D": "Enable S3 Retrieval directly"
     },
     "answer": "B",
-    "explanation": "• S3 Versioning for backup protection:\n• Immediate access to all versions\n• Protect against accidental deletion/overwrite\n• Quick recovery (millisecond retrieval)\n• Keep multiple backup versions\nBackup Best Practices:\n1. Enable versioning\n2. Use lifecycle policies to transition old versions\n3. Enable Cross-Region Replication for DR\n4. Tag backup objects\n5. Test restore procedures\nAdditional Protection:\n• CRR: Geographic redundancy\n• Object Lock: Immutable backups\n• MFA Delete: Prevent accidental deletion\nStorage Class: Use Standard or Standard-IA for quick restore",
+    "explanation": "S3 Versioning preserves the previous object under its own version ID. The storage class determines retrieval behavior.",
     "isMultiAnswer": false,
     "sourceModule": "Storage",
     "keepOrder": true
@@ -336,7 +336,7 @@
   },
   {
     "id": "cvkd-05-12",
-    "question": "A company needs to ensure RDS database backups are retained for 90 days for compliance. What should be configured?",
+    "question": "A company needs point-in-time recovery for its RDS database for 35 days and monthly recovery points for 90 days. What should it configure?",
     "options": {
       "A": "Automated Backups with 90-day retention",
       "B": "Manual Snapshots",
@@ -344,7 +344,7 @@
       "D": "RDS Cross-Region Replication"
     },
     "answer": "C",
-    "explanation": "• RDS Automated Backups: Max 35 days retention\n• Manual Snapshots: Retained until explicitly deleted\n• For > 35 days: Use manual snapshots\nRDS Backup Types:\n| Type | Retention | Deleted with DB | Use Case |\n|------|-----------|-----------------|----------|\n| Automated | 1-35 days | Yes | Point-in-time recovery |\n| Manual | Until deleted | No | Long-term retention |\nBest Practice for Long Retention:\n1. Enable automated backups (35 days)\n2. Create manual snapshots for long-term\n3. Use lifecycle policies to copy to S3/Glacier\nAutomated Backup Features:\n• Daily full snapshot\n• Transaction logs every 5 minutes\n• Point-in-time recovery within retention period",
+    "explanation": "Automated backups provide point-in-time recovery within the configured retention period, up to 35 days. Keep monthly manual snapshots for 90 days to satisfy the longer requirement.",
     "isMultiAnswer": false,
     "sourceModule": "Database",
     "keepOrder": true
@@ -374,14 +374,14 @@
       "D": "CloudWatch Events"
     },
     "answer": "B",
-    "explanation": "• DynamoDB Streams:\n• Ordered record of item-level changes\n• Near real-time (typically < 1 second)\n• 24-hour retention\n• Exactly-once delivery\nStream View Types:\n• KEYS_ONLY: Only key attributes\n• NEW_IMAGE: Entire item after change\n• OLD_IMAGE: Entire item before change\n• NEW_AND_OLD_IMAGES: Both before and after\nUse Cases:\n• Update materialized views\n• Trigger Lambda functions\n• Cross-region replication (Global Tables)\n• Data pipelines\n• Analytics\nCommon Pattern: DynamoDB Streams → Lambda → Process changes",
+    "explanation": "• DynamoDB Streams:\n• Ordered record of item-level changes\n• Near real-time (typically < 1 second)\n• 24-hour retention\n• Each item modification appears once in the stream. Lambda can retry a batch, so consumers should handle duplicate processing.\nStream View Types:\n• KEYS_ONLY: Only key attributes\n• NEW_IMAGE: Entire item after change\n• OLD_IMAGE: Entire item before change\n• NEW_AND_OLD_IMAGES: Both before and after\nUse Cases:\n• Update materialized views\n• Trigger Lambda functions\n• Cross-region replication (Global Tables)\n• Data pipelines\n• Analytics\nCommon Pattern: DynamoDB Streams → Lambda → Process changes",
     "isMultiAnswer": false,
     "sourceModule": "Database",
     "keepOrder": true
   },
   {
     "id": "cvkd-14-8",
-    "question": "Multi-AZ RDS deployment provides:",
+    "question": "What is the primary benefit of an RDS Multi-AZ DB instance deployment with one standby?",
     "options": {
       "A": "Read scaling",
       "B": "Automatic failover for high availability",
@@ -389,7 +389,7 @@
       "D": "Cost optimization"
     },
     "answer": "B",
-    "explanation": "Multi-AZ maintains synchronous standby for automatic failover, not for reads.",
+    "explanation": "RDS synchronously replicates to a standby in another Availability Zone and can fail over to it. A single standby in this deployment does not serve application reads.",
     "isMultiAnswer": false,
     "sourceModule": "Database",
     "keepOrder": true
@@ -449,14 +449,14 @@
       "D": "AWS Step Functions"
     },
     "answer": "B",
-    "explanation": "• Amazon SNS (Simple Notification Service) provides pub/sub messaging pattern\n• One message published → Multiple subscribers receive copy\n• Push-based delivery (proactive)\n• Perfect for fan-out scenarios\nSNS Architecture:\nSNS Features:\n• Message Filtering: Subscribers receive only relevant messages\n• Multiple Protocols: SQS, Lambda, HTTP/HTTPS, Email, SMS, Mobile Push\n• Message Attributes: Metadata for filtering\n• Fan-out: 1-to-many delivery\n• FIFO Topics: Ordered, exactly-once delivery\nSNS vs SQS:\n| Feature | SNS | SQS |\n|---------|-----|-----|\n| Pattern | Pub/Sub (1-to-many) | Queue (1-to-1) |\n| Delivery | Push | Pull |\n| Subscribers | Multiple (fan-out) | Single consumer per message |\n| Retention | No retention | Up to 14 days |\n| Use Case | Notifications, fan-out | Decoupling, buffering |",
+    "explanation": "Publish each event to an SNS topic. Each subscribed service receives its own notification. For independent processing backlogs, subscribe one SQS queue per service.",
     "isMultiAnswer": false,
     "sourceModule": "Application Integration",
     "keepOrder": true
   },
   {
     "id": "cvkd-08-2",
-    "question": "An application needs to decouple components with message buffering. Messages must be processed exactly once in strict order. Which service should be used?",
+    "question": "A worker queue must preserve the order of updates for each customer and suppress duplicate submissions when a producer retries within a few minutes. Which service should be used?",
     "options": {
       "A": "Amazon SQS Standard Queue",
       "B": "Amazon SQS FIFO Queue",
@@ -464,14 +464,14 @@
       "D": "Amazon Kinesis Data Streams"
     },
     "answer": "B",
-    "explanation": "• Amazon SQS FIFO Queue provides exactly-once processing with strict ordering\n• Messages processed in the order received\n• Content-based deduplication prevents duplicates\n• Message groups enable parallel processing\nSQS Standard vs FIFO:\n| Feature | Standard | FIFO |\n|---------|----------|------|\n| Ordering | Best-effort | Guaranteed (FIFO) |\n| Delivery | At-least-once | Exactly-once |\n| Throughput | Unlimited | 300 msg/s (3000 batched) |\n| Deduplication | No | Yes (5 min window) |\n| Use Case | High throughput | Order critical |\nFIFO Queue Features:\n1. Message Ordering:\n2. Message Groups:\n• Multiple groups for parallel processing\n• Order maintained within each group\n• Different groups can process simultaneously\n3. Content-Based Deduplication:\n• SHA-256 hash of message body\n• Automatic duplicate detection (5 minutes)\n• Or use MessageDeduplicationId\n4. High Throughput Mode:\n• 3,000 messages per second with batching\n• 9,000 TPS per group (with batching)\nFIFO Queue Naming:\n• Must end with `.fifo` suffix\n• Example: `OrderQueue.fifo`\nUse Cases:\n• Financial transactions: No duplicate charges\n• Order processing: Correct sequence\n• Command execution: Sequential operations\n• Event sourcing: Order matters\nMessage Groups Example:\nBest Practices:\n1. Use message groups for parallelism\n2. Enable content-based deduplication\n3. Set appropriate visibility timeout\n4. Use batch operations (10 messages per batch)\n5. Monitor `ApproximateAgeOfOldestMessage`",
+    "explanation": "Use a FIFO queue with a message group per customer and a consistent deduplication ID for each update. SQS suppresses repeat sends with that ID for five minutes. A worker can still receive a message again if it fails to delete it before the visibility timeout expires.",
     "isMultiAnswer": false,
     "sourceModule": "Application Integration",
     "keepOrder": true
   },
   {
     "id": "cvkd-08-4",
-    "question": "A company wants to implement a fan-out pattern where an SNS message triggers multiple SQS queues for different services. What is this architecture called?",
+    "question": "Several services need an independent backlog of the same order events so each can process them at its own pace. Which messaging pattern fits?",
     "options": {
       "A": "SQS Message Chaining",
       "B": "SNS to SQS Fan-out",
@@ -494,7 +494,7 @@
       "D": "Amazon EventBridge"
     },
     "answer": "C",
-    "explanation": "• AWS Step Functions orchestrates serverless workflows\n• Visual workflow designer\n• Built-in error handling and retries\n• Parallel execution, conditional logic, wait states\n• Integration with 200+ AWS services\nStep Functions State Machine Example:\nStep Functions State Types:\n| State Type | Purpose | Example |\n|------------|---------|---------|\n| Task | Execute work (Lambda, ECS, SNS, etc.) | Call API, process data |\n| Choice | Conditional logic (if/else) | Check inventory status |\n| Parallel | Execute branches simultaneously | Payment + Inventory + Email |\n| Wait | Delay (seconds, timestamp) | Wait for approval |\n| Pass | Pass input to output, transform | Data transformation |\n| Map | Iterate over array | Process batch items |\n| Succeed | Successful termination | Order complete |\n| Fail | Failed termination | Validation failed |\nError Handling:\n1. Retry:\n2. Catch:\nStep Functions Workflow Types:\n| Type | Duration | Execution Rate | Use Case |\n|------|----------|----------------|----------|\n| Standard | Up to 1 year | 2,000/s | Long-running, exactly-once |\n| Express | Up to 5 min | 100,000/s | High-volume, at-least-once |\nIntegration with AWS Services:\n• Lambda: Execute functions\n• ECS/Fargate: Run containers\n• DynamoDB: Read/write data\n• SNS/SQS: Send messages\n• Glue: Run ETL jobs\n• SageMaker: ML training/inference\n• Batch: Run batch jobs\nStep Functions vs Alternatives:\n| Tool | Best For |\n|------|----------|\n| Step Functions | Complex workflows, orchestration |\n| Lambda | Single tasks |\n| SQS | Queue-based processing |\n| EventBridge | Event routing |\nReal-World Use Cases:\n1. ETL Pipelines: Extract → Transform → Load\n2. Order Processing: Validate → Payment → Fulfillment\n3. Video Processing: Upload → Transcode → Thumbnail → Delivery\n4. Machine Learning: Data prep → Training → Deploy → Monitor\n5. Approval Workflows: Submit → Review → Approve/Reject → Execute\nVisual Workflow Benefits:\n• Easy to understand complex logic\n• Debug with execution history\n• See exactly where failures occur\n• Modify without code changes (drag-and-drop)\nBest Practices:\n1. Use Express Workflows for high-volume, short-duration\n2. Implement error handling at each step\n3. Use Parallel states for independent tasks\n4. Monitor with CloudWatch metrics\n5. Use input/output filtering to manage data size\n6. Implement idempotency in Lambda functions",
+    "explanation": "Step Functions can invoke the Lambda functions from Task states, select branches with Choice states, and run independent work with Parallel states. Retry and Catch define how the workflow handles task failures.",
     "isMultiAnswer": false,
     "sourceModule": "Application Integration",
     "keepOrder": true
@@ -509,7 +509,7 @@
       "D": "AWS Step Functions"
     },
     "answer": "C",
-    "explanation": "• Amazon EventBridge is serverless event bus for application and AWS service events\n• Content-based routing using event patterns\n• 100+ AWS service integrations as event sources\n• 20+ AWS services as targets\nEventBridge Architecture:\nEventBridge Components:\n1. Events:\n2. Event Rules (pattern matching):\n3. Event Buses:\n• Default: AWS service events\n• Custom: Application events\n• Partner: SaaS provider events\n4. Targets:\n• Multiple targets per rule (up to 5)\n• Input transformation\n• Retry policies\nReal-World Examples:",
+    "explanation": "• Amazon EventBridge is serverless event bus for application and AWS service events\n• Content-based routing using event patterns\n• 100+ AWS service integrations as event sources\n• 20+ AWS services as targets\nEventBridge Architecture:\nEventBridge Components:\n1. Events:\n2. Event Rules (pattern matching):\n3. Event Buses:\n• Default: AWS service events\n• Custom: Application events\n• Partner: SaaS provider events\n4. Targets:\n• Multiple targets per rule (up to 5)\n• Input transformation\n• Retry policies",
     "isMultiAnswer": false,
     "sourceModule": "Application Integration",
     "keepOrder": true
@@ -684,12 +684,12 @@
     "question": "An organization uses AWS Glue Crawlers to discover schemas for data in S3. The crawler should run automatically whenever new data arrives. How can this be configured?",
     "options": {
       "A": "Manually run the crawler daily",
-      "B": "Use EventBridge to trigger the crawler on S3 PutObject events",
+      "B": "Use an EventBridge rule and Lambda to start the crawler",
       "C": "Use AWS Config to detect changes",
       "D": "Crawlers cannot be triggered automatically"
     },
     "answer": "B",
-    "explanation": "• EventBridge (formerly CloudWatch Events) can trigger on S3 events\n• S3 PutObject events can invoke Glue Crawler\n• Automated schema discovery when new data arrives\n• Manual running isn't automatic\n• Config tracks configuration, doesn't trigger workflows\n• Glue supports multiple trigger types",
+    "explanation": "Enable S3 events in EventBridge. Match object-created events and invoke a Lambda function that calls Glue StartCrawler. An event rule alone does not start a crawler.",
     "isMultiAnswer": false,
     "sourceModule": "Analytics",
     "keepOrder": true
